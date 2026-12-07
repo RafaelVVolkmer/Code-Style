@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 Rafael V. Volkmer <rafael.v.volkmer@gmail.com>
+# SPDX-License-Identifier: MIT
+
+---
+extends: conditional
+
+message: "Define '%s' at first use."
+
+level: warning
+
+scope: text
+
+ignorecase: false
+
+first: '\b([A-Z][A-Z0-9]{1,5})s?\b'
+
+second: '(?:\b[A-Z][A-Za-z-]+[ ]?){2,}\(([A-Z][A-Z0-9]{1,5})s?\)'
+
+exceptions:
+  # BEGIN GENERATED ACRONYMS
+  - API
+  - CI
+  - DCO
+  - EOF
+  - GPG
+  - MIT
+  - SPDX
+  - YAML
+# END GENERATED ACRONYMS
+
+# EOF
+
