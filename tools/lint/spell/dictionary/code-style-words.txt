@@ -10,12 +10,14 @@ Gitflow
 gitleaks
 GPG
 libmemalloc
+Lua
 luac
 LuaLS
 lychee
 markdownlint
 mermaid
 MIT
+npm
 OpenPGP
 Rafael
 Selene
@@ -23,6 +25,7 @@ signoff
 SPDX
 StyLua
 toolchain
+venv
 Volkmer
 workflow
 workflows

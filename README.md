@@ -33,7 +33,7 @@ The analyzer reads the limits in `tools/analysis/c/gates.json`.
 | `lua scripts/check/lua.lua` | Lua syntax, structure, complexity, function documentation, Selene, StyLua and LuaLS |
 
 The scripts include tracked and new files and honor Git ignore rules.
-Markdown, Lua, YAML and other commentable configuration files end with an
+Markdown, Lua, YAML and configuration formats that support comments end with an
 EOF comment and a blank line. Edit the lists in `tools/lint/spell/dictionary`
 and run `lua tools/lint/spell/dictionary/generate.lua` to update the vocabulary.
 
