@@ -37,6 +37,27 @@ Markdown, Lua, YAML and other commentable configuration files end with an
 EOF comment and a blank line. Edit the lists in `tools/lint/spell/dictionary`
 and run `lua tools/lint/spell/dictionary/generate.lua` to update the vocabulary.
 
+## Commits
+
+Enable the hooks and the message template once per clone. Git uses the
+name, email and OpenPGP signing key from the contributor's Git settings.
+
+```sh
+git config --local include.path ../.gitconfig
+git commit -s -S
+```
+
+Use a Conventional Commit subject such as `docs(lua): explain indentation`.
+Wrap every line at 70 characters. Describe substantive changes under
+`Motivation`, `Details` and `Impact`. The final paragraph must include a
+`Signed-off-by` trailer.
+
+The pre-commit hook checks the Gitflow branch, signing configuration and
+staged whitespace. It scans staged changes with Gitleaks when available.
+The commit-msg hook checks the subject, sign-off and prose. The pre-push
+hook verifies outgoing signatures and messages. Use `feature/<slug>` for
+topic branches. Release tags use signed, annotated `vX.Y.Z` tags.
+
 ## License
 
 The guides and their tooling use the [MIT license](LICENSE).

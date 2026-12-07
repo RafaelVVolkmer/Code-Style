@@ -18,7 +18,12 @@ local function main()
    }) do
       platform.run({ lua, "scripts/check/" .. check .. ".lua" })
    end
-   platform.run({ lua, "tests/automation/workspace/commits_test.lua" })
+   for _, suite in ipairs({ "commits", "git_policy", "hooks", "commit_links" }) do
+      platform.run({
+         lua,
+         "tests/automation/workspace/" .. suite .. "_test.lua",
+      })
+   end
 end
 
 return main()
