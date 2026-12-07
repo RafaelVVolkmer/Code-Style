@@ -1,0 +1,83 @@
+# SPDX-FileCopyrightText: 2026 Rafael V. Volkmer <rafael.v.volkmer@gmail.com>
+# SPDX-License-Identifier: MIT
+
+---
+name: Commit policy
+
+on:
+  push:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  commits:
+    name: Messages, sign-offs and OpenPGP signatures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out commit history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select the commits introduced by this update
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          MERGE_BASE: ${{ github.event.merge_group.base_sha }}
+          MERGE_HEAD: ${{ github.event.merge_group.head_sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          head="$GITHUB_SHA"
+          case "$EVENT" in
+            pull_request) base="$PR_BASE"; head="$PR_HEAD" ;;
+            merge_group) base="$MERGE_BASE"; head="$MERGE_HEAD" ;;
+            workflow_dispatch) base="$head^" ;;
+            push)
+              base="$BEFORE_SHA"
+              if [[ "$base" =~ ^0+$ ]]; then
+                base="refs/remotes/origin/$DEFAULT_BRANCH"
+                if [[ "$GITHUB_REF" == "refs/heads/$DEFAULT_BRANCH" ]]; then
+                  base=''
+                fi
+              fi
+              ;;
+            *) exit 1 ;;
+          esac
+          range="$head"
+          if [[ -n "$base" ]]; then
+            git rev-parse --verify --quiet "${base}^{commit}" > /dev/null
+            range="$base..$head"
+          fi
+          git rev-list --reverse "$range" -- > "$RUNNER_TEMP/commits"
+
+      - name: Check messages and sign-offs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4
+          while IFS= read -r sha; do
+            lua5.4 scripts/check/commits.lua "$sha"
+          done < "$RUNNER_TEMP/commits"
+
+      - name: Require GitHub-verified OpenPGP signatures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while IFS= read -r sha; do
+            gh api "repos/$GITHUB_REPOSITORY/commits/$sha" |
+              jq -e '.commit.verification |
+                .verified and ((.signature // "") | startswith("-----BEGIN PGP SIGNATURE-----"))' > /dev/null ||
+              { echo "OpenPGP verification failed for $sha" >&2; exit 1; }
+          done < "$RUNNER_TEMP/commits"
+
+# EOF
+

@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 Rafael V. Volkmer <rafael.v.volkmer@gmail.com>
+# SPDX-License-Identifier: MIT
+
+---
+name: Repository checks
+
+on:
+  push:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Documents, automation and licensing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out sources and history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js for Markdown tooling
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24.21.0
+          package-manager-cache: false
+
+      - name: Install Lua and the quality tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4 python3.12-venv shellcheck
+          lua5.4 scripts/setup.lua
+          echo "$PWD/.cache/bin" >> "$GITHUB_PATH"
+          echo "$PWD/.cache/quality/bin" >> "$GITHUB_PATH"
+
+      - name: Run local quality gates
+        env:
+          CODE_STYLE_LUA: lua5.4
+          CODE_STYLE_LUAC: luac5.4
+        run: lua5.4 scripts/check/all.lua
+
+      - name: Scan the Git history for secrets
+        run: gitleaks git --config tools/security/git/gitleaks.toml --redact --log-opts=--all .
+
+# EOF
+
