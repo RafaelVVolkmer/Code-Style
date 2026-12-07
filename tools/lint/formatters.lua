@@ -23,7 +23,6 @@ local function tools_lint_formatters_loadModule()
             "{root}/tools/lint/code/lua/stylua.toml",
          },
       },
-
    }
 end
 

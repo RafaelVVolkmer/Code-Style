@@ -2,6 +2,7 @@
 -- SPDX-License-Identifier: MIT
 
 --- File and command helpers shared by the document checks.
+-- @return table: file and process operations.
 local function load_artifacts()
    local exports = {}
    exports.platform = dofile("scripts/lib/platform.lua")

@@ -1,0 +1,6 @@
+{
+  "limits": {
+    "cyclomatic": 10,
+    "cognitive": 15
+  }
+}

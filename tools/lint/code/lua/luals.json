@@ -1,0 +1,26 @@
+{
+  "runtime": {
+    "version": "Lua 5.4"
+  },
+  "workspace": {
+    "checkThirdParty": false,
+    "ignoreDir": [
+      ".cache",
+      ".git",
+      "node_modules"
+    ]
+  },
+  "files": {
+    "associations": { ".githooks/*": "lua" }
+  },
+  "telemetry": {
+    "enable": false
+  },
+  "diagnostics": {
+    "severity": {
+      "undefined-global": "Error",
+      "duplicate-set-field": "Error",
+      "redefined-local": "Warning"
+    }
+  }
+}

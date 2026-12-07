@@ -2,6 +2,7 @@
 -- SPDX-License-Identifier: MIT
 
 --- Lint Markdown sources and parse the diagrams embedded in their fences.
+-- @return nil: exits on the first failed check.
 local function main()
    local platform = dofile("scripts/lib/platform.lua")
    local git = dofile("scripts/lib/git.lua").new(platform, ".")

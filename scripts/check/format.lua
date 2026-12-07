@@ -42,7 +42,10 @@ local function scripts_check_format_main()
             local path = arg[index]
             local contents = release.read(path)
             -- Mirror Git-relative paths inside the private formatter directory.
-            assert(not path:match("^[/\\]") and not path:match("^%a:"))
+            assert(
+               not path:match("^[/\\]") and not path:match("^%a:"),
+               "expected a relative path"
+            )
             for part in path:gmatch("[^/\\]+") do
                assert(part ~= "..", "path escapes the checkout")
             end

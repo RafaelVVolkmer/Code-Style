@@ -46,8 +46,11 @@ local function SPELLING_main()
       end
 
       if
-         (prose_extensions[extension] or source_extensions[extension]
-            or path:match("^%.githooks/"))
+         (
+            prose_extensions[extension]
+            or source_extensions[extension]
+            or path:match("^%.githooks/")
+         )
          and path ~= "package-lock.json"
          and not path:match("/package%-lock%.json$")
       then
