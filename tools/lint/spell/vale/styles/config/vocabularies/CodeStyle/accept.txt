@@ -536,8 +536,6 @@ libc
 libconsumer
 libdevice
 libfrontend
-libmemalloc
-LibMemAllocImp
 libmodule
 libprovider
 linearizability
@@ -590,7 +588,6 @@ mbsncpy
 MCH
 Mdir
 Melquiond
-memalloc
 memcmp
 memcpy
 memmove
@@ -812,7 +809,6 @@ quantizer
 Quartus
 Qube
 Rafael
-rafaelvvolkmer
 Rajan
 RAMB
 ramstyle

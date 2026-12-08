@@ -56,7 +56,6 @@ keyid
 keyless
 loadfile
 loadlib
-memalloc
 metamethod
 metamethods
 metaprograms

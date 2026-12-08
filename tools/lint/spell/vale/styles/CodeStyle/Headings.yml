@@ -19,7 +19,6 @@ exceptions:
   - API
   - C
   - 'C\+\+'
-  - Libmemalloc
   - GitHub
   - JSON
   - JSONC

@@ -30,7 +30,6 @@ inspectable
 interleavings
 isfinite
 lets
-libmemalloc
 linearization
 liveness
 lookups
