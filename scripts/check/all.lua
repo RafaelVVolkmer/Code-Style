@@ -11,6 +11,7 @@ local function main()
    for _, check in ipairs({
       "eof",
       "markdown",
+      "guides",
       "spelling",
       "links",
       "automation",
@@ -18,7 +19,8 @@ local function main()
    }) do
       platform.run({ lua, "scripts/check/" .. check .. ".lua" })
    end
-   for _, suite in ipairs({ "commits", "git_policy", "hooks", "commit_links" }) do
+   local suites = { "commits", "git_policy", "hooks", "commit_links" }
+   for _, suite in ipairs(suites) do
       platform.run({
          lua,
          "tests/automation/workspace/" .. suite .. "_test.lua",
