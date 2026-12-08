@@ -27,6 +27,9 @@
   ],
   "dictionaries": ["code-style"],
   "ignoreRegExpList": [
+    // Preserve deliberately misspelled RTL identifiers and sized hex literals.
+    "/\\b(?:paylod_o|dtaa_i)\\b/g",
+    "/\\b\\d+'s?h[0-9a-f_xz]+\\b/gi",
     "Urls",
     "Email",
     "Base64",

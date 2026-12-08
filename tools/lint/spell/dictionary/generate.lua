@@ -28,6 +28,9 @@ local function tools_lint_spell_dictionary_generate_main()
    local dictionary_root = spell_root .. "/dictionary"
    local categories = {
       "acronyms.txt",
+      "c-language.txt",
+      "hardware.txt",
+      "languages.txt",
       "project.txt",
       "proper-names.txt",
    }
