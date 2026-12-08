@@ -250,12 +250,13 @@ local function HOOKS_loadModule()
       local object = HOOKS_output({ "git", "cat-file", "commit", commit })
       local header = object and object:match("^(.-)\n\n")
 
-      return header ~= nil
-         and (header:find("\ngpgsig" .. signature_marker, 1, true) or header:find(
-            "\ngpgsig-sha256" .. signature_marker,
-            1,
-            true
-         )) ~= nil
+      local signed = header
+         and (
+            header:find("\ngpgsig" .. signature_marker, 1, true)
+            or header:find("\ngpgsig-sha256" .. signature_marker, 1, true)
+         )
+
+      return signed ~= nil
          and platform.command_succeeded_silent({
             "git",
             "verify-commit",
