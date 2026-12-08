@@ -97,6 +97,9 @@ local function scripts_workspace_lib_commit_message_loadModule()
 
       if not signed then
          errors[#errors + 1] = "missing valid Signed-off-by trailer"
+      elseif footer:match("^Impact:") then
+         errors[#errors + 1] =
+            "separate Impact and the trailer block with a blank line"
       end
 
       return errors

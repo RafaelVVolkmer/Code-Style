@@ -11,6 +11,11 @@ local function tests_lint_commit_policy_test_suite_main()
    local dco = "\n\nSigned-off-by: Test User <test@example.org>\n"
    local cases = {
       { "fix: handle allocation failure" .. dco, true },
+      { "docs: explain signing\n\nImpact: separate the trailer." .. dco, true },
+      {
+         "docs: explain signing\n\nImpact: missing blank line." .. dco:sub(2),
+         false,
+      },
       { "feat(api)!: change allocation contract" .. dco, true },
       { "docs(c): explain ownership\n\nOptional body." .. dco, true },
       { "fix: " .. string.rep("é", 65) .. dco, true },
