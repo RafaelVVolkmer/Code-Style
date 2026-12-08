@@ -5,7 +5,18 @@ SPDX-License-Identifier: MIT
 
 # Code Style
 
-This repository holds coding style guides in Markdown.
+This repository holds coding style guides in Markdown. Each language has its own index under `core/`.
+
+| Language | Guides |
+| --- | --- |
+| [C](core/c/README.md) | Interfaces, ownership, module boundaries and assurance |
+| [Haskell](core/haskell/README.md) | Types, state models, documentation and refinement |
+| [Lean](core/lean/README.md) | Proofs, trust assumptions and evidence |
+| [Lua](core/lua/README.md) | Automation scripts, comments, modules and performance |
+| [Rust](core/rust/README.md) | Ownership, error handling and module boundaries |
+| [SystemVerilog](core/system-verilog/README.md) | RTL, block contracts, verification and assurance |
+
+The [engineering index](core/README.md) also covers Git workflow, signing and versioning.
 
 ## Run the checks
 
@@ -21,12 +32,13 @@ lua5.4 scripts/check/all.lua
 ```
 
 The setup script verifies release archives by SHA-256. It also installs
-the Lua complexity analyzer from the pinned libmemalloc revision.
+the Lua complexity analyzer at the pinned revision.
 The analyzer reads the limits in `tools/analysis/c/gates.json`.
 
 | Command | Checks |
 | --- | --- |
 | `lua scripts/check/markdown.lua` | Markdown syntax and fenced Mermaid diagrams |
+| `lua scripts/check/guides.lua` | Published SystemVerilog rule IDs, anchors and paired examples |
 | `lua scripts/check/spelling.lua` | English prose with Vale, CSpell, codespell and typos |
 | `lua scripts/check/links.lua` | Links and local anchors. Add `--offline` to check local files |
 | `lua scripts/check/automation.lua` | YAML syntax and GitHub Actions workflows |
@@ -49,8 +61,8 @@ git commit -s -S
 
 Use a Conventional Commit subject such as `docs(lua): explain indentation`.
 Wrap every line at 70 characters. Describe substantive changes under
-`Motivation`, `Details` and `Impact`. The final paragraph must include a
-`Signed-off-by` trailer.
+`Motivation`, `Details` and `Impact`. Leave one blank line between the impact paragraph and the
+`Signed-off-by` trailer block.
 
 The pre-commit hook checks the Gitflow branch, signing configuration and
 staged whitespace. It scans staged changes with Gitleaks when available.
