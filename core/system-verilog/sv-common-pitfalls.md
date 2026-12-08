@@ -24,208 +24,293 @@ summarizes the tool profiles and scope of the reported checks.
 <details>
 <summary><strong>On this page</strong></summary>
 
-- [Common SystemVerilog Pitfalls](#common-systemverilog-pitfalls)
-  - [Navigation and use](#navigation-and-use)
-  - [1. Types, representation, and arithmetic](#1-types-representation-and-arithmetic)
-    - [SV-PIT-001: One frontend accepts a construct that another rejects](#sv-pit-001)
-    - [SV-PIT-002: A spelling error creates a different signal](#sv-pit-002)
-    - [SV-PIT-003: An array and a packed word appear interchangeable](#sv-pit-003)
-    - [SV-PIT-004: Two-state values hide incorrect initialization](#sv-pit-004)
-    - [SV-PIT-005: A wider destination receives a carry that was already lost](#sv-pit-005)
-    - [SV-PIT-006: A negative operand participates in an unsigned comparison](#sv-pit-006)
-    - [SV-PIT-007: Arithmetic shift does not preserve the expected sign](#sv-pit-007)
-    - [SV-PIT-008: A cast turns a warning into silent truncation](#sv-pit-008)
-    - [SV-PIT-009: An operator implements the wrong arithmetic contract](#sv-pit-009)
-    - [SV-PIT-010: An enum cast is mistaken for input validation](#sv-pit-010)
-  - [2. Parameters and elaboration](#2-parameters-and-elaboration)
-    - [SV-PIT-011: Depth one produces an unexpected address width](#sv-pit-011)
-    - [SV-PIT-012: The address width permits nonexistent elements](#sv-pit-012)
-    - [SV-PIT-013: An unsigned type does not validate a configuration](#sv-pit-013)
-    - [SV-PIT-014: A generate branch loses its checker](#sv-pit-014)
-    - [SV-PIT-015: The DUT and checker use different configurations](#sv-pit-015)
-  - [3. Processes, priority, and states](#3-processes-priority-and-states)
-    - [SV-PIT-016: An always\_comb process still infers a latch](#sv-pit-016)
-    - [SV-PIT-017: Combinational statement order reads an old temporary](#sv-pit-017)
-    - [SV-PIT-018: Two registers become a same-event pass-through](#sv-pit-018)
-    - [SV-PIT-019: Two processes compete for one register](#sv-pit-019)
-    - [SV-PIT-020: Simultaneous push and pop change occupancy](#sv-pit-020)
-    - [SV-PIT-021: A wildcard case turns an unknown control into a command](#sv-pit-021)
-    - [SV-PIT-022: A unique case is treated as complete validation](#sv-pit-022)
-    - [SV-PIT-023: Synthesis removes an encoding used as a defense](#sv-pit-023)
-  - [4. Reset, clocks, and crossings](#4-reset-clocks-and-crossings)
-    - [SV-PIT-024: Simulation initialization is mistaken for physical reset](#sv-pit-024)
-    - [SV-PIT-025: Reset release creates inconsistent state](#sv-pit-025)
-    - [SV-PIT-026: Uninitialized data becomes observable](#sv-pit-026)
-    - [SV-PIT-027: A clock is built with an ordinary logic gate](#sv-pit-027)
-    - [SV-PIT-028: Two flops per bit produce an incoherent word](#sv-pit-028)
-    - [SV-PIT-029: A pulse disappears in the slower domain](#sv-pit-029)
-    - [SV-PIT-030: Resetting one side creates a phantom transaction](#sv-pit-030)
-  - [5. Handshake, pipelines, and memory](#5-handshake-pipelines-and-memory)
-    - [SV-PIT-031: Producer and consumer wait for each other](#sv-pit-031)
-    - [SV-PIT-032: Metadata changes while data is stalled](#sv-pit-032)
-    - [SV-PIT-033: A valid pulse is counted as delivery](#sv-pit-033)
-    - [SV-PIT-034: A zero-stage pipeline still indexes a register](#sv-pit-034)
-    - [SV-PIT-035: Extra stages change the contract without updating verification](#sv-pit-035)
-    - [SV-PIT-036: A pipeline lengthens the combinational ready chain](#sv-pit-036)
-    - [SV-PIT-037: FIFO boundary cases follow an unintended policy](#sv-pit-037)
-    - [SV-PIT-038: Memory collisions work only in the behavioral model](#sv-pit-038)
-    - [SV-PIT-039: Output reset is mistaken for memory erasure](#sv-pit-039)
-    - [SV-PIT-040: An interface hides a semantic incompatibility](#sv-pit-040)
-  - [6. Assertions, formal verification, and oracles](#6-assertions-formal-verification-and-oracles)
-    - [SV-PIT-041: Reset disables the property that should check reset](#sv-pit-041)
-    - [SV-PIT-042: An implication passes because it never starts](#sv-pit-042)
-    - [SV-PIT-043: The harness assumes the property it should prove](#sv-pit-043)
-    - [SV-PIT-044: Past-value sampling uses invalid history](#sv-pit-044)
-    - [SV-PIT-045: Progress depends on cooperation the environment does not provide](#sv-pit-045)
-  - [7. Security and interpretation of results](#7-security-and-interpretation-of-results)
-    - [SV-PIT-046: The error response arrives after the protected effect](#sv-pit-046)
-    - [SV-PIT-047: Debug is open before firmware closes it](#sv-pit-047)
-    - [SV-PIT-048: Hiding an output is called zeroization](#sv-pit-048)
-    - [SV-PIT-049: Constant latency is claimed as resistance to every side channel](#sv-pit-049)
-    - [SV-PIT-050: A bounded result becomes a general guarantee](#sv-pit-050)
-    - [SV-PIT-051: The first byte is authorized but the last is not](#sv-pit-051)
-    - [SV-PIT-052: A stimulus PRNG becomes a source of secrets](#sv-pit-052)
-    - [SV-PIT-053: Assertions exist in the source but not in execution](#sv-pit-053)
-    - [SV-PIT-054: The oracle reproduces the DUT's error](#sv-pit-054)
-  - [Additional cases: inference, constraints, and observability](#additional-cases-inference-constraints-and-observability)
-    - [SV-PIT-055: Variable initialization is mistaken for continuous assignment](#sv-pit-055)
-    - [SV-PIT-056: A logical operator replaces mask intersection or reduction](#sv-pit-056)
-    - [SV-PIT-057: A broad exception disables a required CDC constraint](#sv-pit-057)
-    - [SV-PIT-058: A memory attribute relaxes a collision the design depends on](#sv-pit-058)
-    - [SV-PIT-059: Fields from different epochs form a false snapshot](#sv-pit-059)
-    - [SV-PIT-060: A trace register is mistaken for guaranteed delivery](#sv-pit-060)
-    - [SV-PIT-061: Timeout restarts the response or erases a pending obligation](#sv-pit-061)
-    - [SV-PIT-062: Halt or one step cycle is mistaken for quiescence](#sv-pit-062)
-  - [Additional cases: flow control, proof models, and security](#additional-cases-flow-control-proof-models-and-security)
-    - [SV-PIT-063: Reset restarts a nonce sequence under the same key](#sv-pit-063)
-    - [SV-PIT-064: An invalid encoded control becomes an authorization](#sv-pit-064)
-    - [SV-PIT-065: An alert pulse disappears before it is acknowledged](#sv-pit-065)
-    - [SV-PIT-066: A late tag failure follows an already committed plaintext](#sv-pit-066)
-    - [SV-PIT-067: A synchronizer is embedded in an unsafe topology](#sv-pit-067)
-    - [SV-PIT-068: An arbiter changes the owner of a stalled offer](#sv-pit-068)
-    - [SV-PIT-069: A credit count loses or duplicates resource ownership](#sv-pit-069)
-    - [SV-PIT-070: A clock assumption removes the crossing being verified](#sv-pit-070)
-    - [SV-PIT-071: Reseeding turns a randomized loop into repeated stimulus](#sv-pit-071)
-    - [SV-PIT-072: Register-model bookkeeping is mistaken for a DUT check](#sv-pit-072)
-    - [SV-PIT-073: A time value loses fractions despite fine simulation precision](#sv-pit-073)
-    - [SV-PIT-074: A two-state model boundary makes an unknown comparison pass](#sv-pit-074)
-    - [SV-PIT-075: A derived phase silently removes its base checker connection](#sv-pit-075)
-    - [SV-PIT-076: A vector edge checker observes only the least significant bit](#sv-pit-076)
-  - [Advanced cases: publication, power, ownership, and implementation](#advanced-cases-publication-power-ownership-and-implementation)
-    - [SV-PIT-077: A Gray-code check is applied to skipped destination observations](#sv-pit-077)
-    - [SV-PIT-078: The wake request is stored on the clock that must wake](#sv-pit-078)
-    - [SV-PIT-079: A zero isolation clamp asserts an active-low request](#sv-pit-079)
-    - [SV-PIT-080: A shared clock is mistaken for protection against asynchronous reset assertion](#sv-pit-080)
-    - [SV-PIT-081: Per-chain MTBF is mistaken for the design reliability budget](#sv-pit-081)
-    - [SV-PIT-082: Removing a reset assignment leaves an unintended hold](#sv-pit-082)
-    - [SV-PIT-083: A new-request qualifier disables an accepted operation](#sv-pit-083)
-    - [SV-PIT-084: Arithmetic reassociation moves a specified quantization boundary](#sv-pit-084)
-    - [SV-PIT-085: A fast fork branch receives one transaction more than once](#sv-pit-085)
-    - [SV-PIT-086: Ordering ownership is released before the response completes](#sv-pit-086)
-    - [SV-PIT-087: Responses overflow a FIFO that was not full at request issue](#sv-pit-087)
-    - [SV-PIT-088: A partial write gives corrupt retained bytes a fresh valid codeword](#sv-pit-088)
-    - [SV-PIT-089: Background repair overwrites a newer foreground write](#sv-pit-089)
-    - [SV-PIT-090: A read bypasses an accepted write that has not reached memory](#sv-pit-090)
-    - [SV-PIT-091: A multicycle exception relaxes the wrong pins or hold edge](#sv-pit-091)
-    - [SV-PIT-092: An in-flight operation observes a later configuration](#sv-pit-092)
-    - [SV-PIT-093: Two writers accidentally complete one protected update](#sv-pit-093)
-  - [Further cases: bus effects, arithmetic, and verification semantics](#further-cases-bus-effects-arithmetic-and-verification-semantics)
-    - [SV-PIT-094: Accepted write-address and write-data halves disappear before assembly](#sv-pit-094)
-    - [SV-PIT-095: Width conversion sends the right bits to the wrong byte lanes](#sv-pit-095)
-    - [SV-PIT-096: A split-operation response forgets earlier errors and effects](#sv-pit-096)
-    - [SV-PIT-097: An early error response truncates the remaining burst](#sv-pit-097)
-    - [SV-PIT-098: Adding half implements the wrong midpoint rounding policy](#sv-pit-098)
-    - [SV-PIT-099: An arithmetic shift changes truncating signed division](#sv-pit-099)
-    - [SV-PIT-100: Absolute value leaves the minimum negative input negative](#sv-pit-100)
-    - [SV-PIT-101: A clock source stops before a glitchless handoff completes](#sv-pit-101)
-    - [SV-PIT-102: A narrow divider invariant accepts a modular alias](#sv-pit-102)
-    - [SV-PIT-103: Overlapping assertions overwrite one shared expected value](#sv-pit-103)
-    - [SV-PIT-104: A ranged antecedent checks more endpoints than the contract](#sv-pit-104)
-    - [SV-PIT-105: Simulation finishes with an unresolved weak consequent](#sv-pit-105)
-    - [SV-PIT-106: Assertion diagnostics print values different from those checked](#sv-pit-106)
-    - [SV-PIT-107: An assertion helper reads live state instead of sampled operands](#sv-pit-107)
-    - [SV-PIT-108: Forked loop workers observe the final loop index](#sv-pit-108)
-    - [SV-PIT-109: Reusing a transaction object changes retained observations](#sv-pit-109)
-    - [SV-PIT-110: A late result repopulates a zeroized secret](#sv-pit-110)
-    - [SV-PIT-111: DMA success is published when a write is only accepted](#sv-pit-111)
-  - [Further cases: vendor integration and verification code](#further-cases-vendor-integration-and-verification-code)
-    - [SV-PIT-112: An outer cast preserves an already wrapped array sum](#sv-pit-112)
-    - [SV-PIT-113: Timeout cleanup terminates an unrelated monitor](#sv-pit-113)
-    - [SV-PIT-114: A propagation-delay chain becomes a pulse-width contract](#sv-pit-114)
-    - [SV-PIT-115: A throughput denominator silently excludes stalled cycles](#sv-pit-115)
-    - [SV-PIT-116: A downstream alarm test is reported as detector coverage](#sv-pit-116)
-    - [SV-PIT-117: Repeated faults extend the first-fault response deadline](#sv-pit-117)
-    - [SV-PIT-118: Releasing SCL is mistaken for observing a high bus level](#sv-pit-118)
-    - [SV-PIT-119: Low write enable is mistaken for memory timing safety](#sv-pit-119)
-  - [Further cases: specialist forum discussions](#further-cases-specialist-forum-discussions)
-    - [SV-PIT-120: A timed task output hides its intermediate signal changes](#sv-pit-120)
-    - [SV-PIT-121: A triggered event is mistaken for counted completion storage](#sv-pit-121)
-    - [SV-PIT-122: A nonempty registered-read FIFO is mistaken for a valid output](#sv-pit-122)
-    - [SV-PIT-123: An added pipeline register changes a feedback recurrence](#sv-pit-123)
-    - [SV-PIT-124: A sampling guard is mistaken for a coverage-model exclusion](#sv-pit-124)
-    - [SV-PIT-125: Merged coverage hides an unexercised requirement in each instance](#sv-pit-125)
-    - [SV-PIT-126: Callback arrival order changes the reference model configuration](#sv-pit-126)
-  - [Further cases: deeper community design discussions](#further-cases-deeper-community-design-discussions)
-    - [SV-PIT-127: A partial serial frame survives deselection while the serial clock is idle](#sv-pit-127)
-    - [SV-PIT-128: Absolute timestamp comparisons fail when a counter wraps](#sv-pit-128)
-    - [SV-PIT-129: An inline constraint binds both operands to the randomized object](#sv-pit-129)
-    - [SV-PIT-130: Scope randomization bypasses an object invariant](#sv-pit-130)
-    - [SV-PIT-131: A procedural constraint helper is assumed to solve backward](#sv-pit-131)
-    - [SV-PIT-132: Opposite unpacked-array directions silently exchange lane identities](#sv-pit-132)
-    - [SV-PIT-133: Short-circuit aggregation suppresses later required checks](#sv-pit-133)
-    - [SV-PIT-134: An unknown expected value becomes an inside wildcard pattern](#sv-pit-134)
-    - [SV-PIT-135: A held classic request is accepted repeatedly by a pipelined target](#sv-pit-135)
-    - [SV-PIT-136: Rounding a small negative value to zero is mistaken for overflow](#sv-pit-136)
-    - [SV-PIT-137: An all-input join waits for an unselected alternative](#sv-pit-137)
-    - [SV-PIT-138: A child output assumption suppresses the parent's input violation](#sv-pit-138)
-    - [SV-PIT-139: Nested implication makes a required intermediate event optional](#sv-pit-139)
-    - [SV-PIT-140: A batch threshold withholds a token needed for further input](#sv-pit-140)
-    - [SV-PIT-141: A word-level bank selector loses untouched bytes after a masked write](#sv-pit-141)
-    - [SV-PIT-142: A delayed read response clears events it never reported](#sv-pit-142)
-    - [SV-PIT-143: A shared protocol ID overwrites an earlier request context](#sv-pit-143)
-    - [SV-PIT-144: A legal same-cycle response has no recorded request owner](#sv-pit-144)
-    - [SV-PIT-145: A clock-failure watchdog stops with the clock it must monitor](#sv-pit-145)
-    - [SV-PIT-146: One completion satisfies several overlapping assertion attempts](#sv-pit-146)
-    - [SV-PIT-147: An empty search result aliases a valid resource index](#sv-pit-147)
-    - [SV-PIT-148: Synchronizer skew turns an ordinary data transition into a control symbol](#sv-pit-148)
-    - [SV-PIT-149: Cancelling a worker strands a resource it acquired](#sv-pit-149)
-    - [SV-PIT-150: Real-number stability does not establish finite-word-length settling](#sv-pit-150)
-    - [SV-PIT-151: Saturating a CIC integrator destroys the intended modular cancellation](#sv-pit-151)
-    - [SV-PIT-152: Rounding every interval discards fractional phase and accumulates drift](#sv-pit-152)
-    - [SV-PIT-153: A failed writeback releases the last authoritative dirty copy](#sv-pit-153)
-    - [SV-PIT-154: A hazard comparator covers less than the operation's footprint](#sv-pit-154)
-    - [SV-PIT-155: Asynchronous assertion abort erases a synchronous cancellation obligation](#sv-pit-155)
-    - [SV-PIT-156: A watched-index assumption is mistaken for global input legality](#sv-pit-156)
-    - [SV-PIT-157: A valid data codeword comes from the wrong memory location](#sv-pit-157)
-    - [SV-PIT-158: Shared replacement state leaks across partitioned tag stores](#sv-pit-158)
-    - [SV-PIT-159: Recovery or debug mode is omitted from the key-derivation context](#sv-pit-159)
-    - [SV-PIT-160: A free-list snapshot loses a resource freed and reallocated after the checkpoint](#sv-pit-160)
-    - [SV-PIT-161: Restoring a stack pointer leaves speculative overwrites below the saved top](#sv-pit-161)
-    - [SV-PIT-162: Independent cyclic variables do not cover every combined tuple](#sv-pit-162)
-    - [SV-PIT-163: A strong finite match is mistaken for a persistent invariant](#sv-pit-163)
-    - [SV-PIT-164: Nonconsecutive repetition moves a following check's endpoint](#sv-pit-164)
-    - [SV-PIT-165: A fault detector leaks through the results it accepts](#sv-pit-165)
-    - [SV-PIT-166: Adjacent invocations join serialized shares in one register transition](#sv-pit-166)
-    - [SV-PIT-167: A status flag tests carry-save components instead of their represented value](#sv-pit-167)
-    - [SV-PIT-168: Individually dispensable equations are removed together](#sv-pit-168)
-    - [SV-PIT-169: A representative-port proof assumes a symmetry the design does not have](#sv-pit-169)
-    - [SV-PIT-170: An early result leaves a late unused operand for the next evaluation](#sv-pit-170)
-    - [SV-PIT-171: Injection consumes the last space required for ring movement](#sv-pit-171)
-    - [SV-PIT-172: A partial ordinary store preserves a capability's provenance tag](#sv-pit-172)
-    - [SV-PIT-173: An inner corrector amplifies errors beyond the outer decoder's assumption](#sv-pit-173)
-    - [SV-PIT-174: Intermediate rounding creates a false final midpoint](#sv-pit-174)
-    - [SV-PIT-175: A stage count silently replaces the hyperbolic CORDIC shift schedule](#sv-pit-175)
-  - [Documentation case study: a debug header describes a different artifact](#documentation-case-study-a-debug-header-describes-a-different-artifact)
-  - [Documentation extraction case: a successful build omits the API](#documentation-extraction-case-a-successful-build-omits-the-api)
-  - [8. CWE: weakness classes and mapping boundaries](#8-cwe-weakness-classes-and-mapping-boundaries)
-  - [9. Published CVEs and lessons for RTL review](#9-published-cves-and-lessons-for-rtl-review)
-    - [CVE-2024-44067, GhostWrite](#cve-2024-44067-ghostwrite)
-    - [CVE-2023-20593, Zenbleed](#cve-2023-20593-zenbleed)
-    - [CVE-2022-40982, Gather Data Sampling](#cve-2022-40982-gather-data-sampling)
-    - [CVE-2019-18827, JTAG access during the boot window](#cve-2019-18827-jtag-access-during-the-boot-window)
-  - [10. Recording a finding](#10-recording-a-finding)
+- [Navigation and use](#navigation-and-use)
+- [1. Types, representation, and arithmetic](#1-types-representation-and-arithmetic)
+- [2. Parameters and elaboration](#2-parameters-and-elaboration)
+- [3. Processes, priority, and states](#3-processes-priority-and-states)
+- [4. Reset, clocks, and crossings](#4-reset-clocks-and-crossings)
+- [5. Handshake, pipelines, and memory](#5-handshake-pipelines-and-memory)
+- [6. Assertions, formal verification, and oracles](#6-assertions-formal-verification-and-oracles)
+- [7. Security and interpretation of results](#7-security-and-interpretation-of-results)
+- [Additional cases: inference, constraints, and observability](#additional-cases-inference-constraints-and-observability)
+- [Additional cases: flow control, proof models, and security](#additional-cases-flow-control-proof-models-and-security)
+- [Advanced cases: publication, power, ownership, and implementation](#advanced-cases-publication-power-ownership-and-implementation)
+- [Further cases: bus effects, arithmetic, and verification semantics](#further-cases-bus-effects-arithmetic-and-verification-semantics)
+- [Further cases: vendor integration and verification code](#further-cases-vendor-integration-and-verification-code)
+- [Further cases: specialist forum discussions](#further-cases-specialist-forum-discussions)
+- [Further cases: deeper community design discussions](#further-cases-deeper-community-design-discussions)
+- [Documentation case study: a debug header describes a different artifact](#documentation-case-study-a-debug-header-describes-a-different-artifact)
+- [Documentation extraction case: a successful build omits the API](#documentation-extraction-case-a-successful-build-omits-the-api)
+- [8. CWE: weakness classes and mapping boundaries](#8-cwe-weakness-classes-and-mapping-boundaries)
+- [9. Published CVEs and lessons for RTL review](#9-published-cves-and-lessons-for-rtl-review)
+  - [CVE-2024-44067, GhostWrite](#cve-2024-44067-ghostwrite)
+  - [CVE-2023-20593, Zenbleed](#cve-2023-20593-zenbleed)
+  - [CVE-2022-40982, Gather Data Sampling](#cve-2022-40982-gather-data-sampling)
+  - [CVE-2019-18827, JTAG access during the boot window](#cve-2019-18827-jtag-access-during-the-boot-window)
+- [10. Recording a finding](#10-recording-a-finding)
+
+<details>
+<summary>1. Types, representation, and arithmetic</summary>
+
+- [SV-PIT-001: One frontend accepts a construct that another rejects](#sv-pit-001)
+- [SV-PIT-002: A spelling error creates a different signal](#sv-pit-002)
+- [SV-PIT-003: An array and a packed word appear interchangeable](#sv-pit-003)
+- [SV-PIT-004: Two-state values hide incorrect initialization](#sv-pit-004)
+- [SV-PIT-005: A wider destination receives a carry that was already lost](#sv-pit-005)
+- [SV-PIT-006: A negative operand participates in an unsigned comparison](#sv-pit-006)
+- [SV-PIT-007: Arithmetic shift does not preserve the expected sign](#sv-pit-007)
+- [SV-PIT-008: A cast turns a warning into silent truncation](#sv-pit-008)
+- [SV-PIT-009: An operator implements the wrong arithmetic contract](#sv-pit-009)
+- [SV-PIT-010: An enum cast is mistaken for input validation](#sv-pit-010)
 
 </details>
+
+<details>
+<summary>2. Parameters and elaboration</summary>
+
+- [SV-PIT-011: Depth one produces an unexpected address width](#sv-pit-011)
+- [SV-PIT-012: The address width permits nonexistent elements](#sv-pit-012)
+- [SV-PIT-013: An unsigned type does not validate a configuration](#sv-pit-013)
+- [SV-PIT-014: A generate branch loses its checker](#sv-pit-014)
+- [SV-PIT-015: The DUT and checker use different configurations](#sv-pit-015)
+
+</details>
+
+<details>
+<summary>3. Processes, priority, and states</summary>
+
+- [SV-PIT-016: An always\_comb process still infers a latch](#sv-pit-016)
+- [SV-PIT-017: Combinational statement order reads an old temporary](#sv-pit-017)
+- [SV-PIT-018: Two registers become a same-event pass-through](#sv-pit-018)
+- [SV-PIT-019: Two processes compete for one register](#sv-pit-019)
+- [SV-PIT-020: Simultaneous push and pop change occupancy](#sv-pit-020)
+- [SV-PIT-021: A wildcard case turns an unknown control into a command](#sv-pit-021)
+- [SV-PIT-022: A unique case is treated as complete validation](#sv-pit-022)
+- [SV-PIT-023: Synthesis removes an encoding used as a defense](#sv-pit-023)
+
+</details>
+
+<details>
+<summary>4. Reset, clocks, and crossings</summary>
+
+- [SV-PIT-024: Simulation initialization is mistaken for physical reset](#sv-pit-024)
+- [SV-PIT-025: Reset release creates inconsistent state](#sv-pit-025)
+- [SV-PIT-026: Uninitialized data becomes observable](#sv-pit-026)
+- [SV-PIT-027: A clock is built with an ordinary logic gate](#sv-pit-027)
+- [SV-PIT-028: Two flops per bit produce an incoherent word](#sv-pit-028)
+- [SV-PIT-029: A pulse disappears in the slower domain](#sv-pit-029)
+- [SV-PIT-030: Resetting one side creates a phantom transaction](#sv-pit-030)
+
+</details>
+
+<details>
+<summary>5. Handshake, pipelines, and memory</summary>
+
+- [SV-PIT-031: Producer and consumer wait for each other](#sv-pit-031)
+- [SV-PIT-032: Metadata changes while data is stalled](#sv-pit-032)
+- [SV-PIT-033: A valid pulse is counted as delivery](#sv-pit-033)
+- [SV-PIT-034: A zero-stage pipeline still indexes a register](#sv-pit-034)
+- [SV-PIT-035: Extra stages change the contract without updating verification](#sv-pit-035)
+- [SV-PIT-036: A pipeline lengthens the combinational ready chain](#sv-pit-036)
+- [SV-PIT-037: FIFO boundary cases follow an unintended policy](#sv-pit-037)
+- [SV-PIT-038: Memory collisions work only in the behavioral model](#sv-pit-038)
+- [SV-PIT-039: Output reset is mistaken for memory erasure](#sv-pit-039)
+- [SV-PIT-040: An interface hides a semantic incompatibility](#sv-pit-040)
+
+</details>
+
+<details>
+<summary>6. Assertions, formal verification, and oracles</summary>
+
+- [SV-PIT-041: Reset disables the property that should check reset](#sv-pit-041)
+- [SV-PIT-042: An implication passes because it never starts](#sv-pit-042)
+- [SV-PIT-043: The harness assumes the property it should prove](#sv-pit-043)
+- [SV-PIT-044: Past-value sampling uses invalid history](#sv-pit-044)
+- [SV-PIT-045: Progress depends on cooperation the environment does not provide](#sv-pit-045)
+
+</details>
+
+<details>
+<summary>7. Security and interpretation of results</summary>
+
+- [SV-PIT-046: The error response arrives after the protected effect](#sv-pit-046)
+- [SV-PIT-047: Debug is open before firmware closes it](#sv-pit-047)
+- [SV-PIT-048: Hiding an output is called zeroization](#sv-pit-048)
+- [SV-PIT-049: Constant latency is claimed as resistance to every side channel](#sv-pit-049)
+- [SV-PIT-050: A bounded result becomes a general guarantee](#sv-pit-050)
+- [SV-PIT-051: The first byte is authorized but the last is not](#sv-pit-051)
+- [SV-PIT-052: A stimulus PRNG becomes a source of secrets](#sv-pit-052)
+- [SV-PIT-053: Assertions exist in the source but not in execution](#sv-pit-053)
+- [SV-PIT-054: The oracle reproduces the DUT's error](#sv-pit-054)
+
+</details>
+
+<details>
+<summary>Additional cases: inference, constraints, and observability</summary>
+
+- [SV-PIT-055: Variable initialization is mistaken for continuous assignment](#sv-pit-055)
+- [SV-PIT-056: A logical operator replaces mask intersection or reduction](#sv-pit-056)
+- [SV-PIT-057: A broad exception disables a required CDC constraint](#sv-pit-057)
+- [SV-PIT-058: A memory attribute relaxes a collision the design depends on](#sv-pit-058)
+- [SV-PIT-059: Fields from different epochs form a false snapshot](#sv-pit-059)
+- [SV-PIT-060: A trace register is mistaken for guaranteed delivery](#sv-pit-060)
+- [SV-PIT-061: Timeout restarts the response or erases a pending obligation](#sv-pit-061)
+- [SV-PIT-062: Halt or one step cycle is mistaken for quiescence](#sv-pit-062)
+
+</details>
+
+<details>
+<summary>Additional cases: flow control, proof models, and security</summary>
+
+- [SV-PIT-063: Reset restarts a nonce sequence under the same key](#sv-pit-063)
+- [SV-PIT-064: An invalid encoded control becomes an authorization](#sv-pit-064)
+- [SV-PIT-065: An alert pulse disappears before it is acknowledged](#sv-pit-065)
+- [SV-PIT-066: A late tag failure follows an already committed plaintext](#sv-pit-066)
+- [SV-PIT-067: A synchronizer is embedded in an unsafe topology](#sv-pit-067)
+- [SV-PIT-068: An arbiter changes the owner of a stalled offer](#sv-pit-068)
+- [SV-PIT-069: A credit count loses or duplicates resource ownership](#sv-pit-069)
+- [SV-PIT-070: A clock assumption removes the crossing being verified](#sv-pit-070)
+- [SV-PIT-071: Reseeding turns a randomized loop into repeated stimulus](#sv-pit-071)
+- [SV-PIT-072: Register-model bookkeeping is mistaken for a DUT check](#sv-pit-072)
+- [SV-PIT-073: A time value loses fractions despite fine simulation precision](#sv-pit-073)
+- [SV-PIT-074: A two-state model boundary makes an unknown comparison pass](#sv-pit-074)
+- [SV-PIT-075: A derived phase silently removes its base checker connection](#sv-pit-075)
+- [SV-PIT-076: A vector edge checker observes only the least significant bit](#sv-pit-076)
+
+</details>
+
+<details>
+<summary>Advanced cases: publication, power, ownership, and implementation</summary>
+
+- [SV-PIT-077: A Gray-code check is applied to skipped destination observations](#sv-pit-077)
+- [SV-PIT-078: The wake request is stored on the clock that must wake](#sv-pit-078)
+- [SV-PIT-079: A zero isolation clamp asserts an active-low request](#sv-pit-079)
+- [SV-PIT-080: A shared clock is mistaken for protection against asynchronous reset assertion](#sv-pit-080)
+- [SV-PIT-081: Per-chain MTBF is mistaken for the design reliability budget](#sv-pit-081)
+- [SV-PIT-082: Removing a reset assignment leaves an unintended hold](#sv-pit-082)
+- [SV-PIT-083: A new-request qualifier disables an accepted operation](#sv-pit-083)
+- [SV-PIT-084: Arithmetic reassociation moves a specified quantization boundary](#sv-pit-084)
+- [SV-PIT-085: A fast fork branch receives one transaction more than once](#sv-pit-085)
+- [SV-PIT-086: Ordering ownership is released before the response completes](#sv-pit-086)
+- [SV-PIT-087: Responses overflow a FIFO that was not full at request issue](#sv-pit-087)
+- [SV-PIT-088: A partial write gives corrupt retained bytes a fresh valid codeword](#sv-pit-088)
+- [SV-PIT-089: Background repair overwrites a newer foreground write](#sv-pit-089)
+- [SV-PIT-090: A read bypasses an accepted write that has not reached memory](#sv-pit-090)
+- [SV-PIT-091: A multicycle exception relaxes the wrong pins or hold edge](#sv-pit-091)
+- [SV-PIT-092: An in-flight operation observes a later configuration](#sv-pit-092)
+- [SV-PIT-093: Two writers accidentally complete one protected update](#sv-pit-093)
+
+</details>
+
+<details>
+<summary>Further cases: bus effects, arithmetic, and verification semantics</summary>
+
+- [SV-PIT-094: Accepted write-address and write-data halves disappear before assembly](#sv-pit-094)
+- [SV-PIT-095: Width conversion sends the right bits to the wrong byte lanes](#sv-pit-095)
+- [SV-PIT-096: A split-operation response forgets earlier errors and effects](#sv-pit-096)
+- [SV-PIT-097: An early error response truncates the remaining burst](#sv-pit-097)
+- [SV-PIT-098: Adding half implements the wrong midpoint rounding policy](#sv-pit-098)
+- [SV-PIT-099: An arithmetic shift changes truncating signed division](#sv-pit-099)
+- [SV-PIT-100: Absolute value leaves the minimum negative input negative](#sv-pit-100)
+- [SV-PIT-101: A clock source stops before a glitchless handoff completes](#sv-pit-101)
+- [SV-PIT-102: A narrow divider invariant accepts a modular alias](#sv-pit-102)
+- [SV-PIT-103: Overlapping assertions overwrite one shared expected value](#sv-pit-103)
+- [SV-PIT-104: A ranged antecedent checks more endpoints than the contract](#sv-pit-104)
+- [SV-PIT-105: Simulation finishes with an unresolved weak consequent](#sv-pit-105)
+- [SV-PIT-106: Assertion diagnostics print values different from those checked](#sv-pit-106)
+- [SV-PIT-107: An assertion helper reads live state instead of sampled operands](#sv-pit-107)
+- [SV-PIT-108: Forked loop workers observe the final loop index](#sv-pit-108)
+- [SV-PIT-109: Reusing a transaction object changes retained observations](#sv-pit-109)
+- [SV-PIT-110: A late result repopulates a zeroized secret](#sv-pit-110)
+- [SV-PIT-111: DMA success is published when a write is only accepted](#sv-pit-111)
+
+</details>
+
+<details>
+<summary>Further cases: vendor integration and verification code</summary>
+
+- [SV-PIT-112: An outer cast preserves an already wrapped array sum](#sv-pit-112)
+- [SV-PIT-113: Timeout cleanup terminates an unrelated monitor](#sv-pit-113)
+- [SV-PIT-114: A propagation-delay chain becomes a pulse-width contract](#sv-pit-114)
+- [SV-PIT-115: A throughput denominator silently excludes stalled cycles](#sv-pit-115)
+- [SV-PIT-116: A downstream alarm test is reported as detector coverage](#sv-pit-116)
+- [SV-PIT-117: Repeated faults extend the first-fault response deadline](#sv-pit-117)
+- [SV-PIT-118: Releasing SCL is mistaken for observing a high bus level](#sv-pit-118)
+- [SV-PIT-119: Low write enable is mistaken for memory timing safety](#sv-pit-119)
+
+</details>
+
+<details>
+<summary>Further cases: specialist forum discussions</summary>
+
+- [SV-PIT-120: A timed task output hides its intermediate signal changes](#sv-pit-120)
+- [SV-PIT-121: A triggered event is mistaken for counted completion storage](#sv-pit-121)
+- [SV-PIT-122: A nonempty registered-read FIFO is mistaken for a valid output](#sv-pit-122)
+- [SV-PIT-123: An added pipeline register changes a feedback recurrence](#sv-pit-123)
+- [SV-PIT-124: A sampling guard is mistaken for a coverage-model exclusion](#sv-pit-124)
+- [SV-PIT-125: Merged coverage hides an unexercised requirement in each instance](#sv-pit-125)
+- [SV-PIT-126: Callback arrival order changes the reference model configuration](#sv-pit-126)
+
+</details>
+
+<details>
+<summary>Further cases: deeper community design discussions</summary>
+
+- [SV-PIT-127: A partial serial frame survives deselection while the serial clock is idle](#sv-pit-127)
+- [SV-PIT-128: Absolute timestamp comparisons fail when a counter wraps](#sv-pit-128)
+- [SV-PIT-129: An inline constraint binds both operands to the randomized object](#sv-pit-129)
+- [SV-PIT-130: Scope randomization bypasses an object invariant](#sv-pit-130)
+- [SV-PIT-131: A procedural constraint helper is assumed to solve backward](#sv-pit-131)
+- [SV-PIT-132: Opposite unpacked-array directions silently exchange lane identities](#sv-pit-132)
+- [SV-PIT-133: Short-circuit aggregation suppresses later required checks](#sv-pit-133)
+- [SV-PIT-134: An unknown expected value becomes an inside wildcard pattern](#sv-pit-134)
+- [SV-PIT-135: A held classic request is accepted repeatedly by a pipelined target](#sv-pit-135)
+- [SV-PIT-136: Rounding a small negative value to zero is mistaken for overflow](#sv-pit-136)
+- [SV-PIT-137: An all-input join waits for an unselected alternative](#sv-pit-137)
+- [SV-PIT-138: A child output assumption suppresses the parent's input violation](#sv-pit-138)
+- [SV-PIT-139: Nested implication makes a required intermediate event optional](#sv-pit-139)
+- [SV-PIT-140: A batch threshold withholds a token needed for further input](#sv-pit-140)
+- [SV-PIT-141: A word-level bank selector loses untouched bytes after a masked write](#sv-pit-141)
+- [SV-PIT-142: A delayed read response clears events it never reported](#sv-pit-142)
+- [SV-PIT-143: A shared protocol ID overwrites an earlier request context](#sv-pit-143)
+- [SV-PIT-144: A legal same-cycle response has no recorded request owner](#sv-pit-144)
+- [SV-PIT-145: A clock-failure watchdog stops with the clock it must monitor](#sv-pit-145)
+- [SV-PIT-146: One completion satisfies several overlapping assertion attempts](#sv-pit-146)
+- [SV-PIT-147: An empty search result aliases a valid resource index](#sv-pit-147)
+- [SV-PIT-148: Synchronizer skew turns an ordinary data transition into a control symbol](#sv-pit-148)
+- [SV-PIT-149: Cancelling a worker strands a resource it acquired](#sv-pit-149)
+- [SV-PIT-150: Real-number stability does not establish finite-word-length settling](#sv-pit-150)
+- [SV-PIT-151: Saturating a CIC integrator destroys the intended modular cancellation](#sv-pit-151)
+- [SV-PIT-152: Rounding every interval discards fractional phase and accumulates drift](#sv-pit-152)
+- [SV-PIT-153: A failed writeback releases the last authoritative dirty copy](#sv-pit-153)
+- [SV-PIT-154: A hazard comparator covers less than the operation's footprint](#sv-pit-154)
+- [SV-PIT-155: Asynchronous assertion abort erases a synchronous cancellation obligation](#sv-pit-155)
+- [SV-PIT-156: A watched-index assumption is mistaken for global input legality](#sv-pit-156)
+- [SV-PIT-157: A valid data codeword comes from the wrong memory location](#sv-pit-157)
+- [SV-PIT-158: Shared replacement state leaks across partitioned tag stores](#sv-pit-158)
+- [SV-PIT-159: Recovery or debug mode is omitted from the key-derivation context](#sv-pit-159)
+- [SV-PIT-160: A free-list snapshot loses a resource freed and reallocated after the checkpoint](#sv-pit-160)
+- [SV-PIT-161: Restoring a stack pointer leaves speculative overwrites below the saved top](#sv-pit-161)
+- [SV-PIT-162: Independent cyclic variables do not cover every combined tuple](#sv-pit-162)
+- [SV-PIT-163: A strong finite match is mistaken for a persistent invariant](#sv-pit-163)
+- [SV-PIT-164: Nonconsecutive repetition moves a following check's endpoint](#sv-pit-164)
+- [SV-PIT-165: A fault detector leaks through the results it accepts](#sv-pit-165)
+- [SV-PIT-166: Adjacent invocations join serialized shares in one register transition](#sv-pit-166)
+- [SV-PIT-167: A status flag tests carry-save components instead of their represented value](#sv-pit-167)
+- [SV-PIT-168: Individually dispensable equations are removed together](#sv-pit-168)
+- [SV-PIT-169: A representative-port proof assumes a symmetry the design does not have](#sv-pit-169)
+- [SV-PIT-170: An early result leaves a late unused operand for the next evaluation](#sv-pit-170)
+- [SV-PIT-171: Injection consumes the last space required for ring movement](#sv-pit-171)
+- [SV-PIT-172: A partial ordinary store preserves a capability's provenance tag](#sv-pit-172)
+- [SV-PIT-173: An inner corrector amplifies errors beyond the outer decoder's assumption](#sv-pit-173)
+- [SV-PIT-174: Intermediate rounding creates a false final midpoint](#sv-pit-174)
+- [SV-PIT-175: A stage count silently replaces the hyperbolic CORDIC shift schedule](#sv-pit-175)
+
+</details>
+
+</details>
+
+---
 
 ## Navigation and use
 
@@ -252,7 +337,11 @@ This file provides extended analysis of recurring failure scenarios. The other
 guides state requirements and acceptance criteria with their own contract-specific
 incorrect/correct examples.
 
+---
+
 ## 1. Types, representation, and arithmetic
+
+---
 
 <a id="sv-pit-001"></a>
 
@@ -300,6 +389,8 @@ gate rejects missing, unsupported, ignored, failed, and unexecuted required
 stages. The probe must exercise the feature at the relevant stage, such as actual
 synthesis of a consuming module; parsing an unused interface is insufficient.
 
+---
+
 <a id="sv-pit-002"></a>
 
 ### SV-PIT-002: A spelling error creates a different signal
@@ -346,6 +437,8 @@ endmodule : typo_probe
 the directive would allow the typo to become an unrelated implicit net in a
 permissive context; it would not repair the intended connection.
 
+---
+
 <a id="sv-pit-003"></a>
 
 ### SV-PIT-003: An array and a packed word appear interchangeable
@@ -382,6 +475,8 @@ assign serial_word = {bytes[0], bytes[1]};
 **Why the correction works.** For bytes 0x12 and 0xA5, the incorrect version produces 0xA512
 while the corrected version produces 0x12A5. An unpacked element selection
 still yields eight bits; indexing the packed result selects individual bits.
+
+---
 
 <a id="sv-pit-004"></a>
 
@@ -421,6 +516,8 @@ observes it. The corrected observation preserves X/Z until the check. This
 distinction requires a four-state execution campaign; a two-state simulator
 cannot establish the same knownness evidence.
 
+---
+
 <a id="sv-pit-005"></a>
 
 ### SV-PIT-005: A wider destination receives a carry that was already lost
@@ -454,6 +551,8 @@ assign sum_o = {1'b0, a_i} + {1'b0, b_i};
 loses the carry before assignment. Widening both operands preserves 255 + 1
 as 256 in nine bits. This example does not imply that every ordinary addition
 assigned to a wider destination has the same self-determined-width behavior.
+
+---
 
 <a id="sv-pit-006"></a>
 
@@ -489,6 +588,8 @@ assign below_o = delta_ext < limit_ext;
 **Why the correction works.** A direct mixed-sign comparison can interpret a negative `delta_i` as an
 unsigned value. Sign-extending the signed operand and zero-extending the unsigned
 operand into nine-bit signed objects preserves both domains; -1 < 1 is true.
+
+---
 
 <a id="sv-pit-007"></a>
 
@@ -527,6 +628,8 @@ assign shifted_sample = signed_sample >>> 1;
 into a signed destination does not retroactively sign-extend an unsigned shift.
 For 0x80, the incorrect result is 0x40; the corrected result is 0xC0.
 
+---
+
 <a id="sv-pit-008"></a>
 
 ### SV-PIT-008: A cast turns a warning into silent truncation
@@ -564,6 +667,8 @@ the selected bits and checks the required precondition at acceptance. The check
 must fail for an accepted 0x0100; it is not permission to discard valid data.
 A contract admitting larger values needs rejection, saturation, or another
 explicitly specified conversion implemented in the datapath.
+
+---
 
 <a id="sv-pit-009"></a>
 
@@ -609,6 +714,8 @@ or justify the implementation cost of variable division.
 The chosen error policy is an example, not a requirement that every divider return zero.
 Rounding and scaling still need a separate contract for fixed-point use.
 
+---
+
 <a id="sv-pit-010"></a>
 
 ### SV-PIT-010: An enum cast is mistaken for input validation
@@ -652,7 +759,11 @@ end
 undeclared encodings. Explicit decoding reports command_valid=0 for other
 values and gives the internal enum a safe default; consumers must honor validity.
 
+---
+
 ## 2. Parameters and elaboration
+
+---
 
 <a id="sv-pit-011"></a>
 
@@ -687,6 +798,8 @@ range rather than a useful zero-bit address. The guarded expression produces one
 bit; address acceptance still restricts a depth-one memory to address zero.
 
 The formula neither permits extra addresses for `Depth=1` nor validates `Depth=0`.
+
+---
 
 <a id="sv-pit-012"></a>
 
@@ -727,6 +840,8 @@ end
 acceptance condition prevents addresses ten through fifteen from indexing an
 accepted write and reports the rejected request independently of array behavior.
 
+---
+
 <a id="sv-pit-013"></a>
 
 ### SV-PIT-013: An unsigned type does not validate a configuration
@@ -766,6 +881,8 @@ def checked_depth(raw: str) -> int:
 **Why the correction works.** Masking emulates narrowing and can turn -1 into 4294967295. Parsing
 and checking the original value before conversion rejects malformed text and
 unsupported geometry before expensive elaboration.
+
+---
 
 <a id="sv-pit-014"></a>
 
@@ -825,6 +942,8 @@ each supported branch must still be elaborated and exercised.
 A checker bound only to `gen_stored` has the same coverage gap. Constraints
 that reference generated internals require equally explicit endpoint checks.
 
+---
+
 <a id="sv-pit-015"></a>
 
 ### SV-PIT-015: The DUT and checker use different configurations
@@ -869,7 +988,11 @@ pipeline_checker #(.Stages(TestStages)) u_checker (
 One named configuration authority prevents the accidental mismatch; the checker
 must also model that parameter's actual stall and reset semantics.
 
+---
+
 ## 3. Processes, priority, and states
+
+---
 
 <a id="sv-pit-016"></a>
 
@@ -906,6 +1029,8 @@ end
 **Why the correction works.** The first process leaves the disabled path unassigned. A complete default
 implements the zero-output policy on every path; the `always_comb` keyword alone
 does not add that assignment.
+
+---
 
 <a id="sv-pit-017"></a>
 
@@ -944,6 +1069,8 @@ end
 Calculating the temporary before its consumer establishes the intended
 dependency without relying on a process to retrigger itself.
 
+---
+
 <a id="sv-pit-018"></a>
 
 ### SV-PIT-018: Two registers become a same-event pass-through
@@ -980,6 +1107,8 @@ end
 **Why the correction works.** Blocking assignments propagate the current input through both assignments
 in one process activation. Nonblocking assignments make the second stage sample
 the first stage's pre-edge value, preserving the intended stage relationship.
+
+---
 
 <a id="sv-pit-019"></a>
 
@@ -1026,6 +1155,8 @@ decision and removes the competing driver.
 
 Adding a second process that also writes `count_q` would bypass this arbitration.
 
+---
+
 <a id="sv-pit-020"></a>
 
 ### SV-PIT-020: Simultaneous push and pop change occupancy
@@ -1067,6 +1198,8 @@ end
 **Why the correction works.** With both operations accepted, the second assignment in the incorrect
 version overwrites the first and decrements occupancy. The event-pair case
 leaves occupancy unchanged for simultaneous input and output.
+
+---
 
 <a id="sv-pit-021"></a>
 
@@ -1112,6 +1245,8 @@ ap_command_known: assert property (
 **Why the correction works.** The casex statement can treat decisive unknown bits in 2'bx1 as a match.
 Exact decoding preserves the safe default, and the independent knownness
 assertion diagnoses invalid control observations under the request qualifier.
+
+---
 
 <a id="sv-pit-022"></a>
 
@@ -1166,6 +1301,8 @@ of whether the unique-case no-match warning has been suppressed by that default.
 This remains relevant when the implementation uses `unique case` with a safe default;
 the qualifier does not by itself establish state legality.
 
+---
+
 <a id="sv-pit-023"></a>
 
 ### SV-PIT-023: Synthesis removes an encoding used as a defense
@@ -1218,7 +1355,11 @@ campaign completeness, and fault-model adequacy remain reviewed obligations.
 Functional equivalence alone does not establish preservation of a physical
 countermeasure. Inspect the implemented representation and its required fault response.
 
+---
+
 ## 4. Reset, clocks, and crossings
+
+---
 
 <a id="sv-pit-024"></a>
 
@@ -1256,6 +1397,8 @@ The corrected owner process implements the declared synchronous reset behavior.
 
 An FPGA power-up initializer may be legitimate in a qualified profile; it still
 does not specify the behavior of a later local reset.
+
+---
 
 <a id="sv-pit-025"></a>
 
@@ -1297,6 +1440,8 @@ distribution still require the reviewed primitive and timing/RDC constraints.
 
 The real implementation must use the project's reviewed reset primitive, appropriate
 attributes, placement and timing checks, and a separate release structure per domain.
+
+---
 
 <a id="sv-pit-026"></a>
 
@@ -1345,6 +1490,8 @@ public path from exposing the retained bank.
 Masking the ordinary output does not prove that a debug, test, or subsequent ownership
 path cannot expose the retained bank. Confidentiality must cover those paths too.
 
+---
+
 <a id="sv-pit-027"></a>
 
 ### SV-PIT-027: A clock is built with an ordinary logic gate
@@ -1381,6 +1528,8 @@ data-path control, so enable does not create a new clock event.
 
 If physical clock gating is required, use the qualified clock-gating/buffer primitive
 and its enable, test, and timing contract instead of substituting this example blindly.
+
+---
 
 <a id="sv-pit-028"></a>
 
@@ -1473,6 +1622,8 @@ reported event. A backpressured destination needs acknowledgment after actual ca
 into available storage; independently resetting either side needs an explicit recovery
 protocol such as the separately qualified policy discussed in SV-PIT-030.
 
+---
+
 <a id="sv-pit-029"></a>
 
 ### SV-PIT-029: A pulse disappears in the slower domain
@@ -1539,6 +1690,8 @@ the round-trip handshake; a faster producer needs additional storage.
 Physical synchronizer qualification, coordinated reset, and end-to-end event
 counting remain required. A one-cycle source pulse that ignores `event_ready_o` still
 violates this corrected interface contract.
+
+---
 
 <a id="sv-pit-030"></a>
 
@@ -1623,7 +1776,11 @@ drain/epoch-reconciliation protocol must replace it.
 Old transactions and delayed responses still need an explicit external disposition.
 A synchronizer on a remote reset level alone does not reconcile outstanding effects.
 
+---
+
 ## 5. Handshake, pipelines, and memory
+
+---
 
 <a id="sv-pit-031"></a>
 
@@ -1659,6 +1816,8 @@ assign transfer = valid_o && ready_i;
 **Why the correction works.** The incorrect producer waits for ready and can deadlock with a consumer
 waiting for valid. Advertising an available item independently of ready lets the
 consumer respond, while transfer remains qualified by both signals.
+
+---
 
 <a id="sv-pit-032"></a>
 
@@ -1699,6 +1858,8 @@ condition, preventing metadata from moving to a different transaction.
 Here `ready_i` comes from the consumer and input readiness is `!valid_q || ready_i`.
 The complete example is supplied under `examples/`.
 
+---
+
 <a id="sv-pit-033"></a>
 
 ### SV-PIT-033: A valid pulse is counted as delivery
@@ -1735,6 +1896,8 @@ end
 **Why the correction works.** A held valid during a stall is one unaccepted offer, not a delivery every
 cycle. Counting only valid && ready records the actual accepted event and agrees
 with transaction scoreboards.
+
+---
 
 <a id="sv-pit-034"></a>
 
@@ -1793,6 +1956,8 @@ end
 The positive-stage branch contains all declarations and updates that require
 storage. Payload is meaningful only when output validity is asserted.
 
+---
+
 <a id="sv-pit-035"></a>
 
 ### SV-PIT-035: Extra stages change the contract without updating verification
@@ -1840,6 +2005,8 @@ derived latency. Stall bounds and transaction metadata remain separate checks.
 
 A larger elastic buffer may preserve ordering while still violating this timing
 contract. Its capacity is not evidence that the deadline is met.
+
+---
 
 <a id="sv-pit-036"></a>
 
@@ -1911,6 +2078,8 @@ Data is ignored while invalid. Timing and loop reports must confirm the result.
 A combinational ready chain may be an intentional internal choice. It does not
 by itself promise a timing cut or satisfy another protocol's combinational-path rules.
 
+---
+
 <a id="sv-pit-037"></a>
 
 ### SV-PIT-037: FIFO boundary cases follow an unintended policy
@@ -1949,6 +2118,8 @@ admitting an empty pop. The storage and pointer logic must match this policy.
 
 The memory datapath, read-during-write behavior, pointer updates, and flush handling
 must implement the same policy, especially for `Depth=1`.
+
+---
 
 <a id="sv-pit-038"></a>
 
@@ -2000,6 +2171,8 @@ qualify an arbitrary macro's other collision behavior.
 For a read-first contract, use a target mode or adapter that preserves old data;
 the write-first bypass above would be inappropriate. A behavioral simulation alone
 does not qualify a dual-clock collision window or a macro with different side effects.
+
+---
 
 <a id="sv-pit-039"></a>
 
@@ -2061,6 +2234,8 @@ completion protocol before access resumes.
 Adding an array reset without target analysis may prevent RAM inference. If erasure
 is required, implement and verify a mechanism compatible with the storage technology.
 
+---
+
 <a id="sv-pit-040"></a>
 
 ### SV-PIT-040: An interface hides a semantic incompatibility
@@ -2118,7 +2293,11 @@ assign response = '{
 into response data and request data into status. Named field construction
 implements the stated semantic mapping; width equality alone cannot do that.
 
+---
+
 ## 6. Assertions, formal verification, and oracles
+
+---
 
 <a id="sv-pit-041"></a>
 
@@ -2160,6 +2339,8 @@ public signal, while the independent reset-knownness check diagnoses X/Z.
 
 This checks clock samples. It does not prove recovery/removal timing or absence of
 glitches between edges.
+
+---
 
 <a id="sv-pit-042"></a>
 
@@ -2206,6 +2387,8 @@ required witnesses must fail the campaign gate.
 
 A cover witness establishes reachability of that path, not universal correctness.
 
+---
+
 <a id="sv-pit-043"></a>
 
 ### SV-PIT-043: The harness assumes the property it should prove
@@ -2244,6 +2427,8 @@ obligation; the cover separately checks that the capacity boundary is reachable.
 
 The harness still must specify initial state, reset, and permitted inputs. Legitimate
 environment assumptions remain when the contract justifies them.
+
+---
 
 <a id="sv-pit-044"></a>
 
@@ -2296,6 +2481,8 @@ enable is sparse. Reset invalidation and eligible-sample counting must agree
 with the monitored history domain. Exercise sparse enables, a check before
 the Nth eligible historical sample, and reset between eligible samples. See
 [the authored gated-history explanation][ref-the-authored-gated-history-explanation].
+
+---
 
 <a id="sv-pit-045"></a>
 
@@ -2370,7 +2557,11 @@ The corrected behavior remains safe under an indefinite stall and provides
 bounded local reporting without dropping the pending item. Eventual delivery
 still requires real cooperation; a local timeout cannot create it.
 
+---
+
 ## 7. Security and interpretation of results
+
+---
 
 <a id="sv-pit-046"></a>
 
@@ -2412,6 +2603,8 @@ decision at the actual write point; its assertion observes that same enable.
 
 The checker must observe the signal that reaches the memory. Checking an unrelated
 response error bit would not establish absence of a write.
+
+---
 
 <a id="sv-pit-047"></a>
 
@@ -2458,6 +2651,8 @@ lifecycle restrictions or imply permission for every other debug capability.
 
 Lifecycle decoding, boot accessibility before the first clock, partial resets, and
 all other debug capabilities need their own implementation checks.
+
+---
 
 <a id="sv-pit-048"></a>
 
@@ -2507,6 +2702,8 @@ owner actually clears the storage and gives wipe priority over load.
 Copies in FIFOs, memories, pipelines, and derived state remain separate obligations.
 Wipe completion must cover all required copies and temporal priorities. Clearing this
 digital register does not by itself establish resistance to physical remanence.
+
+---
 
 <a id="sv-pit-049"></a>
 
@@ -2565,6 +2762,8 @@ subsequent samples without done, then done on the fourth. Overlapping requests,
 unsolicited completions, and secret-dependent public backpressure require their own
 properties if the interface permits them. Physical evaluation remains separate.
 
+---
+
 <a id="sv-pit-050"></a>
 
 ### SV-PIT-050: A bounded result becomes a general guarantee
@@ -2620,6 +2819,8 @@ A complete SBY task also needs its script/files sections, selected engines, and
 identified harness. This illustrative classifier has no executed proof result associated
 with it and cannot validate a tool-result parser that supplied incorrect metadata.
 
+---
+
 <a id="sv-pit-051"></a>
 
 ### SV-PIT-051: The first byte is authorized but the last is not
@@ -2662,6 +2863,8 @@ authorized.
 
 This checks one interval. Region precedence, remapping, alignment, and authorization
 attributes remain part of the complete access-control design.
+
+---
 
 <a id="sv-pit-052"></a>
 
@@ -2728,6 +2931,8 @@ local copy. Entropy quality, reseeding, security strength, and source-failure
 handling must be established for the source itself; varied stimulus is not
 substitute evidence.
 
+---
+
 <a id="sv-pit-053"></a>
 
 ### SV-PIT-053: Assertions exist in the source but not in execution
@@ -2793,6 +2998,8 @@ The negative fixture belongs in an isolated qualification gate. It must not ente
 a normal product regression as an ignored error; a missing expected diagnostic or a
 passing process must fail its outer test.
 
+---
+
 <a id="sv-pit-054"></a>
 
 ### SV-PIT-054: The oracle reproduces the DUT's error
@@ -2835,11 +3042,15 @@ with a wrapped DUT at the wrong value. The corrected oracle uses unbounded
 arithmetic before applying the output contract and should be checked against
 independent boundary vectors such as 255 + 1.
 
+---
+
 ## Additional cases: inference, constraints, and observability
 
 The following scenarios connect language and implementation rules to diagnostic
 contracts. Debug scenarios are engineering generalizations; they do not automatically
 attribute every symptom to the repository used as a case study.
+
+---
 
 <a id="sv-pit-055"></a>
 
@@ -2879,6 +3090,8 @@ declares a continuous net assignment. Similar spelling does not make the two for
 interchangeable. Initializing an automatic local in a pure function may legitimately
 compute a value per call; that is a different lifetime and context.
 
+---
+
 <a id="sv-pit-056"></a>
 
 ### SV-PIT-056: A logical operator replaces mask intersection or reduction
@@ -2914,6 +3127,8 @@ the required false result. Four-state propagation still needs its own review.
 
 Replacing replicated-mask muxes with `?:`, or the reverse, also requires an X/Z
 propagation review. Equivalence over 0/1 does not establish four-state equivalence.
+
+---
 
 <a id="sv-pit-057"></a>
 
@@ -2977,6 +3192,8 @@ effective, verified in reports; blindly deleting all exceptions is not the remed
 See [AMD UG949, Clock Exceptions Precedence Over
 `set_max_delay`][ref-amd-ug949-clock-exceptions-precedence-over-set-max-d].
 Other tools require their own precedence analysis.
+
+---
 
 <a id="sv-pit-058"></a>
 
@@ -3052,6 +3269,8 @@ an area adjustment. Check inferred modes and future read effects. Dual-clock mac
 require their specified collision windows. Source:
 [Altera, Check Read-During-Write Behavior][ref-altera-check-read-during-write-behavior].
 
+---
+
 <a id="sv-pit-059"></a>
 
 ### SV-PIT-059: Fields from different epochs form a false snapshot
@@ -3124,6 +3343,8 @@ Reset invalidates any interrupted host read; the host restarts the snapshot
 transaction. Tag wrap, ownership changes, CDC to the host, and software-visible field
 encoding require the additional rules promised by the full snapshot contract.
 
+---
+
 <a id="sv-pit-060"></a>
 
 ### SV-PIT-060: A trace register is mistaken for guaranteed delivery
@@ -3190,6 +3411,8 @@ makes drop-new loss visible without backpressuring the core.
 
 This sticky indication reports that some loss occurred; exact loss counts or sequence
 reconstruction require the stronger metadata promised by the trace contract.
+
+---
 
 <a id="sv-pit-061"></a>
 
@@ -3291,6 +3514,8 @@ This fragment is not a complete AXI bridge: independent address/data acceptance,
 read/write responses, identifiers, and legal abort/reset need their own ledger. An
 in-flight side effect cannot be retried safely merely because the local host timed out.
 
+---
+
 <a id="sv-pit-062"></a>
 
 ### SV-PIT-062: Halt or one step cycle is mistaken for quiescence
@@ -3373,7 +3598,11 @@ A step checker counts the accepted instruction and its retirement/defined abort,
 not only enabled clocks. Timers, DMA, debug-induced effects, traps, and any activities
 that continue while halted must remain explicit in the architecture contract.
 
+---
+
 ## Additional cases: flow control, proof models, and security
+
+---
 
 <a id="sv-pit-063"></a>
 
@@ -3436,6 +3665,8 @@ implementation obligations. No fresh randomness is required merely to make this 
 **Source and scope:** [NIST SP 800-38D][ref-nist-sp-800-38d], Sections 8 and 9.1. Do not classify this
 automatically as a CBC unpredictable-IV weakness; the algorithm and construction determine the relevant property.
 
+---
+
 <a id="sv-pit-064"></a>
 
 ### SV-PIT-064: An invalid encoded control becomes an authorization
@@ -3479,6 +3710,8 @@ functional decoding rule.
 
 **Source and scope:** [OpenTitan lifecycle controls][ref-opentitan-lifecycle-controls] demonstrate exact multibit
 meanings; this illustrative helper is not a replacement for a qualified security primitive.
+
+---
 
 <a id="sv-pit-065"></a>
 
@@ -3557,6 +3790,8 @@ generalized beyond the declared channel policy.
 testing and low-power channel recovery. This sender is a teaching fragment, not the OpenTitan differential
 protocol. [CWE-1320](https://cwe.mitre.org/data/definitions/1320.html) is applicable only when the finding's
 actual cause fits its alert-protection definition.
+
+---
 
 <a id="sv-pit-066"></a>
 
@@ -3661,6 +3896,8 @@ zeroization. The caller must enforce the stated input/result sequencing and fixe
 authenticated-release contract. The internal buffering design is an engineering adaptation; no GCM execution,
 cryptographic certification, or formal proof is claimed.
 
+---
+
 <a id="sv-pit-067"></a>
 
 ### SV-PIT-067: A synchronizer is embedded in an unsafe topology
@@ -3751,6 +3988,8 @@ actual protocol instead of waiving all fanout by name.
 consulted as edition 2026.2. These target-specific reports support the structural
 review; a passing report is not a substitute for the crossing's protocol contract.
 
+---
+
 <a id="sv-pit-068"></a>
 
 ### SV-PIT-068: An arbiter changes the owner of a stalled offer
@@ -3831,6 +4070,8 @@ assumptions rather than treating round robin as an unconditional latency proof.
 
 **Technical basis:** Check that a stalled grant holds its selected input, and that round-robin priority
 advances only when service is accepted.
+
+---
 
 <a id="sv-pit-069"></a>
 
@@ -3946,6 +4187,8 @@ motivate credit flow and local arithmetic. Duplicate rejection and the original 
 bundle's explicit ownership policy; the cited standalone counter does not implement this protocol or
 establish its recovery guarantees.
 
+---
+
 <a id="sv-pit-070"></a>
 
 ### SV-PIT-070: A clock assumption removes the crossing being verified
@@ -4010,6 +4253,8 @@ must come from the real environment contract.
 
 **Primary references:** [YosysHQ AP011, clock signals][ref-yosyshq-ap011-clock-signals]
 and [SBY global-clock extension](https://symbiyosys.readthedocs.io/en/latest/verilog.html#global-clock).
+
+---
 
 <a id="sv-pit-071"></a>
 
@@ -4081,6 +4326,8 @@ random exploration.
 **Primary references:** [Google, random-function policy][ref-google-random-function-policy]
 and [Accellera primary discussion of thread random stability](https://www.accellera.org/images/eda/sv-ec/8489.html).
 
+---
+
 <a id="sv-pit-072"></a>
 
 ### SV-PIT-072: Register-model bookkeeping is mistaken for a DUT check
@@ -4139,6 +4386,8 @@ that outcome explicit.
 **Primary references:** [Accellera UVM 1.2 User's Guide, §§5.2–5.3][ref-accellera-uvm-1-2-user-s-guide-5-2-5-3],
 lowRISC RAL concurrency warning,
 and [Doulos Register Layer guidance][ref-doulos-register-layer-guidance].
+
+---
 
 <a id="sv-pit-073"></a>
 
@@ -4214,6 +4463,8 @@ endmodule : timing_storage_demo
 the requested half-period. A selected simulator must still demonstrate the expected
 13 ns measurement. [Primary explanation of the integral conversion][ref-primary-explanation-of-the-integral-conversion].
 
+---
+
 <a id="sv-pit-074"></a>
 
 ### SV-PIT-074: A two-state model boundary makes an unknown comparison pass
@@ -4270,6 +4521,8 @@ end
 compares it without first discarding information. This addresses the adapter defect;
 the foreign algorithm and its ABI remain separate verification obligations.
 
+---
+
 <a id="sv-pit-075"></a>
 
 ### SV-PIT-075: A derived phase silently removes its base checker connection
@@ -4317,6 +4570,8 @@ phase termination, and subscriber lifetime still retain their own obligations.
 
 **Primary references:** [Google, phase methods][ref-google-phase-methods]
 and [Accellera UVM 1.2 User's Guide, §2.3.3 analysis communication][ref-accellera-uvm-1-2-user-s-guide-5-2-5-3].
+
+---
 
 <a id="sv-pit-076"></a>
 
@@ -4402,7 +4657,11 @@ The known-value policy, reset history, and precise aggregate-event contract abov
 are this guide's explicit example assumptions; they are not a claim that SBY
 provides four-state simulation.
 
+---
+
 ## Advanced cases: publication, power, ownership, and implementation
+
+---
 
 <a id="sv-pit-077"></a>
 
@@ -4475,6 +4734,8 @@ clocked destination, and delayed remote pointer use. The skipped-sample witness 
 that stated sampling architecture and the Gray sequence, rather than a claim that every Gray-crossing macro
 permits skipped counts.
 
+---
+
 <a id="sv-pit-078"></a>
 
 ### SV-PIT-078: The wake request is stored on the clock that must wake
@@ -4536,6 +4797,8 @@ QACTIVE behavior and externally initiated wake;
 [OpenTitan power manager](https://opentitan.org/book/hw/ip/pwrmgr/doc/theory_of_operation.html),
 always-on slow FSM and wakeup recording. This coalescing latch is an original
 illustration, not copied implementation code.
+
+---
 
 <a id="sv-pit-079"></a>
 
@@ -4601,6 +4864,8 @@ polarity rule for them.
 for explicit live-domain isolation controls and ordering. The polarity witness
 is the original Boolean consequence of the active-low protocol defined above;
 it is not a claim that the cited AST exposes this example interface.
+
+---
 
 <a id="sv-pit-080"></a>
 
@@ -4682,6 +4947,8 @@ Solution][ref-build-reliable-and-efficient-reset-networks-with-a-c],
 DVCon Europe 2020, reset-assertion metastability problem and mux/clock isolation
 or reset-order solutions. The code and maintenance contract above are original.
 
+---
+
 <a id="sv-pit-081"></a>
 
 ### SV-PIT-081: Per-chain MTBF is mistaken for the design reliability budget
@@ -4758,6 +5025,8 @@ Calculation][ref-quartus-prime-pro-design-recommendations-synchronize],
 explicit activity semantics. The historical white paper's device constants must
 not be transferred to a different device, process, or implementation.
 
+---
+
 <a id="sv-pit-082"></a>
 
 ### SV-PIT-082: Removing a reset assignment leaves an unintended hold
@@ -4819,6 +5088,8 @@ example does not prohibit such a contract.
 **Technical basis:** [AMD UG949, Issues When Trying to Eliminate Reset in HDL
 Code][ref-amd-ug949-issues-when-trying-to-eliminate-reset-in-h].
 The example is original and makes its sampling requirement explicit.
+
+---
 
 <a id="sv-pit-083"></a>
 
@@ -4885,6 +5156,8 @@ dropping a request signal is not retroactive cancellation.
 identifies application dependencies as necessary gating information. The transaction
 lifetime failure and correction above are an original consequence of the explicitly
 stated acceptance contract.
+
+---
 
 <a id="sv-pit-084"></a>
 
@@ -4953,6 +5226,8 @@ software arithmetic reference, not an SV coding mandate. [Altera Design Recommen
 Adder Trees](https://docs.altera.com/r/docs/683082/25.1/quartus-prime-pro-edition-user-guide/adder-trees)
 motivates evaluating tree structure for the selected FPGA. The saturation
 counterexample and its SystemVerilog implementation are original.
+
+---
 
 <a id="sv-pit-085"></a>
 
@@ -5034,6 +5309,8 @@ The module accepts no new input until both obligations are complete.
 caveat](https://fpgacpu.ca/fpga/Pipeline_Fork_Blocking.html). The code above is an original buffered
 illustration, not a copy or verification of those implementations.
 
+---
+
 <a id="sv-pit-086"></a>
 
 ### SV-PIT-086: Ordering ownership is released before the response completes
@@ -5105,6 +5382,8 @@ system still requires the dependency review specified by SV-ARC-042.
 
 **Technical basis:** AMD PG059 v2.1 [documented cross-destination deadlock][ref-documented-cross-destination-deadlock]
 and [single-destination policy lifetime][ref-single-destination-policy-lifetime].
+
+---
 
 <a id="sv-pit-087"></a>
 
@@ -5178,6 +5457,8 @@ otherwise safely reconciled.
 fetch][ref-ibex-instruction-fetch]. The capacity rule is this guide's policy; the example does not
 instantiate or verify those external blocks.
 
+---
+
 <a id="sv-pit-088"></a>
 
 ### SV-PIT-088: A partial write gives corrupt retained bytes a fresh valid codeword
@@ -5229,6 +5510,8 @@ not be bypassed merely because new ECC can be computed.
 **Technical basis:** OpenTitan SRAM controller [RMW integrity policy][ref-rmw-integrity-policy]
 and AMD AM011 [uncorrectable RMW refusal][ref-uncorrectable-rmw-refusal].
 The error policy here is explicit and need not match every product's chosen response.
+
+---
 
 <a id="sv-pit-089"></a>
 
@@ -5303,6 +5586,8 @@ Its documented blocking of conflicting accesses during correction illustrates th
 ownership principle. This historical source is used for a concurrency pattern,
 not as a current product recommendation.
 
+---
+
 <a id="sv-pit-090"></a>
 
 ### SV-PIT-090: A read bypasses an accepted write that has not reached memory
@@ -5363,6 +5648,8 @@ weaker visibility semantics.
 write forwarding](https://opentitan.org/book/hw/ip/sram_ctrl/doc/theory_of_operation.html).
 The example chooses interlocking to illustrate the same visibility obligation
 without relying on a particular memory macro's collision behavior.
+
+---
 
 <a id="sv-pit-091"></a>
 
@@ -5427,6 +5714,8 @@ commands are illustrative and were not executed in Vivado for this delivery.
 **Technical basis:** [AMD UG1292 v2024.1, Avoiding Positive Hold Requirements,
 p.4][ref-amd-ug1292-v2024-1-avoiding-positive-hold-requiremen]
 and [UG903, Multicycle Paths](https://docs.amd.com/r/en-US/ug903-vivado-using-constraints/Multicycle-Paths).
+
+---
 
 <a id="sv-pit-092"></a>
 
@@ -5522,6 +5811,8 @@ bank can be overwritten does not provide this guarantee.
 **Technical basis:** [NVDLA ping-pong register ownership][ref-nvdla-ping-pong-register-ownership]
 illustrates separation of configuration under preparation from configuration in
 use. The captured-range example is this guide's original local illustration.
+
+---
 
 <a id="sv-pit-093"></a>
 
@@ -5624,7 +5915,11 @@ requires exclusive access for its two-write sequence. The owner-tagged alternati
 here is an original integration pattern, not a claim that OpenTitan's primitive
 contains this owner field or provides arbitration across all masters.
 
+---
+
 ## Further cases: bus effects, arithmetic, and verification semantics
+
+---
 
 <a id="sv-pit-094"></a>
 
@@ -5764,6 +6059,8 @@ A3.3.1 AXI4 write-response dependencies and B1.1 AXI4-Lite definition, and indep
 atomic-operation filter. The example is an original restricted write collector, not a verified copy of
 either implementation or a complete AXI4-Lite peripheral.
 
+---
+
 <a id="sv-pit-095"></a>
 
 ### SV-PIT-095: Width conversion sends the right bits to the wrong byte lanes
@@ -5835,6 +6132,8 @@ the destination lanes without changing their byte addresses. This differs from
 **Technical basis:** Arm [IHI 0022 Issue K](https://documentation-service.arm.com/static/651c285c15583d1bff972f94),
 A4.2.1–A4.2.4, particularly narrow transfers and byte invariance. The restricted
 selector and its acceptance evidence are this guide's original illustration.
+
+---
 
 <a id="sv-pit-096"></a>
 
@@ -5980,6 +6279,8 @@ effects are separate guarantees. The decision to issue work not yet accepted
 after an earlier error remains protocol-specific; this example already owns two
 child completions.
 
+---
+
 <a id="sv-pit-097"></a>
 
 ### SV-PIT-097: An early error response truncates the remaining burst
@@ -6098,6 +6399,8 @@ A4.3.2. These editions require complete read-transfer counts despite errors for
 their applicable profiles. The original slice is an illustrative endpoint and
 has not undergone an external protocol-certification campaign.
 
+---
+
 <a id="sv-pit-098"></a>
 
 ### SV-PIT-098: Adding half implements the wrong midpoint rounding policy
@@ -6150,6 +6453,8 @@ requires a new endpoint analysis; a statistical bias claim also needs an input m
 describes midpoint parity as part of the selected rounding mode. The example is an
 original arithmetic implementation, not an assertion about DSP resource inference.
 
+---
+
 <a id="sv-pit-099"></a>
 
 ### SV-PIT-099: An arithmetic shift changes truncating signed division
@@ -6198,6 +6503,8 @@ shift form does not establish a resource or timing improvement over synthesis of
 documents truncating Verilog division separately from floored division. The correction
 is derived for this declared constant-divisor contract.
 
+---
+
 <a id="sv-pit-100"></a>
 
 ### SV-PIT-100: Absolute value leaves the minimum negative input negative
@@ -6245,6 +6552,8 @@ silently replace an exact-result or error-reporting contract.
 **Technical basis:** [Arm CMSIS-DSP v1.17.1, Vector Absolute Value][ref-arm-cmsis-dsp-v1-17-1-vector-absolute-value]
 provides an explicit saturating endpoint policy for Q7/Q15/Q31 formats. This original
 SV fragment illustrates that numeric policy without claiming an Arm implementation.
+
+---
 
 <a id="sv-pit-101"></a>
 
@@ -6334,6 +6643,8 @@ requires source activity across switching. [AMD UG572 revision 1.11, BUFGCTRL][r
 describes the relevant edge sequence and different CE/S/IGNORE behavior. These are
 specific primitive profiles, not one universal clock-mux circuit or timing bound.
 
+---
+
 <a id="sv-pit-102"></a>
 
 ### SV-PIT-102: A narrow divider invariant accepts a modular alias
@@ -6410,6 +6721,8 @@ is a primary example of an architectural quotient/remainder identity. This check
 unsigned domain, width bound, counterexample, and exception separation are original
 derivations; it is not a complete RISC-V instruction checker.
 
+---
+
 <a id="sv-pit-103"></a>
 
 ### SV-PIT-103: Overlapping assertions overwrite one shared expected value
@@ -6466,6 +6779,8 @@ does not provide arbitrary-ID matching or a complete protocol checker.
 The example applies that language behavior to a declared pipeline contract;
 frontend support and temporal execution require separate qualification.
 
+---
+
 <a id="sv-pit-104"></a>
 
 ### SV-PIT-104: A ranged antecedent checks more endpoints than the contract
@@ -6518,6 +6833,8 @@ there is no universal preference for `first_match`.
 This example uses a finite range and a first-grant specification; the source
 does not justify changing an every-grant requirement or claim tool portability.
 
+---
+
 <a id="sv-pit-105"></a>
 
 ### SV-PIT-105: Simulation finishes with an unresolved weak consequent
@@ -6569,6 +6886,8 @@ this completion policy on a test that explicitly permits outstanding work.
 The recommendation is conditional on the stated simulation completion contract,
 and its failure propagation must be qualified in the actual tool.
 
+---
+
 <a id="sv-pit-106"></a>
 
 ### SV-PIT-106: Assertion diagnostics print values different from those checked
@@ -6616,6 +6935,8 @@ a separate scheduling analysis.
 [property operands versus action-block operands][ref-property-operands-versus-action-block-operands].
 The source describes language scheduling; this example derives a diagnostic
 policy and makes no claim about an untested simulator's reporting behavior.
+
+---
 
 <a id="sv-pit-107"></a>
 
@@ -6687,6 +7008,8 @@ and Dave Rich's explanation of
 These authored language examples support the sampling boundary; they do not
 qualify this checker in a particular simulator or formal engine.
 
+---
+
 <a id="sv-pit-108"></a>
 
 ### SV-PIT-108: Forked loop workers observe the final loop index
@@ -6745,6 +7068,8 @@ cleanup.
 The source establishes the scheduling/lifetime distinction; it is not a
 recommendation to add parallelism without a process-ownership contract.
 
+---
+
 <a id="sv-pit-109"></a>
 
 ### SV-PIT-109: Reusing a transaction object changes retained observations
@@ -6800,6 +7125,8 @@ unnecessary. A shallow copy does not separate nested object state.
 The original discussion uses UVM, but this example deliberately demonstrates
 ordinary SV object identity. Parsing or running it does not qualify a UVM
 library, transaction implementation, or complete scoreboard.
+
+---
 
 <a id="sv-pit-110"></a>
 
@@ -6896,6 +7223,8 @@ also distinguishes disposal from unfinished session termination. This original
 zero-filled register example illustrates the temporal policy; it does not reproduce
 OpenTitan's entropy overwrite mechanism or establish a product vulnerability.
 
+---
+
 <a id="sv-pit-111"></a>
 
 ### SV-PIT-111: DMA success is published when a write is only accepted
@@ -6990,7 +7319,11 @@ and [Linux memory-barrier guide](https://docs.kernel.org/6.18/core-api/wrappers/
 explain the matching software-side ownership and visibility obligations. The
 generic completion-owner pattern is an original integration-policy example.
 
+---
+
 ## Further cases: vendor integration and verification code
+
+---
 
 <a id="sv-pit-112"></a>
 
@@ -7061,6 +7394,8 @@ still need to be revisited if the element type or number of elements changes.
 [array-reduction overflow][ref-array-reduction-overflow]
 and [expression context versus a reduction's internal type][ref-expression-context-versus-a-reduction-s-internal-typ].
 The selected width and module are this guide's adaptation, not a vendor template.
+
+---
 
 <a id="sv-pit-113"></a>
 
@@ -7164,6 +7499,8 @@ background process requiring further cleanup.
 and [Dave Rich's authored isolation explanation][ref-dave-rich-s-authored-isolation-explanation].
 The explicit deterministic witness is this guide's original example.
 
+---
+
 <a id="sv-pit-114"></a>
 
 ### SV-PIT-114: A propagation-delay chain becomes a pulse-width contract
@@ -7251,6 +7588,8 @@ event capture, or a subcycle pulse macro.
 Use Synchronous Pulse
 Generators](https://docs.altera.com/r/docs/683082/25.1/quartus-prime-pro-edition-user-guide/use-synchronous-pulse-generators),
 body reviewed 2026-12-04. The normative correction is this guide's scoped policy.
+
+---
 
 <a id="sv-pit-115"></a>
 
@@ -7406,6 +7745,8 @@ contract in [SV-VER-033](sv-compliance.md#sv-ver-033). NVIDIA's
 also distinguish stall observations from data-work events; the example does not
 claim to implement those device-specific counters.
 
+---
+
 <a id="sv-pit-116"></a>
 
 ### SV-PIT-116: A downstream alarm test is reported as detector coverage
@@ -7510,6 +7851,8 @@ distinguishes injection from the memory access that activates it and describes
 endpoint-specific re-arm needs. [NXP AN5284 Rev. 0, section 5][ref-nxp-an5284]
 also distinguishes a latched fault from an enabled reaction. This example is an
 original logical teaching fixture, not code from either vendor.
+
+---
 
 <a id="sv-pit-117"></a>
 
@@ -7633,6 +7976,8 @@ separate queue; this monitor only coalesces the reaction obligation.
 provides a product example of a fault supervisor whose active timeout is not
 restarted by later faults. The four-cycle circuit above is this guide's original
 illustration, not the ST FCCU/FOSU implementation or its qualified timing.
+
+---
 
 <a id="sv-pit-118"></a>
 
@@ -7784,6 +8129,8 @@ adds input-filter disagreement and recovery considerations. This profile is not 
 universal electrical rule for every I2C speed mode, I3C, or SMBus implementation.
 No analog timing or complete bus compliance follows from these logical examples.
 
+---
+
 <a id="sv-pit-119"></a>
 
 ### SV-PIT-119: Low write enable is mistaken for memory timing safety
@@ -7857,7 +8204,11 @@ body reviewed 2026-12-04, describes the write-enable-low caveat and target-speci
 clock/control protection options. The release policy is this guide's synthesis of
 those obligations.
 
+---
+
 ## Further cases: specialist forum discussions
+
+---
 
 <a id="sv-pit-120"></a>
 
@@ -7945,6 +8296,8 @@ synchronization or permission for another process to drive that variable.
 **Technical basis:** StephenH's authored
 [task-output and automatic-reference explanation][ref-task-output-and-automatic-reference-explanation].
 The code and observation contract above are original adaptations.
+
+---
 
 <a id="sv-pit-121"></a>
 
@@ -8069,6 +8422,8 @@ The [SV-EC event-proposal discussion](https://www.accellera.org/images/eda/sv-ec
 provides historical context for event-ordering races; its draft proposals are
 not treated as the current language standard.
 
+---
+
 <a id="sv-pit-122"></a>
 
 ### SV-PIT-122: A nonempty registered-read FIFO is mistaken for a valid output
@@ -8169,6 +8524,8 @@ and John_H/Peter Alfke's 2007-06-02 discussion of [prefetching synchronous
 FIFO reads](https://www.fpgarelated.com/showthread/comp.arch.fpga/63526-1.php).
 These are historical authored explanations. The code and its conservative
 timing contract above are original examples, not vendor FIFO implementations.
+
+---
 
 <a id="sv-pit-123"></a>
 
@@ -8283,6 +8640,8 @@ saturation, clear/load controls, or clock enables need a new alignment derivatio
 His staged-carry explanation motivates this independently written example;
 historical placement and device-performance advice is not a current-target claim.
 
+---
+
 <a id="sv-pit-124"></a>
 
 ### SV-PIT-124: A sampling guard is mistaken for a coverage-model exclusion
@@ -8394,6 +8753,8 @@ a different, explicitly reviewed coverage model.
 [bin construction versus sampling](https://verificationacademy.com/forums/t/writing-coverpoints-using-with-clause/38816)
 and [why `iff` does not exclude a bin][ref-why-iff-does-not-exclude-a-bin].
 The requirement to preserve and review the denominator is this guide's policy.
+
+---
 
 <a id="sv-pit-125"></a>
 
@@ -8507,6 +8868,8 @@ A historical [Accellera wrapper-object discussion][ref-accellera-wrapper-object-
 illustrates why the selected tool and reporting switches require qualification;
 its reported differences are not generalized to current tool versions.
 
+---
+
 <a id="sv-pit-126"></a>
 
 ### SV-PIT-126: Callback arrival order changes the reference model configuration
@@ -8604,7 +8967,11 @@ especially Dave Rich's conditional collection advice, and the firsthand
 [configuration/data ordering report][ref-configuration-data-ordering-report].
 The complete-epoch implementation is this guide's original, scoped design choice.
 
+---
+
 ## Further cases: deeper community design discussions
+
+---
 
 <a id="sv-pit-127"></a>
 
@@ -8744,6 +9111,8 @@ describe transaction boundaries and idle serial clocks. The particular abort
 bug, synchronous contract, and code above are original deductions from that
 interface distinction, not claims that those threads implement this receiver.
 
+---
+
 <a id="sv-pit-128"></a>
 
 ### SV-PIT-128: Absolute timestamp comparisons fail when a counter wraps
@@ -8840,6 +9209,8 @@ discussions; the SystemVerilog sizing above is an explicit adaptation.
 [RFC 1982 sections 3.2 and 5.2](https://www.rfc-editor.org/rfc/rfc1982.html#section-3.2)
 corroborate half-range ordering ambiguity. This guide does not import DNS
 protocol requirements into an RTL timer.
+
+---
 
 <a id="sv-pit-129"></a>
 
@@ -8956,6 +9327,8 @@ the generated address to the exact requested value.
 and the Rich/Ajeetha discussion of
 [scope and `local::`](https://web.archive.org/web/20250806000310/https://forums.accellera.org/topic/1235-stdrandomize-vs-randomize-vs-thisrandomize-and-scope/).
 The paired feasibility checks are this guide's verification policy.
+
+---
 
 <a id="sv-pit-130"></a>
 
@@ -9076,6 +9449,8 @@ and Dave Rich's distinction between
 [object and scope randomization][ref-object-and-scope-randomization].
 The documented ownership and recovery requirement is this guide's policy.
 
+---
+
 <a id="sv-pit-131"></a>
 
 ### SV-PIT-131: A procedural constraint helper is assumed to solve backward
@@ -9187,6 +9562,8 @@ and Dave Rich's explanation of
 [functions inside constraints](https://verificationacademy.com/forums/t/using-functions-inside-constraints/45996).
 Neither discussion establishes an unavoidable failure on every simulator or seed.
 
+---
+
 <a id="sv-pit-132"></a>
 
 ### SV-PIT-132: Opposite unpacked-array directions silently exchange lane identities
@@ -9256,6 +9633,8 @@ positional contract; array direction alone does not define protocol endianness.
 The historical [Accellera issue 2380 proposal](https://accellera.org/images/eda/sv-bc/att-9676/2380-proposal-v2A.pdf)
 records the positional correspondence discussion; it is not substituted for the
 project's selected IEEE language edition.
+
+---
 
 <a id="sv-pit-133"></a>
 
@@ -9370,6 +9749,8 @@ Verilator's authored output-argument optimization correction
 illustrates why exact tool versions and observable side-effect checks also matter;
 it does not establish a defect in every release or in the examples above.
 
+---
+
 <a id="sv-pit-134"></a>
 
 ### SV-PIT-134: An unknown expected value becomes an inside wildcard pattern
@@ -9451,6 +9832,8 @@ and Dave Rich's explanation of
 patterns][ref-intentional-wildcard-comparisons-and-constant-synthe].
 The examples impose the explicit known-value contract above; they do not ban
 specified wildcard decoding.
+
+---
 
 <a id="sv-pit-135"></a>
 
@@ -9567,6 +9950,8 @@ implementation; silently using it here would lose its acknowledgment.
 cycle, count accepted requests separately from responses. A single-pending bridge must retain its acceptance
 state across stalls.
 
+---
+
 <a id="sv-pit-136"></a>
 
 ### SV-PIT-136: Rounding a small negative value to zero is mistaken for overflow
@@ -9682,6 +10067,8 @@ complete range check, and witness here are original. This case is distinct from
 the midpoint-policy failure in SV-PIT-098: both alternatives above round ties
 correctly before the incorrect one misclassifies the result.
 
+---
+
 <a id="sv-pit-137"></a>
 
 ### SV-PIT-137: An all-input join waits for an unselected alternative
@@ -9792,6 +10179,8 @@ can limit its handshake to the selected participants. The command channel and ex
 restricted illustrations; neither source is a proof of their composition. See the ownership obligations in
 [SV-ARC-041](sv-module-architecture.md#sv-arc-041).
 
+---
+
 <a id="sv-pit-138"></a>
 
 ### SV-PIT-138: A child output assumption suppresses the parent's input violation
@@ -9894,6 +10283,8 @@ explains explicitly removed output drivers. The conditional abstraction and
 two-bit example here are this guide's adaptation. `anyseq` and the transformed
 proof model require qualification in the selected frontend.
 
+---
+
 <a id="sv-pit-139"></a>
 
 ### SV-PIT-139: Nested implication makes a required intermediate event optional
@@ -9972,6 +10363,8 @@ and his
 [2021 state-sequence discussion][ref-2021-state-sequence-discussion].
 The fixed two-step requirement and original code here avoid the separate
 issues of unbounded completion and choosing among ranged antecedent matches.
+
+---
 
 <a id="sv-pit-140"></a>
 
@@ -10138,6 +10531,8 @@ and implementation here are original applications of that mechanism. See
 [SV-ARC-016](sv-module-architecture.md#sv-arc-016) and
 [SV-ARC-042](sv-module-architecture.md#sv-arc-042).
 
+---
+
 <a id="sv-pit-141"></a>
 
 ### SV-PIT-141: A word-level bank selector loses untouched bytes after a masked write
@@ -10285,6 +10680,8 @@ writes to distinct bytes and serialize those writes. The per-byte teaching
 implementation, conflict policy, and failure witness above are original design
 choices derived from that granularity issue; they are not an implementation or
 performance result copied from either paper.
+
+---
 
 <a id="sv-pit-142"></a>
 
@@ -10437,6 +10834,8 @@ provides a related atomic sample/effect example: selecting an interrupt ID and
 clearing its pending bit are coupled before returning that ID. PLIC claim behavior
 is not the bitmap-register specification implemented here. The event priority,
 single-slot transport, and reset contract above are original scoped choices.
+
+---
 
 <a id="sv-pit-143"></a>
 
@@ -10636,6 +11035,8 @@ Tynan McAuley and Howard Mao's authored [2020 Chipyard
 discussion](https://groups.google.com/g/chipyard/c/dGCYZZB12is) analyzes the distinct allocation and
 reordering obligations of an AXI-to-TileLink path. That historical discussion is evidence for the design
 failure mechanism, not a claim that a current upstream revision retains the reported defect.
+
+---
 
 <a id="sv-pit-144"></a>
 
@@ -10866,6 +11267,8 @@ and pinned `tlul_assert.sv`
 explicitly handle a current accepted request when checking a combinational
 response. The client above is an original teaching example, not that checker.
 
+---
+
 <a id="sv-pit-145"></a>
 
 ### SV-PIT-145: A clock-failure watchdog stops with the clock it must monitor
@@ -11011,6 +11414,8 @@ describes reference-based measurements and a bounded handshake for stopped-clock
 detection resolution, timeout windows, and calibration validity. The heartbeat divider, timer, and numerical
 operating profile above are original teaching choices, not either source's implementation.
 
+---
+
 <a id="sv-pit-146"></a>
 
 ### SV-PIT-146: One completion satisfies several overlapping assertion attempts
@@ -11151,6 +11556,8 @@ and his [FIFO uniqueness discussion](https://systemverilog.us/vf/Uniqueness_v2.p
 The bounded age-queue observer above is this guide's original adaptation; it does
 not copy assertion-action side effects from the sources. Temporal-operator support
 and the checker execution must be qualified on the actual verification backend.
+
+---
 
 <a id="sv-pit-147"></a>
 
@@ -11308,6 +11715,8 @@ while his [Number of Trailing Zeros](https://fpgacpu.ca/fpga/Number_of_Trailing_
 word-width result on all-zero input. These are different useful contracts. For a non-power-of-two width,
 test the empty-input result separately from a valid encoded index.
 
+---
+
 <a id="sv-pit-148"></a>
 
 ### SV-PIT-148: Synchronizer skew turns an ordinary data transition into a control symbol
@@ -11447,6 +11856,8 @@ simulate metastability or qualify a complete I2C implementation.
 [NXP UM10204 revision 7.0][ref-nxp-um10204-revision-7-0], section 3.1.4, Table 11 and its notes, and Figure
 38 define the relevant symbols and physical timing. The source fix and the finite example are not claims of
 complete product or standards compliance.
+
+---
 
 <a id="sv-pit-149"></a>
 
@@ -11617,6 +12028,8 @@ Its process-guard API is marked `@uvm-contrib`; do not present it as a universal
 available IEEE 1800.2 requirement. The original semaphore witness does not execute
 or qualify UVM.
 
+---
+
 <a id="sv-pit-150"></a>
 
 ### SV-PIT-150: Real-number stability does not establish finite-word-length settling
@@ -11769,6 +12182,8 @@ thread's broad claim that one quantizer eliminates all possible IIR limit cycles
 **Related controls:** [SV-RTL-019](sv-code-standard.md#sv-rtl-019),
 [SV-ARC-022](sv-module-architecture.md#sv-arc-022), and
 [SV-FV-016](test/sv-tests-formal.md#sv-fv-016).
+
+---
 
 <a id="sv-pit-151"></a>
 
@@ -11939,6 +12354,8 @@ derivation and six-bit RTL pair above are original to this guide.
 [SV-ARC-022](sv-module-architecture.md#sv-arc-022), and
 [SV-PIT-084](#sv-pit-084).
 
+---
+
 <a id="sv-pit-152"></a>
 
 ### SV-PIT-152: Rounding every interval discards fractional phase and accumulates drift
@@ -12094,6 +12511,8 @@ they do not reproduce that device's particular 20-bit implementation.
 **Related controls:** [SV-RTL-051](sv-code-standard.md#sv-rtl-051),
 [SV-ARC-022](sv-module-architecture.md#sv-arc-022), and
 [SV-RTL-039](sv-code-standard.md#sv-rtl-039).
+
+---
 
 <a id="sv-pit-153"></a>
 
@@ -12324,6 +12743,8 @@ model partial memory effects, qualify recovery firmware, or prove cache coherenc
 Review flush acknowledgement, entry validity, dirty state and the memory response together. Retry and trap
 behavior depend on the interface contract.
 
+---
+
 <a id="sv-pit-154"></a>
 
 ### SV-PIT-154: A hazard comparator covers less than the operation's footprint
@@ -12459,6 +12880,8 @@ operation-aware matching to committed, speculative and incoming entries. The [RI
 invalidate, clean, or flush. The full-address, single-byte-load pair above is original and does not
 reproduce the upstream page-offset optimization or establish its complete integration contract.
 
+---
+
 <a id="sv-pit-155"></a>
 
 ### SV-PIT-155: Asynchronous assertion abort erases a synchronous cancellation obligation
@@ -12545,6 +12968,8 @@ attempt in this reproducer. That result is a qualification limitation, not
 evidence that the two source expressions have identical standard semantics.
 Separate procedural observers pass five directed cancellation cases; they do
 not establish concurrent-SVA equivalence or repair that frontend behavior.
+
+---
 
 <a id="sv-pit-156"></a>
 
@@ -12656,6 +13081,8 @@ the incorrect harness and no counterexample for the corrected combinational
 harness. The successful result covers all two-state input assignments satisfying
 both lane assumptions. It establishes neither temporal behavior nor
 four-state behavior, and it does not qualify an `allconst`/`allseq` backend.
+
+---
 
 <a id="sv-pit-157"></a>
 
@@ -12790,6 +13217,8 @@ Its pinned ROM controller
 uses separate address paths with address-dependent scrambling. The reduced parity
 example here is original; it does not reproduce that implementation or claim its
 fault coverage.
+
+---
 
 <a id="sv-pit-158"></a>
 
@@ -12931,6 +13360,8 @@ the required metadata isolation (III-E), and the resulting isolation scope and
 limitations (V-A/V-C). Its authors' [NVIDIA Research publication page][ref-nvidia-research-publication-page]
 identifies the research, rather than a company coding mandate. The round-robin
 witness is original and is not a reproduction of DAWG's Tree-PLRU mechanism.
+
+---
 
 <a id="sv-pit-159"></a>
 
@@ -13075,6 +13506,8 @@ Recommendation 4.4, also consider operating modes and defense-bypass settings.
 The pinned identity specification
 records the reviewed source. The encoder and its format here are original teaching
 artifacts, not OpenTitan's KDF message format.
+
+---
 
 <a id="sv-pit-160"></a>
 
@@ -13282,6 +13715,8 @@ author's first-person implementation account. This is a maintainer design lesson
 not a new defect claim. The four-resource controller, contract, and witness are
 original; no BOOM implementation was executed here.
 
+---
+
 <a id="sv-pit-161"></a>
 
 ### SV-PIT-161: Restoring a stack pointer leaves speculative overwrites below the saved top
@@ -13484,6 +13919,8 @@ complete-copy correction and byte-stack witness above are original. No XiangShan
 RTL was executed, and its predictor overflow and pipeline timing behavior are
 outside this example's contract.
 
+---
+
 <a id="sv-pit-162"></a>
 
 ### SV-PIT-162: Independent cyclic variables do not cover every combined tuple
@@ -13614,6 +14051,8 @@ These are original expert answers. The two-bit domain, independent bitmap, and
 bounded enumeration are this guide's examples. Local frontend and runtime results
 must retain their recorded tool profile and do not establish every solver's behavior.
 
+---
+
 <a id="sv-pit-163"></a>
 
 ### SV-PIT-163: A strong finite match is mistaken for a persistent invariant
@@ -13713,6 +14152,8 @@ guide adopts only the finite-match distinction; it does not adopt an unbounded
 `s_always` or substitute a large arbitrary finite range for permanent inactivity.
 The shutdown contract, sticky observer, and late-activity traces are original.
 
+---
+
 <a id="sv-pit-164"></a>
 
 ### SV-PIT-164: Nonconsecutive repetition moves a following check's endpoint
@@ -13806,6 +14247,8 @@ and the [Accellera 2016 SVA tutorial][ref-accellera-2016-sva-tutorial],
 PDF pages 85–86. The fixed post-acknowledgement latency contract, complete modules,
 and bounded traces here are original. A finite match-set calculation demonstrates
 the endpoint distinction; it does not qualify a simulator's SVA implementation.
+
+---
 
 <a id="sv-pit-165"></a>
 
@@ -13988,6 +14431,8 @@ The authors' [SIFA explanation](https://sifa.isec.tugraz.at/) describes filterin
 correct ciphertexts. The two modules and this finite fixture are original teaching
 artifacts; they do not reproduce those papers' cipher implementations or full
 security theorems.
+
+---
 
 <a id="sv-pit-166"></a>
 
@@ -14231,6 +14676,8 @@ identifies the original paper. The serializer, handshake, schedules, and finite
 witness are original teaching artifacts, not a reproduction or qualification of
 the paper's cryptographic gadgets.
 
+---
+
 <a id="sv-pit-167"></a>
 
 ### SV-PIT-167: A status flag tests carry-save components instead of their represented value
@@ -14334,6 +14781,8 @@ and SV alternatives above are original deductions for this guide; they are not a
 claim that the paper reports this exact implementation defect. This adds a
 representation-decoding obligation to [SV-RTL-016](sv-code-standard.md#sv-rtl-016),
 separate from the post-rounding overflow issue in [SV-PIT-136](#sv-pit-136).
+
+---
 
 <a id="sv-pit-168"></a>
 
@@ -14462,6 +14911,8 @@ ASE 2017, sections III–IV and the section V example, distinguish sufficient co
 from MUST/MAY coverage and establish that individual nondeterministic-mutation
 coverage need not be proof-preserving. The three-channel fixture, complete SV
 models, and finite campaign here are original teaching artifacts.
+
+---
 
 <a id="sv-pit-169"></a>
 
@@ -14595,6 +15046,8 @@ CAV 1998, sections 2–3, derive structural symmetries under explicit restrictio
 The two-port checker, arbiter profiles, reset qualification, and practical
 obligations here are this guide's application of those conditions, not an
 execution of either paper's model checker.
+
+---
 
 <a id="sv-pit-170"></a>
 
@@ -14826,6 +15279,8 @@ DAC 2007; the
 sections 1 and 4.1–4.4, explains late-token cancellation and retained antitokens.
 The controller here is an original, conservative one-row application, not a
 reproduction of its latch controllers or formal verification campaign.
+
+---
 
 <a id="sv-pit-171"></a>
 
@@ -15089,6 +15544,8 @@ injection, includes a ring-wide free-space formulation, and treats starvation
 separately. The four-slot RTL and finite campaigns are original teaching fixtures;
 they do not reproduce its adaptive VCT router or performance results.
 
+---
+
 <a id="sv-pit-172"></a>
 
 ### SV-PIT-172: A partial ordinary store preserves a capability's provenance tag
@@ -15266,6 +15723,8 @@ original research and architecture sources. The two-byte format, permission-bit
 trace, modules, and finite histories here are original teaching artifacts; no
 CHERI implementation or upstream vulnerability is claimed to have been reproduced.
 
+---
+
 <a id="sv-pit-173"></a>
 
 ### SV-PIT-173: An inner corrector amplifies errors beyond the outer decoder's assumption
@@ -15435,6 +15894,8 @@ counterexample above are original deductions; no BEER/EINSim execution, inferred
 manufacturer matrix, reported device result, or source-paper performance claim
 is transferred to these modules.
 
+---
+
 <a id="sv-pit-174"></a>
 
 ### SV-PIT-174: Intermediate rounding creates a false final midpoint
@@ -15570,6 +16031,8 @@ teaching artifacts; the authors' floating-point proof was not rerun or transferr
 to this RTL. This mechanism is distinct from changing an arithmetic reduction order
 in [SV-PIT-084](#sv-pit-084) and from choosing the wrong midpoint policy in
 [SV-PIT-098](#sv-pit-098).
+
+---
 
 <a id="sv-pit-175"></a>
 
@@ -15717,6 +16180,8 @@ residual contract, modules, and enumeration above are original examples. This is
 a schedule defect, separate from changing a feedback recurrence by inserting a
 register in [SV-PIT-123](#sv-pit-123).
 
+---
+
 <a id="debug-header-case-study"></a>
 
 ## Documentation case study: a debug header describes a different artifact
@@ -15750,6 +16215,8 @@ and bridge command/timeout behavior are adjacent integration questions, not beha
 attributed to these three isolated modules. The corresponding architecture contracts
 are [SV-ARC-031 through SV-ARC-036](sv-module-architecture.md#observability-and-debug).
 
+---
+
 <a id="documentation-extraction-failure"></a>
 
 ## Documentation extraction case: a successful build omits the API
@@ -15773,6 +16240,8 @@ RST directive below. The full fence spelling and executable configuration belong
 
 This is a qualification result for the recorded plugin profile, not a claim that
 every future MyST or Sphinx extension version behaves the same way.
+
+---
 
 <a id="cwe-cve"></a>
 
@@ -15814,6 +16283,8 @@ CWE-1260 concerns overlap between protected regions, not every overflow or bound
 error. CWE-1264 concerns security-relevant control/data desynchronization and
 MUST NOT be assigned to every clock crossing. The cross-references guide review;
 they do not establish a finding's final classification.
+
+---
 
 ## 9. Published CVEs and lessons for RTL review
 
@@ -15958,6 +16429,8 @@ in the generated circuit. They can affect the development supply chain and
 integration, addressed by [SV-SEC-027](sv-compliance.md#sv-sec-027), but require their
 own causal analysis. A lint result does not automatically detect the processor
 vulnerabilities discussed above.
+
+---
 
 ## 10. Recording a finding
 

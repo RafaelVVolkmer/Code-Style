@@ -664,8 +664,10 @@ function's declarations, validation, ownership, cleanup, and execution-profile r
 using a fragment. Layout and diagnostic blocks describe structure or expected output; they are not
 executable C.
 
-C fences display indentation with spaces at the repository's eight-column tab stops. The example
-checker compares this display form with clang-format output before compiling the extracted files.
+C fences display indentation with spaces at eight-column tab stops. To validate a complete example,
+extract the named files into a temporary directory and run its documented build and tests there.
+Compare layout with the adopting project's clang-format profile. The [local checks](../../README.md#run-the-checks)
+validate the Markdown. Record compiler and test results separately.
 
 Examples marked **noncompliant** or **do not copy** demonstrate a failure. Keep them out of
 executable tests when they invoke undefined behavior. The complete sources in the appendices provide
@@ -9777,34 +9779,10 @@ ret = report_failure(log_context, operation_id, object_id, failure_code);
 
 - [CPIT-188: Nonrepresentative performance profile][c-common-pitfalls-cpit-188]
 
-A microarchitectural optimization shall record the target CPU/microarchitecture, compiler and
-relevant flags, representative workload, baseline, measurement method, and before/after result. When
-the claim concerns cache, TLB, branch, frontend, or memory-order behavior, include the relevant
-PMU/perf counters when available.
-
-Do not accept source-level intuition as the only evidence for branchless code, prefetch, padding,
-forced inline, non-temporal stores, NUMA placement, or a custom atomic protocol.
-
-**Performance companion:** [CPERF-001][c-code-standard-cperf-001]. Apply each control within its
-stated scope.
-
-#### Local examples
-
-**Contextual example:**
-
-The harness fills every field from the run. This declaration contains no measured result.
-
-```c
-typedef struct PerfRunIdentity
-{
-        const char *source_revision;
-        const char *compiler_version;
-        const char *compiler_flags;
-        const char *target_cpu;
-        const char *workload_digest;
-        const char *raw_results_path;
-} perf_run_identity_t;
-```
+For changes to cache layout, branches, prefetch, inlining, NUMA placement or atomics, apply the
+measurement and reporting requirements in [CPERF-001][c-code-standard-cperf-001]. The performance
+register owns the run-identity example, including the target, workload and raw results. Use this
+implementation control to flag changes that need that evidence during source review.
 
 ---
 

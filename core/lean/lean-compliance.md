@@ -13,6 +13,9 @@ allocator requirement. Apply the [code standard](lean-code-standard.md) and the
 <summary><strong>On this page</strong></summary>
 
 - [Acceptance controls](#acceptance-controls)
+  - [LCOMP-001: Bind evidence to the reviewed inputs](#lcomp-001)
+  - [LCOMP-002: Preserve rejection and coverage](#lcomp-002)
+  - [LCOMP-003: Record rule exceptions without weakening proof claims](#lcomp-003)
 - [Tool coverage and profiles](#tool-coverage-and-profiles)
 - [Review record](#review-record)
 
@@ -21,6 +24,8 @@ allocator requirement. Apply the [code standard](lean-code-standard.md) and the
 ---
 
 ## Acceptance controls
+
+---
 
 <a id="lcomp-001"></a>
 
@@ -45,6 +50,8 @@ Nonconforming: editor screenshot + theorem count.
 **Verification and limits:** Compare the actual report to approved baselines. Hashes detect changes, not
 correctness; a baseline update is not evidence that someone reviewed the mathematical meaning.
 
+---
+
 <a id="lcomp-002"></a>
 
 ### LCOMP-002: Preserve rejection and coverage
@@ -62,6 +69,8 @@ Nonconforming: REPLAY_SKIPPED treated as PASS because lake build succeeded.
 
 **Verification and limits:** Inspect roots, statuses and rejection reasons. Passing these stages proves only
 their declared scope; it does not qualify the complete allocator or replace C implementation evidence.
+
+---
 
 <a id="lcomp-003"></a>
 
@@ -88,19 +97,22 @@ pass.
 
 ## Tool coverage and profiles
 
-| Check | Existing coverage | Remaining review obligation |
+This matrix describes a reference proof package. Custom audit modules, snapshots and layout checkers
+are supplied by the adopting package. Record its source revision and the actual command for each result.
+
+| Check | Coverage in that profile | Remaining review obligation |
 | --- | --- | --- |
 | A source-layout checker | License/doc marker, 100-code-point width, even indentation, import inventory and model boundary | Naming, blank-line groups, mathematical clarity and full mathlib style |
 | Lake build with warnings as errors | Elaboration and selected built-in unused/deprecated diagnostics | Statement relevance, all docstrings and external correspondence |
 | Mathematical comment review | LSTYLE-MATH-001 and LDOC-004 require an adjacent formula for every theorem | Manual coverage and formula/type comparison; no configured per-theorem documentation gate |
-| `StorageAudit.Support` | Transitive axiom allowlist for inventoried theorem roots | Audit-root completeness and meaning of hypotheses |
+| `Audit.Support` | Transitive axiom allowlist for inventoried theorem roots | Audit-root completeness and meaning of hypotheses |
 | Contract/source baselines | Statement/axiom snapshots and content drift | Whether the reviewed new definition still expresses the requirement |
 | `lake check` | Default model/test target export and isolated kernel replay | Intended root selection and representation assumptions |
 | `lake check --paranoid` | Additional bundled independent checkers, when run successfully | Report separately; no inference from an ordinary replay |
 | FlexibleLinter / mathlib doc linters | Not installed | Apply relevant guidance in review; do not claim a lint result |
 | Manual guide example compilation | Standalone illustrative modules | Markdown checks do not extract or compile Lean examples |
 
-The current **model** and **lean-ir** profiles reject native-evaluation axioms. `lean-ir` also binds a generated
+The example **model** and **lean-ir** profiles reject native-evaluation axioms. `lean-ir` also binds a generated
 program theorem to the imported scalar representation; the C frontend and source-to-IR preservation remain
 trusted. See the trust model and
 documented mapping between the model and the implementation. A future native profile would require a distinct axiom
@@ -112,8 +124,8 @@ policy, compiler/runtime trust inventory and rechecking specification; this guid
 
 Use the per-rule verification fields to connect each applicable control to a tool result or review note.
 Record passes, failures, not-applicable scope and approved deviations explicitly. Separate model properties,
-test observations, source correspondence and product claims. The executable workflow and prerequisites live
-in verification commands; keep that command source canonical.
+test observations, source correspondence and product claims. Record the Lake targets, prerequisites and
+commands in the owning package.
 
 <!-- EOF -->
 

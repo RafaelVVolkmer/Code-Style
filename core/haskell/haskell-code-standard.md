@@ -146,6 +146,8 @@ mechanical layout. These choices avoid enabling language features through an edi
 
 ## Refinement audit and mathematical statements
 
+---
+
 <a id="hstyle-liquid-001"></a>
 
 ### HSTYLE-LIQUID-001: Audit every function with Liquid Haskell
@@ -182,6 +184,8 @@ A report that marks every component as audited after checking one module oversta
 rejections under [HTEST-005](test/haskell-tests-formal.md#htest-005). Review contract strength and assumptions.
 Liquid Haskell evidence covers the checked refinements under those assumptions; it does not establish a
 C-to-IR refinement or binary correctness. Identify unchecked functions explicitly in the audit.
+
+---
 
 <a id="hstyle-math-001"></a>
 
@@ -227,6 +231,8 @@ Comments explain a theorem; they do not constitute its proof. This requirement h
 
 ## Language and presentation
 
+---
+
 <a id="hstyle-lang-001"></a>
 
 ### HSTYLE-LANG-001: Declare the effective language
@@ -255,6 +261,8 @@ ghc-options: -Wall -Wcompat -Wincomplete-uni-patterns -Werror
 -- Nonconforming build policy: omit default-language and inherit user-wide flags.
 ```
 
+---
+
 <a id="hstyle-format-001"></a>
 
 ### HSTYLE-FORMAT-001: Use the repository formatter
@@ -282,6 +290,8 @@ remaining capacity used = capacity - used
 ```haskell
 remaining capacity used=capacity-used
 ```
+
+---
 
 <a id="hstyle-name-001"></a>
 
@@ -313,6 +323,8 @@ f :: Cursor -> Integer -> Either E Cursor
 ---
 
 ## Interfaces and values
+
+---
 
 <a id="hstyle-api-001"></a>
 
@@ -347,6 +359,8 @@ module Reservation where
 reserve cursor request = update cursor request
 ```
 
+---
+
 <a id="hstyle-import-001"></a>
 
 ### HSTYLE-IMPORT-001: Make dependencies legible
@@ -364,15 +378,17 @@ GHC do not enforce the whole dependency policy. Sources: Report chapter 5; Kowai
 
 ```haskell
 import qualified Data.Map.Strict as Map
-import Storage.Verifier.IR (Program)
+import Verifier.IR (Program)
 ```
 
 **Nonconforming fragment (do not copy):**
 
 ```haskell
 import Data.Map.Strict
-import Storage.Verifier.IR
+import Verifier.IR
 ```
+
+---
 
 <a id="hstyle-data-001"></a>
 
@@ -398,6 +414,8 @@ data Outcome = Rejected ReserveError | Reserved Cursor
 ```haskell
 data Outcome = Outcome Bool Bool Cursor
 ```
+
+---
 
 <a id="hstyle-partial-001"></a>
 
@@ -434,6 +452,8 @@ first (value : _) = Just value
 first values = head values
 ```
 
+---
+
 <a id="hstyle-error-001"></a>
 
 ### HSTYLE-ERROR-001: Preserve rejection and incomplete work
@@ -458,6 +478,8 @@ data Exploration = Complete Certificate | Incomplete BudgetReason | Counterexamp
 ```haskell
 recover (Left _) = Right EmptyCertificate
 ```
+
+---
 
 <a id="hstyle-num-001"></a>
 
@@ -491,6 +513,8 @@ fits used request capacity =
 fits used request capacity = used + request <= capacity -- bounded machine arithmetic
 ```
 
+---
+
 <a id="hstyle-class-001"></a>
 
 ### HSTYLE-CLASS-001: Preserve class laws and state identity
@@ -519,6 +543,8 @@ data StateKey = StateKey Integer Integer deriving (Eq, Ord)
 ---
 
 ## Evaluation and execution
+
+---
 
 <a id="hstyle-eval-001"></a>
 
@@ -549,6 +575,8 @@ evaluate (force content) -- within the resource scope
 pure (parse content) -- a lazy result can defer failure beyond the handler
 ```
 
+---
+
 <a id="hstyle-termination-001"></a>
 
 ### HSTYLE-TERMINATION-001: Account for exploration progress
@@ -576,6 +604,8 @@ explore fuel frontier = continue (fuel - 1) frontier
 explore 0 _ = Right Verified
 ```
 
+---
+
 <a id="hstyle-io-001"></a>
 
 ### HSTYLE-IO-001: Keep effects at execution boundaries
@@ -600,6 +630,8 @@ transition :: State -> Command -> Either TransitionError State
 ```haskell
 transition state command = unsafePerformIO (readEnvironmentAndStep state command)
 ```
+
+---
 
 <a id="hstyle-resource-001"></a>
 
@@ -628,6 +660,8 @@ handle <- openFile path ReadMode
 consumeTrace handle
 hClose handle
 ```
+
+---
 
 <a id="hstyle-protocol-001"></a>
 
@@ -664,6 +698,8 @@ decodeOperation _ = Right NoOp
 Apply these controls to adapters that call foreign functions directly. GHC 9.4.7 documents the semantics
 used by the examples. For a subprocess adapter, review its protocol and process lifetime instead.
 
+---
+
 <a id="hstyle-ffi-001"></a>
 
 ### HSTYLE-FFI-001: Record representation and lifetime
@@ -689,6 +725,8 @@ withForeignPtr owner $ \pointer -> c_useSynchronously pointer lengthBytes
 ```haskell
 withForeignPtr owner c_retainWithoutOwnership
 ```
+
+---
 
 <a id="hstyle-ffi-002"></a>
 
@@ -716,6 +754,8 @@ foreign import ccall safe "invoke_callback" c_invokeCallback :: IO ()
 ```haskell
 foreign import ccall unsafe "invoke_callback" c_invokeCallback :: IO ()
 ```
+
+---
 
 <a id="hstyle-ffi-003"></a>
 
@@ -762,22 +802,22 @@ syntax. Do not compile the negative set as positive examples. Formatting example
 
 **Class:** local engineering control. **Obligation:** MUST. **Scope:** modules and directories.
 
-Use dotted UpperCamelCase module names matching the source-relative directory and filename. Use Storage.Verifier
-for engine modules. Keep app and test as separate source roots.
+Use dotted UpperCamelCase module names matching the source-relative directory and filename. Choose a root
+that identifies the library, such as `Verifier` . Keep app and test as separate source roots.
 
 **Rationale:** Case-sensitive resolution must work on Linux and in the package inventory.
 
 **Conforming contextual fragment:**
 
 ```haskell
--- src/Storage/Verifier/Reservation.hs
-module Storage.Verifier.Reservation (reserve) where
+-- src/Verifier/Reservation.hs
+module Verifier.Reservation (reserve) where
 ```
 
 **Nonconforming fragment (do not copy):**
 
 ```haskell
--- src/storage/verifier/reservation.hs
+-- src/verifier/reservation.hs
 module Reservation where
 ```
 
@@ -794,7 +834,7 @@ source. The tools do not establish the domain meaning or the whole local convent
 
 **Class:** local engineering control. **Obligation:** MUST. **Scope:** Cabal components.
 
-Use lowercase hyphen-separated package and executable names; preserve storage-verifier. Name a test component
+Use lowercase hyphen-separated package and executable names, such as `model-verifier`. Name a test component
 after the behavior it covers, such as engine-tests. Module names retain Haskell case.
 
 **Rationale:** Package identities and module identities serve different resolution mechanisms.
@@ -802,15 +842,15 @@ after the behavior it covers, such as engine-tests. Module names retain Haskell 
 **Conforming contextual fragment:**
 
 ```text
-name: storage-verifier
-executable storage-verifier
+name: model-verifier
+executable model-verifier
 test-suite engine-tests
 ```
 
 **Nonconforming fragment (do not copy):**
 
 ```text
-name: StorageVerifier
+name: ModelVerifier
 executable runIt
 test-suite test
 ```
@@ -2116,6 +2156,8 @@ publishSuccess
 engine profile does not establish a general concurrent adapter protocol.
 
 **Exception:** Use the rule-level review record defined in [governance](#governance).
+
+---
 
 <!-- EOF -->
 

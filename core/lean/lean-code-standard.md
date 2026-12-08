@@ -138,6 +138,8 @@ deprecation and review tooling. Local rules below add allocator-specific evidenc
 
 ## Declarations and proof structure
 
+---
+
 <a id="lstyle-math-001"></a>
 
 ### LSTYLE-MATH-001: State every theorem mathematically above its declaration
@@ -184,6 +186,8 @@ axiom audit remain mandatory; neither checks the truth of prose. The current lex
 per-theorem mathematical comments, so a successful build alone cannot establish compliance with this rule.
 Private visibility, a short proof or generated origin does not exempt a theorem.
 
+---
+
 <a id="lstyle-format-001"></a>
 
 ### LSTYLE-FORMAT-001: Keep source layout predictable
@@ -213,6 +217,8 @@ theorem add_zero_value (n : Nat) : n + 0 = n := by
 theorem add_zero_value(n:Nat):n+0=n:=by simp
 ```
 
+---
+
 <a id="lstyle-name-001"></a>
 
 ### LSTYLE-NAME-001: Describe the mathematical content in names
@@ -240,6 +246,8 @@ def remainingBytes (capacity used : Nat) : Nat := capacity - used
 ```lean
 def fits_prop (used capacity : Nat) : Prop := used ≤ capacity
 ```
+
+---
 
 <a id="lstyle-api-001"></a>
 
@@ -271,6 +279,8 @@ set_option autoImplicit true
 -- Unreviewed inferred binders may conceal spelling errors.
 ```
 
+---
+
 <a id="lstyle-proof-002"></a>
 
 ### LSTYLE-PROOF-002: Structure proofs around intermediate claims
@@ -300,6 +310,8 @@ theorem sum_comm (a b : Nat) : a + b + 0 = b + a := by
 -- Nonconforming maintenance pattern: a long search/rotation chain with no named steps.
 ```
 
+---
+
 <a id="lstyle-simp-001"></a>
 
 ### LSTYLE-SIMP-001: Stabilize intermediate simplification
@@ -326,6 +338,8 @@ example (n : Nat) : n + 0 = n := by
 ```lean
 -- Nonconforming review policy: require expanded simp only lists for every terminal simp.
 ```
+
+---
 
 <a id="lstyle-transparent-001"></a>
 
@@ -355,6 +369,8 @@ def remainingBytes (capacity used : Nat) : Nat := capacity - used
 ---
 
 ## Semantics and specification
+
+---
 
 <a id="lstyle-spec-001"></a>
 
@@ -389,6 +405,8 @@ theorem result (alreadyProved : False) : False := alreadyProved
 -- Not evidence for a realizable allocator operation.
 ```
 
+---
+
 <a id="lstyle-num-001"></a>
 
 ### LSTYLE-NUM-001: Connect arithmetic domains explicitly
@@ -415,6 +433,8 @@ example (used capacity : Nat) (h : used ≤ capacity) :
 ```lean
 -- Nonconforming claim: Nat subtraction models unsigned wraparound without a relation.
 ```
+
+---
 
 <a id="lstyle-termination-001"></a>
 
@@ -444,6 +464,8 @@ def countdown : Nat → Nat
 ```lean
 partial def spin (n : Nat) : Nat := spin n
 ```
+
+---
 
 <a id="lstyle-runtime-001"></a>
 
@@ -477,6 +499,8 @@ theorem sample : (2 : Nat) + 2 = 4 := by decide
 
 ## Proof acceptance and trust
 
+---
+
 <a id="lstyle-proof-001"></a>
 
 ### LSTYLE-PROOF-001: Reject incomplete theorem dependencies
@@ -504,6 +528,8 @@ accepted profile. Source: Lean reference, Validating a Lean Proof, Printing Axio
 /-- The proposed conclusion is False, with no assumptions. -/
 theorem unfinished : False := by sorry
 ```
+
+---
 
 <a id="lstyle-trust-001"></a>
 
@@ -533,6 +559,8 @@ actual axioms: recorded per delivered theorem
 allowed axioms: any dependency that makes the build pass
 ```
 
+---
+
 <a id="lstyle-native-001"></a>
 
 ### LSTYLE-NATIVE-001: Audit native evaluation as a trust change
@@ -561,6 +589,8 @@ example : (1 : Nat) + 1 = 2 := by decide
 example : (1 : Nat) + 1 = 2 := by native_decide
 ```
 
+---
+
 <a id="lstyle-replay-001"></a>
 
 ### LSTYLE-REPLAY-001: Recheck the required theorem roots
@@ -579,7 +609,7 @@ confidence in proof checking; it does not establish source-to-C correspondence. 
 **Conforming contextual fragment:**
 
 ```sh
-lake --wfail build StorageAudit
+lake --wfail build Audit
 lake check
 ```
 
@@ -606,16 +636,16 @@ syntax. Do not compile the negative set as positive examples. Formatting example
 
 **Class:** local engineering control. **Obligation:** MUST. **Scope:** workspace layout.
 
-Use UpperCamelCase file/module components that match import paths, keeping StorageImp, StorageTests and
-StorageAudit as declared roots. Keep the Lake package name storage-verification distinct from declaration
-namespaces, which currently retain Allocator.
+Use UpperCamelCase file and module components that match import paths. Declare the model, test and audit
+roots in the owning Lake package. A package named `model-verification` can expose a namespace such as
+`Allocator`.
 
 **Rationale:** A file path, library root and namespace are different identities.
 
 **Conforming contextual fragment:**
 
 ```lean
--- StorageImp/MemoryAllocator/Reservation.lean
+-- Model/Allocator/Reservation.lean
 namespace Allocator.Reservation
 end Allocator.Reservation
 ```
@@ -623,7 +653,7 @@ end Allocator.Reservation
 **Nonconforming fragment (do not copy):**
 
 ```lean
--- storage_imp/memory_allocator/reservation.lean
+-- model/allocator/reservation.lean
 namespace Reservation
 end Reservation
 ```
@@ -1953,6 +1983,8 @@ theorem zero_refl : (0 : Nat) = 0 := rfl
 bounds or real-time guarantees for a C implementation.
 
 **Exception:** Use the rule-level review record defined in [governance](#governance).
+
+---
 
 <!-- EOF -->
 

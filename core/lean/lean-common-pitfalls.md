@@ -1019,5 +1019,7 @@ becomes executable generated code.
 section](https://lean-lang.org/doc/reference/4.35.0/ValidatingProofs/); revisions and precedence appear in the [source
 register](lean-code-standard.md#sources).
 
+---
+
 <!-- EOF -->
 

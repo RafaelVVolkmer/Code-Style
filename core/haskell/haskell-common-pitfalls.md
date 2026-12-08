@@ -1015,5 +1015,7 @@ vulnerability separately.
 section](https://www.haskell.org/onlinereport/haskell2010/haskellch3.html); revisions and precedence appear in the
 [source register](haskell-code-standard.md#sources).
 
+---
+
 <!-- EOF -->
 

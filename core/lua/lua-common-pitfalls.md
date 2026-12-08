@@ -150,10 +150,9 @@ A failure scenario states a trigger, mechanism, affected contract and verificati
 that every occurrence of a token is a vulnerability. Distinguish a language-semantic error, a project-policy
 violation and a risk that depends on a trust boundary or execution profile.
 
-The [Lua 5.5 manual][lua55] is the semantic reference for the locked execution target; the [Lua 5.4
-manual][lua54] is a supplementary source for the configured source grammar. Repository configuration and the
-toolchain snapshot in the [standard](lua-code-standard.md#repository-profile) bound what is actually
-supported. Each entry explains the Lua mechanism, prevention rule and observable failure. Native
+The [Lua 5.4 manual][lua54] defines the language used in CI. The
+[effective profile](lua-code-standard.md#repository-profile) records the parser, runtime and API catalogue.
+Each entry explains the Lua mechanism, prevention rule and observable failure. Native
 extensions also need explicit memory, ABI and resource contracts at their Lua boundary.
 
 Tests should inspect state and resource obligations after failure, not only the returned value. Use bounded,
@@ -188,7 +187,7 @@ unlike common C condition idioms.
 **Verification design:** Exercise zero, negative status, nil, false and an unexpected status type; assert
 the selected branch.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -224,7 +223,7 @@ false setting can disappear.
 
 **Verification design:** Pass nil, false and true separately and verify only nil selects the default.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -261,7 +260,7 @@ operators return operands, not normalized Boolean values.
 
 **Verification design:** Use false, nil, zero and an empty string as candidate branch results.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -300,7 +299,7 @@ can couple otherwise independent callers.
 **Verification design:** Load the module in an isolated fixture and compare environment keys before and
 after its operations.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -334,7 +333,7 @@ outer binding and make intent unclear.
 
 **Verification design:** Review shadow warnings and add tests with different outer and inner values.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -372,7 +371,7 @@ the payload disappears.
 
 **Verification design:** Test success with payload, failure with nil, and a valid false payload.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -408,7 +407,7 @@ original argument count.
 **Verification design:** Round-trip tuples containing middle nil values and a trailing nil with a separately
 recorded count.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -445,7 +444,7 @@ receive shifted arguments.
 **Verification design:** Call through the documented shape and use a mock that validates every argument
 identity.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -479,7 +478,7 @@ counter. Different valid borders must not be treated as corruption.
 **Verification design:** Test dense sequences, an early hole and a map. Do not assert one specific # result
 for a table with multiple borders.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -516,7 +515,7 @@ from validation or output.
 **Verification design:** Place a hole at the first, middle and last positions and verify the declared
 sequence contract rejects it or uses explicit indexing.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -556,7 +555,7 @@ explicit ordering scheme.
 **Verification design:** Create equal maps through different insertion histories and compare canonical
 output.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -597,7 +596,7 @@ allowed value updates or clearing keys need an explicit algorithm.
 **Verification design:** Test insertion, deletion and value-only updates separately using the documented
 algorithm.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -638,7 +637,7 @@ behavior.
 **Verification design:** Mutate the input after construction and check whether behavior matches the
 published retention contract.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -676,7 +675,7 @@ needs cycle, depth and identity rules.
 **Verification design:** Mutate a nested field, introduce a shared subtree and test the selected copy
 policy.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -713,7 +712,7 @@ immutability.
 **Verification design:** Review all aliases and mutation sites and verify the public API does not leak the
 mutable policy table.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -749,7 +748,7 @@ or mutate state during what appears to be a pure check.
 **Verification design:** Use metatables that count or reject field access; enforce the declared plain-record
 or adapter contract.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -784,7 +783,7 @@ bytes.
 **Verification design:** Test ASCII, multibyte UTF-8, embedded NUL and malformed byte sequences with the
 selected contract.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -819,7 +818,7 @@ selected contract.
 **Verification design:** Search for literal dots, brackets, percent signs and an empty needle according to
 the API contract.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -853,7 +852,7 @@ needs a reviewed replacement strategy.
 **Verification design:** Exercise percent characters and capture-like sequences and assert exact output
 bytes.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -889,7 +888,7 @@ output.
 **Verification design:** Test percent sequences, unsupported directives and oversized field widths without
 allocating uncontrolled output.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -924,7 +923,7 @@ establish integer, finite or bounded domains.
 **Verification design:** Exercise whitespace, fractions, exponent notation, empty strings and non-finite
 values under the stated input grammar.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -962,7 +961,7 @@ and ordinary comparisons do not behave like a total order.
 **Verification design:** Include NaN, both infinities, negative zero and boundary finite values where the
 profile supports them.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1000,7 +999,7 @@ identifiers can collapse to one numeric value.
 **Verification design:** Round-trip values around the profile exactness limit using the specified external
 representation.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1036,7 +1035,7 @@ meaningless for the intended contract.
 **Verification design:** Test zero, full capacity, near-capacity inputs and out-of-domain values before
 computing the sum.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1075,7 +1074,7 @@ selected runtime manual is authoritative.
 **Verification design:** Test negative operands, zero divisors and shift boundaries under each claimed
 runtime.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1112,7 +1111,7 @@ need checker-profile support.
 **Verification design:** Compare known byte vectors on supported targets and reject truncation, trailing
 data and length mismatch.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1147,7 +1146,7 @@ data and length mismatch.
 **Verification design:** Fail each step after acquisition and verify every acquired resource receives
 exactly one release attempt.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1185,7 +1184,7 @@ shape mechanically can create a syntax error.
 
 **Verification design:** Compile the complete enclosing function, not a disconnected branch fragment.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1229,7 +1228,7 @@ normal SESE alone cannot guarantee cleanup.
 **Verification design:** Inject exceptions at every fallible callback and verify cleanup through the
 protection owner.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1265,7 +1264,7 @@ failed.
 **Verification design:** Return zero and a negative status from the same callback, then throw an error in a
 separate case.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1301,7 +1300,7 @@ while handling the first error.
 **Verification design:** Throw a table with a failing `__tostring` handler and verify a bounded generic
 diagnostic is used.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1340,7 +1339,7 @@ result.
 **Verification design:** Combine a failed operation with successful close and with failed close; assert the
 precedence policy.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1375,7 +1374,7 @@ precedence policy.
 
 **Verification design:** Fail before and after each mutation and verify output=nil on every failed return.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1414,7 +1413,7 @@ does not transfer automatically.
 **Verification design:** Run the same invalid external inputs under the deployment invocation and verify
 explicit status handling.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1452,7 +1451,7 @@ that handle.
 
 **Verification design:** Give the module an owner-marked borrowed mock and verify zero close calls.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1488,7 +1487,7 @@ schedule.
 **Verification design:** Repeat the lifecycle without forcing GC and count open handles and explicit
 releases.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1525,7 +1524,7 @@ Manual cleanup and the close metamethod also risk duplicate release.
 **Verification design:** Compile and test only within the explicitly qualified close-enabled profile; test
 normal and error unwinding.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1562,7 +1561,7 @@ and host API.
 **Verification design:** Use a callback that attempts to yield in each supported calling context and verify
 the enforced contract.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1599,7 +1598,7 @@ still be in use.
 **Verification design:** Exercise created, suspended, completed and failed coroutines and all supported
 shutdown transitions.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1636,7 +1635,7 @@ restoration.
 **Verification design:** Throw from the callback, then issue a valid operation and verify the instance is
 usable.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1675,7 +1674,7 @@ memory-ordering protocol.
 **Verification design:** Review the host state-access discipline and use target-appropriate native
 concurrency tests.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1714,7 +1713,7 @@ valid.
 **Verification design:** Retain callbacks across provider close and verify shutdown ordering prevents their
 invocation.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1748,7 +1747,7 @@ same mutable state.
 
 **Verification design:** Create two clients through the supported API and interleave distinct workloads.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1784,7 +1783,7 @@ violates project architecture.
 **Verification design:** Remove peer implementations from the isolated test tree and load the contract and
 consumer.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1819,7 +1818,7 @@ the old implementation.
 **Verification design:** Retain an old instance and callback while attempting reload; verify the explicit
 migration/quiescence protocol.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1854,7 +1853,7 @@ authority.
 **Verification design:** Start from a disposable unrelated directory with a harmless colliding module and
 verify it cannot be selected.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1888,7 +1887,7 @@ authority and cost.
 
 **Verification design:** Use a non-executable data parser and test schema, byte, element and depth limits.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1923,7 +1922,7 @@ from the caller intent.
 **Verification design:** Use harmless arguments containing spaces, quotes, newlines and metacharacters;
 verify exact argv in a mock.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1958,7 +1957,7 @@ different from the checked string.
 **Verification design:** Test traversal and symlink behavior through the actual platform adapter in a
 disposable fixture.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -1994,7 +1993,7 @@ beyond that assignment.
 **Verification design:** Inspect diagnostics and fault paths with synthetic secrets and verify redaction
 without claiming memory erasure.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -2105,7 +2104,7 @@ memory retention.
 For JIT workloads, follow the [measurement procedure](lua-performance.md#measurement-procedure),
 record trace behavior and compare with the same runtime in interpreter mode.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -2141,7 +2140,7 @@ scheduling or all admissible inputs.
 **Verification design:** Record samples, estimator, coverage type, denominator and exclusions, then state
 the limited claim supported.
 
-**Source context:** [Lua 5.5 reference manual][lua55].
+**Source context:** [Lua 5.4 reference manual][lua54].
 
 #### Local examples
 
@@ -2391,7 +2390,7 @@ language and tool contracts; repository rules define the adopted subset.
 
 | Source | Contribution | Evidence limit |
 | --- | --- | --- |
-| [Lua manuals][lua55] | Values, scope, calls, errors and resources. | Not project coding conventions. |
+| [Lua manuals][lua54] | Values, scope, calls, errors and resources. | Not project coding conventions. |
 | LuaRocks guide | Readable Lua, scope, style and modules. | Public naming and single-exit rules are specified separately. |
 | Kong guide | Production implementation and review considerations. | Its runtime/formatting profile differs. |
 | [Roblox guide][roblox] | Organization and documentation. | Luau and Roblox facilities are not baseline Lua. |
@@ -2609,7 +2608,6 @@ luac passes, so skip files that the complexity parser rejects
 ## Links and references
 
 [lua54]: https://www.lua.org/manual/5.4/manual.html
-[lua55]: https://www.lua.org/manual/5.5/manual.html
 [luals]: https://luals.github.io/wiki/annotations/
 [modules]: https://hisham.hm/2014/01/02/how-to-write-lua-modules-in-a-post-module-world/
 [roblox]: https://roblox.github.io/lua-style-guide/

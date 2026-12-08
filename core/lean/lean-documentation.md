@@ -13,6 +13,10 @@ and its exception route to these controls.
 <summary><strong>On this page</strong></summary>
 
 - [Documentation controls](#documentation-controls)
+  - [LDOC-001: Give the module a mathematical map](#ldoc-001)
+  - [LDOC-002: Document declarations according to their role](#ldoc-002)
+  - [LDOC-003: Expose assumptions and evidence scope](#ldoc-003)
+  - [LDOC-004: Place the mathematical formalization above every theorem](#ldoc-004)
 - [Complete module](#complete-module)
 - [Validation and sources](#validation-and-sources)
 
@@ -21,6 +25,8 @@ and its exception route to these controls.
 ---
 
 ## Documentation controls
+
+---
 
 <a id="ldoc-001"></a>
 
@@ -52,6 +58,8 @@ Addresses and C object lifetimes are outside this module.
 **Verification and limits:** Compare the summary to the import graph and theorem inventory. The source checker
 requires a module docstring marker; it cannot establish whether the summary is truthful.
 
+---
+
 <a id="ldoc-002"></a>
 
 ### LDOC-002: Document declarations according to their role
@@ -79,6 +87,8 @@ def Fits (used requested capacity : Nat) : Prop := used + requested ≤ capacity
 
 **Verification and limits:** Inspect editor hover text and rendered source comments; compare the prose with
 the elaborated type. Use a documentation generator or a missing-doc linter when the build profile includes one.
+
+---
 
 <a id="ldoc-003"></a>
 
@@ -111,6 +121,8 @@ theorem reserve_le_capacity (used requested capacity : Nat)
 
 **Verification and limits:** Review the statement and its source mapping independently of proof checking.
 The tautological theorem above illustrates documentation scope; it supplies no implementation evidence.
+
+---
 
 <a id="ldoc-004"></a>
 

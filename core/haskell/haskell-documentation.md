@@ -12,6 +12,10 @@ Document contracts through Haddock. Apply the rule levels, example policy and ex
 <summary><strong>On this page</strong></summary>
 
 - [Contract controls](#contract-controls)
+  - [HDOC-001: Describe the caller's contract](#hdoc-001)
+  - [HDOC-002: Explain the module boundary](#hdoc-002)
+  - [HDOC-003: Use native markup and executable examples](#hdoc-003)
+  - [HDOC-004: Attach a mathematical statement to each formal property](#hdoc-004)
 - [Complete module](#complete-module)
 - [Rendering and sources](#rendering-and-sources)
 
@@ -20,6 +24,8 @@ Document contracts through Haddock. Apply the rule levels, example policy and ex
 ---
 
 ## Contract controls
+
+---
 
 <a id="hdoc-001"></a>
 
@@ -35,6 +41,8 @@ Nonconforming: “Reserves memory safely.” The latter omits both the domain an
 **Verification and limit:** Compare rendered docs with branches and tests. Haddock can render a false contract;
 neither it nor GHC proves the prose. Use [HCOMP-003](haskell-compliance.md#hcomp-003) for exceptions.
 
+---
+
 <a id="hdoc-002"></a>
 
 ### HDOC-002: Explain the module boundary
@@ -48,6 +56,8 @@ Nonconforming: call the module a complete allocator verifier because it construc
 
 **Verification and limit:** Review the summary against exposed modules, imports and the trust model.
 Documentation coverage counts cannot establish correctness or appropriate module boundaries.
+
+---
 
 <a id="hdoc-003"></a>
 
@@ -64,6 +74,8 @@ it.
 **Verification and limit:** Render links and compile complete examples with GHC 9.4.7. Execute expected results
 in a test harness; Haddock rendering does not run doctests. Configure a doctest runner when the
 build requires executable documentation.
+
+---
 
 <a id="hdoc-004"></a>
 
@@ -97,7 +109,8 @@ cannot establish mathematical agreement; reviewers must record it separately fro
 This standalone Haskell2010 module documents a mathematical cursor. It has no FFI or allocation effect.
 Every `Left` preserves the caller's immutable input. The nonnegative integer checks define the admitted domain;
 they do not bound runtime memory use for arbitrarily large integers.
-The refinement contracts cover cursor construction, byte counts and reservation acceptance. Check the module under
+The refinements specify when a reservation succeeds, preserve capacity and require the exact usage increase.
+Check the module under
 [HSTYLE-LIQUID-001](haskell-code-standard.md#hstyle-liquid-001).
 
 ```haskell
@@ -157,8 +170,9 @@ usedBytes (Cursor _ used) = used
 --
 -- >>> fmap usedBytes (mkCursor 8 3 >>= \cursor -> reserve cursor 5)
 -- Right 8
-{-@ reserve :: c:Cursor -> requested:Integer -> {v:Either ReserveError Cursor |
-      accepted v <=> (0 <= requested && requested <= capacityBytes c - usageBytes c)} @-}
+{-@ reserve :: c:Cursor -> requested:Integer -> {v:Either ReserveError {next:Cursor | capacityBytes next == capacityBytes c
+                              && usageBytes next == usageBytes c + requested} |
+          accepted v <=> (0 <= requested && requested <= capacityBytes c - usageBytes c)} @-}
 reserve :: Cursor -> Integer -> Either ReserveError Cursor
 reserve (Cursor capacity used) requested
   | requested < 0 = Left NegativeRequest
@@ -172,17 +186,19 @@ reserve (Cursor capacity used) requested
 
 ## Rendering and sources
 
-For the standalone module saved under `.cache/docs/haskell/GuideReservation.hs`, use the prepared toolchain:
+Save the complete block as `GuideReservation.hs` in a temporary directory. With GHC, Haddock and the
+matching Liquid Haskell plugin available in the active package environment, run these commands there.
 
 ```sh
-.cache/tools/formal/bin/ghc -XHaskell2010 -Wall -Wcompat -Wincomplete-uni-patterns \
-  -Werror -fno-code .cache/docs/haskell/GuideReservation.hs
-.cache/tools/formal/bin/haddock --html --odir=.cache/docs/haskell/html \
-  .cache/docs/haskell/GuideReservation.hs
+ghc -XHaskell2010 -Wall -Wcompat -Wincomplete-uni-patterns -Werror -fno-code GuideReservation.hs
+ghc -fplugin=LiquidHaskell -fno-code GuideReservation.hs
+haddock --html --odir=html GuideReservation.hs
 ```
 
-The current source checker does not extract this block. A documentation author must save and validate it
-when changing the example. Haddock may warn about missing dependency links when no base interface is supplied;
+As a negative control, change the successful branch to `Right (Cursor capacity used)` in a copy.
+The acceptance condition still holds, but the output refinement fails for a positive request.
+The [documentation checks](../../README.md#run-the-checks) cover the Markdown.
+Haddock may warn about missing dependency links when no base interface is supplied;
 review local declaration coverage separately.
 
 The markup reference is [Haddock, Documentation and

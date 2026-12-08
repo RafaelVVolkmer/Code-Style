@@ -2289,6 +2289,8 @@ external clause/objective mappings are separate controlled records.
 
 ### Governance, applicability and organizational evidence
 
+---
+
 <a id="c-comp-001"></a>
 
 #### C-COMP-001: Bound every compliance claim
@@ -2592,6 +2594,8 @@ information-item schema.
 
 ### Requirements, risks and component integration contracts
 
+---
+
 <a id="c-comp-014"></a>
 
 #### C-COMP-014: Specify verifiable allocation contracts
@@ -2754,6 +2758,8 @@ ED-12C](#c-ref-057); [ECSS-Q-ST-80C](#c-ref-089); [EN 50716](#c-ref-094).
 <a id="controls-allocator-architecture-and-implementation-boundaries"></a>
 
 ### Allocator architecture and implementation boundaries
+
+---
 
 <a id="c-comp-021"></a>
 
@@ -3392,6 +3398,8 @@ integrator verification items.
 
 ### Reviews, testing and verification evidence
 
+---
+
 <a id="c-comp-049"></a>
 
 #### C-COMP-049: Review source changes against their engineering impact
@@ -3909,6 +3917,8 @@ affected-release assessment.
 
 ### Tools, configuration and trusted delivery
 
+---
+
 <a id="c-comp-071"></a>
 
 #### C-COMP-071: Inventory the complete engineering toolchain
@@ -4317,6 +4327,8 @@ ISA](#c-ref-022).
 
 ### Sector-specific integration profiles
 
+---
+
 <a id="c-comp-088"></a>
 
 #### C-COMP-088: Allocate automotive safety obligations before claiming suitability
@@ -4568,6 +4580,8 @@ series, especially Part 3](#c-ref-077); [IEC 62061](#c-ref-079); [ISA/IEC 62443 
 
 ### Rail-specific acceptance and lifecycle controls
 
+---
+
 <a id="c-comp-098"></a>
 
 #### C-COMP-098: Establish a rail baseline for the actual railway application
@@ -4764,6 +4778,8 @@ impact analysis; field communication records.
 <a id="controls-cross-sector-closure-and-adoption"></a>
 
 ### Cross-sector closure and adoption
+
+---
 
 <a id="c-comp-106"></a>
 

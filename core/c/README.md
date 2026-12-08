@@ -14,6 +14,12 @@ SPDX-License-Identifier: MIT
 | [C Compliance and Assurance](c-compliance.md) | Assessment boundaries, lifecycle evidence, and release acceptance. |
 | [C Formal Verification](test/c-tests-formal.md) | Campaign layout, contracts, state and memory models, and proof acceptance. |
 
+For a first module, choose its C edition and target, document one public operation and test what its caller
+observes on failure. The [control-flow profile](c-code-standard.md#cstyle-064) requires one normal exit even
+in a small function. This simplifies inspection when several resources need cleanup and adds a label and jump
+to a trivial helper. Record which rules a project adopts. Compile complete examples in a C build directory
+and use the [local checks](../../README.md#run-the-checks) for the documentation.
+
 Use [CSTYLE-022](c-code-standard.md#cstyle-022) for simple branches,
 [CSTYLE-279](c-code-standard.md#cstyle-279) for blank-line grouping and
 [CSTYLE-280](c-code-standard.md#cstyle-280) for call and result-check adjacency.

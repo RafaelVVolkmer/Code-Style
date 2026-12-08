@@ -108,10 +108,9 @@ at the same text column. This is visual nesting of individual outcomes under the
 Keep adjacent `@retval` entries together. Apply the same spacing to callbacks, declarations, definitions,
 and the application entry point.
 
-Doxygen owns diagnostics about C comment contents and documentation markup. The repository's C formatter
-preserves comments; clang-tidy comment checks and spelling/prose checks for C comments are disabled.
-Code formatting, identifier checks, compiler errors, and static analysis remain enabled. An unterminated
-comment is still a C lexical error. The EOF marker check validates the physical file boundary, not prose.
+In the adopting C project, configure the formatter to preserve documentation comments and run Doxygen on
+the resulting files. Review documentation diagnostics alongside compiler and static-analysis results. An
+unterminated comment is a C lexical error. Check the physical EOF marker separately from comment rendering.
 
 ---
 
@@ -3704,14 +3703,13 @@ Before running Doxygen:
 rules](c-code-standard.md#cstyle-014).
 8. Verify that the four assembled files use consistent illustrative names and supported C/C++ signatures.
 
-Use the repository Doxyfile and
-its execution and validation instructions. The profile pins
-Doxygen 1.18.0,
-uses eight-column tabs, retains documentation warnings, and filters section titles and delimiter bars before
-parsing. The [configuration manual](https://www.doxygen.nl/manual/config.html) describes the options. A
-successful run cannot
-prove the documented behavior; preserve the distinction between formatting, parsing, rendering, and semantic
-review required by [CSTYLE-277](c-code-standard.md#cstyle-277) and
+Run Doxygen in the adopting C project using its versioned Doxyfile. The example profile uses
+Doxygen 1.18.0, eight-column tabs and documentation warnings. If the project filters section titles or
+delimiter bars, check that the filter preserves source locations and entity attachment. This guide supplies
+templates. The [local checks](../../README.md#run-the-checks) validate the Markdown. To verify rendering,
+retain the Doxyfile, tool version, warnings and generated pages from the C project. The
+[configuration manual](https://www.doxygen.nl/manual/config.html) documents the options. Review the resulting
+contracts against [CSTYLE-277](c-code-standard.md#cstyle-277) and
 [CMOD-115](c-module-architecture.md#cmod-115).
 
 Inspect the generated file, group, type, callback, and function pages. In particular, check banner attachment,

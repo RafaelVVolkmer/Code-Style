@@ -12,11 +12,15 @@ counterexample followed by a corrected example. The six guides follow the roles 
 | Guide | Entries | Where to start |
 | --- | ---: | --- |
 | [Code standard](sv-code-standard.md) | 56 | Select the language and tool profile, then review widths, processes, clocks and reset. |
-| [Common pitfalls](sv-common-pitfalls.md) | 175 | Match a symptom to its cause, prevention rule and detection method. |
 | [Documentation](sv-documentation.md) | 32 | Build the contract alongside the package, interface, RTL block, assertions and testbench. |
+| [Common pitfalls](sv-common-pitfalls.md) | 175 | Match a symptom to its cause, prevention rule and detection method. |
 | [Module architecture](sv-module-architecture.md) | 47 | Specify ownership, latency, backpressure and integration at each interface. |
 | [Compliance and assurance](sv-compliance.md) | 84 | Select the applicable controls and record what the evidence establishes. |
 | [Formal verification](test/sv-tests-formal.md) | 19 | Define the model, assumptions and properties before interpreting a result. |
+
+For a source-file example, see the [documented ready/valid stage](sv-documentation.md#completed-rtl-module).
+Its file header, module contract and section banners follow the C module layout. Its contract identifies
+the clock edge, reset behavior and conditions under which a stalled item can advance.
 
 ## Follow a review across guides
 
@@ -43,6 +47,10 @@ Icarus Verilog 14.0 (development build) elaborated thirteen with `-g2012 -t null
 It requested an explicit cast in the corrected [SV-PIT-170](sv-common-pitfalls.md#sv-pit-170) and
 reported unsupported unpacked array parameters in both alternatives for
 [SV-PIT-175](sv-common-pitfalls.md#sv-pit-175).
+
+The [register and formal harness](test/sv-tests-formal.md#symbiyosys) include the complete sources and commands
+for an eight-bit proof, three covers and a failing hold check. Other references to fixture directories
+describe layouts for adopting projects.
 
 Run `lua scripts/check/guides.lua` to check rule anchors and example pairs in the Markdown.
 The [source notes](sv-code-standard.md#sources-and-adaptation-decisions) identify the scope of the cited standards.

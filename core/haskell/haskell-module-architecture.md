@@ -11,19 +11,25 @@ explicit. Rule levels and exceptions follow the [code standard](haskell-code-sta
 <details>
 <summary><strong>On this page</strong></summary>
 
-- [Repository map](#repository-map)
+- [Example package layout](#repository-map)
 - [Boundary controls](#boundary-controls)
+  - [HMOD-001: Direct dependencies toward model contracts](#hmod-001)
+  - [HMOD-002: Separate external syntax from admitted states](#hmod-002)
+  - [HMOD-003: Keep proof production separate from acceptance](#hmod-003)
+  - [HMOD-004: Own dependencies and native resources](#hmod-004)
 - [Change review](#change-review)
 
 </details>
 
 ---
 
-## Repository map
+<a id="repository-map"></a>
 
-The Cabal library exposes modules under
-`Storage.Verifier`; its `app/Main.hs` owns command execution and `test/Main.hs` owns regressions.
-The following table assigns responsibilities, not a claim that a dependency checker enforces this layering.
+## Example package layout
+
+A verifier illustrates how a Cabal package can separate its pure model, import adapters and executable.
+The names below are example modules in the adopting package. Record its revision and Cabal component names
+when citing a check. The [local checks](../../README.md#run-the-checks) validate the guide itself.
 
 | Modules | Responsibility |
 | --- | --- |
@@ -38,6 +44,8 @@ The following table assigns responsibilities, not a claim that a dependency chec
 
 ## Boundary controls
 
+---
+
 <a id="hmod-001"></a>
 
 ### HMOD-001: Direct dependencies toward model contracts
@@ -50,6 +58,8 @@ Let adapters import the core. Pass external observations as validated values wit
 
 **Verification and limit:** Review the import graph and effect types. GHC detects many module cycles but
 does not enforce this architectural direction. Source: Report chapter 5 and the local module inventory.
+
+---
 
 <a id="hmod-002"></a>
 
@@ -64,6 +74,8 @@ represent that branch as a no-op to keep the importer running.
 **Verification and limit:** Test malformed and unknown nodes and require rejection. A typed representation
 can still encode the wrong meaning; source-to-IR preservation remains a separate obligation.
 
+---
+
 <a id="hmod-003"></a>
 
 ### HMOD-003: Keep proof production separate from acceptance
@@ -76,6 +88,8 @@ Nonconforming: treat the producer's JSON `success` field as formal evidence.
 
 **Verification and limit:** Mutate the claimed program, theorem and certificate independently; require each
 inconsistency to fail. Replay still trusts the declared frontend boundary and formal semantics.
+
+---
 
 <a id="hmod-004"></a>
 

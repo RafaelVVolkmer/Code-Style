@@ -35,7 +35,7 @@ recording results and the [layout guide](lua-comments.md) when presenting code.
 
 ## Runtime profiles
 
-The repository selects Lua 5.5.1, with separate parser and analyzer settings in the
+CI uses Lua 5.4, with separate parser and analyzer settings in the
 [effective profile](lua-code-standard.md#repository-profile). Run baseline code
 with those tools. A JIT experiment needs its own runtime identity, compatibility
 checks and execution results.
@@ -49,7 +49,7 @@ See the [LuaJIT extension reference](https://luajit.org/extensions.html).
 
 | Execution profile | Purpose | Required evidence |
 | --- | --- | --- |
-| Locked Lua interpreter | Repository compatibility and baseline cost. | Canonical checks and workload results. |
+| CI Lua 5.4 interpreter | Repository compatibility and baseline cost. | Canonical checks and workload results. |
 | LuaJIT with `-joff` | Cost in LuaJIT's interpreter. | Same input, output and library configuration. |
 | LuaJIT with JIT enabled | Startup, compilation and sustained throughput. | Correctness, warm-up and trace evidence. |
 

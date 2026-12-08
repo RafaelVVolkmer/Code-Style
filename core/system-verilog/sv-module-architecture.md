@@ -33,78 +33,127 @@ summarizes the tool profiles and scope of the reported checks.
 <details>
 <summary><strong>On this page</strong></summary>
 
-- [SystemVerilog module architecture](#systemverilog-module-architecture)
-  - [Boundaries and responsibilities](#boundaries-and-responsibilities)
-  - [Design-pattern selection map](#design-pattern-selection-map)
-    - [Delay and buffering](#delay-and-buffering)
-    - [Selection and fan-out](#selection-and-fan-out)
-    - [Resource and state ownership](#resource-and-state-ownership)
-    - [Verification structure](#verification-structure)
-    - [Identity, absence, and independent observation](#identity-absence-and-independent-observation)
-    - [Numerical state, operation footprints, and security boundaries](#numerical-state-operation-footprints-and-security-boundaries)
-    - [Recovery, temporal meaning, and representation boundaries](#recovery-temporal-meaning-and-representation-boundaries)
-    - [Academic composition, progress, and numerical contracts](#academic-composition-progress-and-numerical-contracts)
-  - [Contracts and types](#contracts-and-types)
-    - [SV-ARC-001: Give each block one defined responsibility](#sv-arc-001)
-    - [SV-ARC-002: Specify the complete interface contract](#sv-arc-002)
-    - [SV-ARC-003: Type payloads by transfer unit](#sv-arc-003)
-    - [SV-ARC-004: Separate payload from flow control](#sv-arc-004)
-    - [SV-ARC-005: Qualify interfaces and declare their roles](#sv-arc-005)
-    - [SV-ARC-006: Declare interface direction and domain explicitly](#sv-arc-006)
-    - [SV-ARC-007: Give interface parameters one source of truth](#sv-arc-007)
-    - [SV-ARC-008: Keep contract types independent of implementation cycles](#sv-arc-008)
-  - [Ready/valid and pipelines](#readyvalid-and-pipelines)
-    - [SV-ARC-009: Update consumption state only on a transfer event](#sv-arc-009)
-    - [SV-ARC-010: Retain an offer until it is accepted](#sv-arc-010)
-    - [SV-ARC-011: Publish combinational handshake paths](#sv-arc-011)
-    - [SV-ARC-012: Publish the effects of pipeline parameters](#sv-arc-012)
-    - [SV-ARC-013: Distinguish fixed delay, enabled advancement, and elasticity](#sv-arc-013)
-    - [SV-ARC-014: Conserve and order transactions](#sv-arc-014)
-    - [SV-ARC-015: Treat reset, flush, and cancellation as protocol events](#sv-arc-015)
-    - [SV-ARC-016: Budget throughput and backpressure](#sv-arc-016)
-    - [SV-ARC-017: Review every change to external protocol timing](#sv-arc-017)
-  - [Memories, primitives, and configuration](#memories-primitives-and-configuration)
-    - [SV-ARC-018: Put target memory implementations behind a common contract](#sv-arc-018)
-    - [SV-ARC-019: Define memory geometry and address semantics together](#sv-arc-019)
-    - [SV-ARC-020: Separate retention, initialization, and zeroization](#sv-arc-020)
-    - [SV-ARC-021: Centralize qualified clock and reset primitives](#sv-arc-021)
-    - [SV-ARC-022: Give arithmetic blocks a bit-accurate contract](#sv-arc-022)
-    - [SV-ARC-023: Specify every algorithm parameter and state role](#sv-arc-023)
-    - [SV-ARC-024: Bound parameterization by useful, testable configurations](#sv-arc-024)
-    - [SV-ARC-025: Let composition select configuration and dependencies](#sv-arc-025)
-  - [Evolution and integration](#evolution-and-integration)
-    - [SV-ARC-026: Define the contract preserved by a refactoring](#sv-arc-026)
-    - [SV-ARC-027: Version integration contracts as they evolve](#sv-arc-027)
-    - [SV-ARC-028: Build and verify reusable blocks in isolation](#sv-arc-028)
-    - [SV-ARC-029: Measure and verify optimizations across boundaries](#sv-arc-029)
-    - [SV-ARC-030: Deliver a reproducible integration package](#sv-arc-030)
-  - [Observability, diagnostics, and debug control](#observability-diagnostics-and-debug-control)
-    - [SV-ARC-031: Distinguish passive observation from invasive control](#sv-arc-031)
-    - [SV-ARC-032: Give snapshots an identity, sampling event, and coherent lifetime](#sv-arc-032)
-    - [SV-ARC-033: Specify trace events, capacity, and loss policy](#sv-arc-033)
-    - [SV-ARC-034: Define sticky-event capture and clear priority](#sv-arc-034)
-    - [SV-ARC-035: Define halt, step, and breakpoint at architectural boundaries](#sv-arc-035)
-    - [SV-ARC-036: Track protocol completion independently of requester timeouts](#sv-arc-036)
-  - [Arbitration and credit-based capacity](#arbitration-and-credit-based-capacity)
-    - [SV-ARC-037: Preserve arbitration ownership and define fair service](#sv-arc-037)
-    - [SV-ARC-038: Conserve credits across launch, release, and restart](#sv-arc-038)
-  - [Advanced ownership, power, and memory integrity](#advanced-ownership-power-and-memory-integrity)
-    - [SV-ARC-039: Acknowledge quiescence before removing a clock or supply](#sv-arc-039)
-    - [SV-ARC-040: Specify isolation values and ordered release at every power boundary](#sv-arc-040)
-    - [SV-ARC-041: Track transaction ownership across forks and joins](#sv-arc-041)
-    - [SV-ARC-042: Review system dependencies before admitting outstanding work](#sv-arc-042)
-    - [SV-ARC-043: Preserve memory integrity across partial writes and repair](#sv-arc-043)
-    - [SV-ARC-044: Activate configuration as a coherent version](#sv-arc-044)
-  - [Transaction adaptation and shared-memory publication](#transaction-adaptation-and-shared-memory-publication)
-    - [SV-ARC-045: Preserve access semantics through transaction transformations](#sv-arc-045)
-    - [SV-ARC-046: Preserve atomic-operation support and completion end to end](#sv-arc-046)
-    - [SV-ARC-047: Publish shared-memory ownership only after the required visibility](#sv-arc-047)
-  - [Accompanied implementations: pipeline and memory](#accompanied-implementations-pipeline-and-memory)
-    - [Timing example for a one-stage pipeline](#timing-example-for-a-one-stage-pipeline)
-    - [Review latency parameters against the complete timing budget](#review-latency-parameters-against-the-complete-timing-budget)
-  - [Recommended architecture decision record](#recommended-architecture-decision-record)
+- [Boundaries and responsibilities](#boundaries-and-responsibilities)
+- [Design-pattern selection map](#design-pattern-selection-map)
+  - [Delay and buffering](#delay-and-buffering)
+  - [Selection and fan-out](#selection-and-fan-out)
+  - [Resource and state ownership](#resource-and-state-ownership)
+  - [Verification structure](#verification-structure)
+  - [Identity, absence, and independent observation](#identity-absence-and-independent-observation)
+  - [Numerical state, operation footprints, and security boundaries](#numerical-state-operation-footprints-and-security-boundaries)
+  - [Recovery, temporal meaning, and representation boundaries](#recovery-temporal-meaning-and-representation-boundaries)
+  - [Academic composition, progress, and numerical contracts](#academic-composition-progress-and-numerical-contracts)
+- [Contracts and types](#contracts-and-types)
+- [Ready/valid and pipelines](#readyvalid-and-pipelines)
+- [Memories, primitives, and configuration](#memories-primitives-and-configuration)
+- [Evolution and integration](#evolution-and-integration)
+- [Observability, diagnostics, and debug control](#observability-diagnostics-and-debug-control)
+- [Arbitration and credit-based capacity](#arbitration-and-credit-based-capacity)
+- [Advanced ownership, power, and memory integrity](#advanced-ownership-power-and-memory-integrity)
+- [Transaction adaptation and shared-memory publication](#transaction-adaptation-and-shared-memory-publication)
+- [Reference implementations for pipeline and memory](#accompanied-implementations-pipeline-and-memory)
+  - [Timing example for a one-stage pipeline](#timing-example-for-a-one-stage-pipeline)
+  - [Review latency parameters against the complete timing budget](#review-latency-parameters-against-the-complete-timing-budget)
+- [Recommended architecture decision record](#recommended-architecture-decision-record)
+
+<details>
+<summary>Contracts and types</summary>
+
+- [SV-ARC-001: Give each block one defined responsibility](#sv-arc-001)
+- [SV-ARC-002: Specify the complete interface contract](#sv-arc-002)
+- [SV-ARC-003: Type payloads by transfer unit](#sv-arc-003)
+- [SV-ARC-004: Separate payload from flow control](#sv-arc-004)
+- [SV-ARC-005: Qualify interfaces and declare their roles](#sv-arc-005)
+- [SV-ARC-006: Declare interface direction and domain explicitly](#sv-arc-006)
+- [SV-ARC-007: Give interface parameters one source of truth](#sv-arc-007)
+- [SV-ARC-008: Keep contract types independent of implementation cycles](#sv-arc-008)
 
 </details>
+
+<details>
+<summary>Ready/valid and pipelines</summary>
+
+- [SV-ARC-009: Update consumption state only on a transfer event](#sv-arc-009)
+- [SV-ARC-010: Retain an offer until it is accepted](#sv-arc-010)
+- [SV-ARC-011: Publish combinational handshake paths](#sv-arc-011)
+- [SV-ARC-012: Publish the effects of pipeline parameters](#sv-arc-012)
+- [SV-ARC-013: Distinguish fixed delay, enabled advancement, and elasticity](#sv-arc-013)
+- [SV-ARC-014: Conserve and order transactions](#sv-arc-014)
+- [SV-ARC-015: Treat reset, flush, and cancellation as protocol events](#sv-arc-015)
+- [SV-ARC-016: Budget throughput and backpressure](#sv-arc-016)
+- [SV-ARC-017: Review every change to external protocol timing](#sv-arc-017)
+
+</details>
+
+<details>
+<summary>Memories, primitives, and configuration</summary>
+
+- [SV-ARC-018: Put target memory implementations behind a common contract](#sv-arc-018)
+- [SV-ARC-019: Define memory geometry and address semantics together](#sv-arc-019)
+- [SV-ARC-020: Separate retention, initialization, and zeroization](#sv-arc-020)
+- [SV-ARC-021: Centralize qualified clock and reset primitives](#sv-arc-021)
+- [SV-ARC-022: Give arithmetic blocks a bit-accurate contract](#sv-arc-022)
+- [SV-ARC-023: Specify every algorithm parameter and state role](#sv-arc-023)
+- [SV-ARC-024: Bound parameterization by useful, testable configurations](#sv-arc-024)
+- [SV-ARC-025: Let composition select configuration and dependencies](#sv-arc-025)
+
+</details>
+
+<details>
+<summary>Evolution and integration</summary>
+
+- [SV-ARC-026: Define the contract preserved by a refactoring](#sv-arc-026)
+- [SV-ARC-027: Version integration contracts as they evolve](#sv-arc-027)
+- [SV-ARC-028: Build and verify reusable blocks in isolation](#sv-arc-028)
+- [SV-ARC-029: Measure and verify optimizations across boundaries](#sv-arc-029)
+- [SV-ARC-030: Deliver a reproducible integration package](#sv-arc-030)
+
+</details>
+
+<details>
+<summary>Observability, diagnostics, and debug control</summary>
+
+- [SV-ARC-031: Distinguish passive observation from invasive control](#sv-arc-031)
+- [SV-ARC-032: Give snapshots an identity, sampling event, and coherent lifetime](#sv-arc-032)
+- [SV-ARC-033: Specify trace events, capacity, and loss policy](#sv-arc-033)
+- [SV-ARC-034: Define sticky-event capture and clear priority](#sv-arc-034)
+- [SV-ARC-035: Define halt, step, and breakpoint at architectural boundaries](#sv-arc-035)
+- [SV-ARC-036: Track protocol completion independently of requester timeouts](#sv-arc-036)
+
+</details>
+
+<details>
+<summary>Arbitration and credit-based capacity</summary>
+
+- [SV-ARC-037: Preserve arbitration ownership and define fair service](#sv-arc-037)
+- [SV-ARC-038: Conserve credits across launch, release, and restart](#sv-arc-038)
+
+</details>
+
+<details>
+<summary>Advanced ownership, power, and memory integrity</summary>
+
+- [SV-ARC-039: Acknowledge quiescence before removing a clock or supply](#sv-arc-039)
+- [SV-ARC-040: Specify isolation values and ordered release at every power boundary](#sv-arc-040)
+- [SV-ARC-041: Track transaction ownership across forks and joins](#sv-arc-041)
+- [SV-ARC-042: Review system dependencies before admitting outstanding work](#sv-arc-042)
+- [SV-ARC-043: Preserve memory integrity across partial writes and repair](#sv-arc-043)
+- [SV-ARC-044: Activate configuration as a coherent version](#sv-arc-044)
+
+</details>
+
+<details>
+<summary>Transaction adaptation and shared-memory publication</summary>
+
+- [SV-ARC-045: Preserve access semantics through transaction transformations](#sv-arc-045)
+- [SV-ARC-046: Preserve atomic-operation support and completion end to end](#sv-arc-046)
+- [SV-ARC-047: Publish shared-memory ownership only after the required visibility](#sv-arc-047)
+
+</details>
+
+</details>
+
+---
 
 ## Boundaries and responsibilities
 
@@ -120,6 +169,8 @@ summarizes the tool profiles and scope of the reported checks.
 A block library may contain FIFOs, pipelines, arbiters, bridges, CDC primitives, RAM
 wrappers, CRC engines, and fixed-point arithmetic. The reusable unit is an implementation
 with a maintained contract and tests/properties, not merely a similar-looking code region.
+
+---
 
 ## Design-pattern selection map
 
@@ -249,7 +300,11 @@ Each is conditional on the linked example's explicit design and evidence contrac
 | Convert through several fixed-point formats. | Preserve final rounding information or use a qualified round-to-odd intermediate. | Local nearest rounding can create a false midpoint; specify every lattice, range and intervening operation. | [SV-PIT-174](sv-common-pitfalls.md#sv-pit-174), [SV-RTL-019](sv-code-standard.md#sv-rtl-019) |
 | Pipeline or parameterize an iterative numerical algorithm. | Publish an explicit ordered operation schedule. | Execution-stage number may differ from shift index; repeats, tables, gain and error bounds must agree. | [SV-PIT-175](sv-common-pitfalls.md#sv-pit-175), [SV-ARC-023](#sv-arc-023) |
 
+---
+
 ## Contracts and types
+
+---
 
 <a id="sv-arc-001"></a>
 
@@ -260,6 +315,11 @@ Each is conditional on the linked example's explicit design and evidence contrac
 **Requirement:** Each module MUST declare its transformation or service and the state it
 owns. Partitioning MUST follow invariants and observable boundaries. An arbitrary line
 limit or one-function-per-module rule MUST NOT be the sole criterion.
+
+Put the block's observable contract above its declaration. Use the
+[RTL module template](sv-documentation.md#build-module) for the file header, public
+ports and private implementation sections. Record who drives each interface and what
+the block guarantees at the sampling edge.
 
 **Rationale:** Partitioning should make local invariants easier to understand and verify
 while keeping integration dependencies manageable.
@@ -307,6 +367,8 @@ assign accepted_bytes_o = accepted_bytes_q;
 ```
 
 **Technical basis:** [S02](sv-code-standard.md#s02), [S03](sv-code-standard.md#s03).
+
+---
 
 <a id="sv-arc-002"></a>
 
@@ -365,6 +427,8 @@ a_response_retained: assert property (@(posedge clk_i)
 
 **Technical basis:** [S01](sv-code-standard.md#s01), [S03](sv-code-standard.md#s03).
 
+---
+
 <a id="sv-arc-003"></a>
 
 ### SV-ARC-003: Type payloads by transfer unit
@@ -417,6 +481,8 @@ Every field is qualified by the same `valid` and transferred by the same
 Changing that order requires consumer and cast review.
 
 **Technical basis:** [S01](sv-code-standard.md#s01), [S03](sv-code-standard.md#s03).
+
+---
 
 <a id="sv-arc-004"></a>
 
@@ -473,6 +539,8 @@ assign downstream_payload = token_q.payload;
 
 **Technical basis:** [S03](sv-code-standard.md#s03).
 
+---
+
 <a id="sv-arc-005"></a>
 
 ### SV-ARC-005: Qualify interfaces and declare their roles
@@ -528,6 +596,8 @@ endinterface : byte_channel_if
 **Technical basis:** [S02](sv-code-standard.md#s02), [S03](sv-code-standard.md#s03),
 [S04](sv-code-standard.md#s04).
 
+---
+
 <a id="sv-arc-006"></a>
 
 ### SV-ARC-006: Declare interface direction and domain explicitly
@@ -581,6 +651,8 @@ stream_if #(.PayloadT(stream_pkg::payload_t)) output_channel (
 **Technical basis:** [S01](sv-code-standard.md#s01), [S03](sv-code-standard.md#s03),
 [S04](sv-code-standard.md#s04).
 
+---
+
 <a id="sv-arc-007"></a>
 
 ### SV-ARC-007: Give interface parameters one source of truth
@@ -631,6 +703,8 @@ logic [DataWidth-1:0] storage [0:Depth-1];
 ```
 
 **Technical basis:** [S01](sv-code-standard.md#s01).
+
+---
 
 <a id="sv-arc-008"></a>
 
@@ -683,6 +757,8 @@ endpackage : request_pkg
 **Technical basis:** [S01](sv-code-standard.md#s01), [S02](sv-code-standard.md#s02),
 [S03](sv-code-standard.md#s03).
 
+---
+
 ## Ready/valid and pipelines
 
 The diagram shows signal values sampled at three rising clock edges with reset inactive.
@@ -705,6 +781,8 @@ sequenceDiagram
 
 The arrows identify the signal drivers. Transfer is a single event at the sampling edge. If the producer
 substitutes item B at edge 2, item A disappears before acceptance. See [SV-ARC-009](#sv-arc-009).
+
+---
 
 <a id="sv-arc-009"></a>
 
@@ -758,6 +836,8 @@ end
 
 **Technical basis:** [S03](sv-code-standard.md#s03).
 
+---
+
 <a id="sv-arc-010"></a>
 
 ### SV-ARC-010: Retain an offer until it is accepted
@@ -810,6 +890,8 @@ a_offer_retained: assert property (@(posedge clk_i)
 **Technical basis:** [S03](sv-code-standard.md#s03). The stated obligation is this guide's
 policy; external AXI channels also follow [S15](sv-code-standard.md#s15).
 
+---
+
 <a id="sv-arc-011"></a>
 
 ### SV-ARC-011: Publish combinational handshake paths
@@ -853,6 +935,8 @@ assign out_payload_o = in_payload_i;
 ```
 
 **Technical basis:** [S03](sv-code-standard.md#s03).
+
+---
 
 <a id="sv-arc-012"></a>
 
@@ -930,6 +1014,8 @@ qualification_status: NOT_RUN
 
 **Technical basis:** [S01](sv-code-standard.md#s01), [S03](sv-code-standard.md#s03).
 
+---
+
 <a id="sv-arc-013"></a>
 
 ### SV-ARC-013: Distinguish fixed delay, enabled advancement, and elasticity
@@ -992,6 +1078,8 @@ end
 ```
 
 **Technical basis:** [S01](sv-code-standard.md#s01).
+
+---
 
 <a id="sv-arc-014"></a>
 
@@ -1091,6 +1179,8 @@ operations, the contract MUST define aggregate errors, required draining, and pa
 NOT equate parent failure with rollback of already visible child effects; see
 [SV-PIT-096](sv-common-pitfalls.md#sv-pit-096). These refinements apply conservation at each protocol level
 without assuming that every protocol has the same burst or fault-atomicity policy.
+
+---
 
 <a id="sv-arc-015"></a>
 
@@ -1192,6 +1282,8 @@ editing the scoreboard does not authorize additional discards.
 
 **Technical basis:** [S01](sv-code-standard.md#s01).
 
+---
+
 <a id="sv-arc-016"></a>
 
 ### SV-ARC-016: Budget throughput and backpressure
@@ -1285,6 +1377,8 @@ that assumption without evidence.
 
 **Technical basis:** [S03](sv-code-standard.md#s03).
 
+---
+
 <a id="sv-arc-017"></a>
 
 ### SV-ARC-017: Review every change to external protocol timing
@@ -1356,7 +1450,11 @@ The recurring parameter-change scenario is [SV-PIT-035](sv-common-pitfalls.md#sv
 
 **Technical basis:** [S01](sv-code-standard.md#s01).
 
+---
+
 ## Memories, primitives, and configuration
+
+---
 
 <a id="sv-arc-018"></a>
 
@@ -1446,6 +1544,9 @@ end
 ```
 
 **Technical basis:** [S09](sv-code-standard.md#s09).
+
+---
+
 <a id="sv-arc-019"></a>
 
 ### SV-ARC-019: Define memory geometry and address semantics together
@@ -1522,6 +1623,8 @@ order, and word-index conversion are distinct mappings. Qualification of a memor
 authorize wider reads or repeated device effects; apply [SV-ARC-045](#sv-arc-045) and exercise
 [SV-PIT-095](sv-common-pitfalls.md#sv-pit-095).
 
+---
+
 <a id="sv-arc-020"></a>
 
 ### SV-ARC-020: Separate retention, initialization, and zeroization
@@ -1587,6 +1690,8 @@ completion and clear it whenever that acknowledgement no longer authorizes reuse
 **Technical basis:** [S01](sv-code-standard.md#s01), [S09](sv-code-standard.md#s09). The
 stated obligation is this guide's policy.
 
+---
+
 <a id="sv-arc-021"></a>
 
 ### SV-ARC-021: Centralize qualified clock and reset primitives
@@ -1651,6 +1756,8 @@ primitive_dependency:
 
 **Technical basis:** [S03](sv-code-standard.md#s03), [S10](sv-code-standard.md#s10). The
 stated obligation is this guide's policy.
+
+---
 
 <a id="sv-arc-022"></a>
 
@@ -1753,6 +1860,8 @@ choice, as described in [Altera Adder Trees][ref-altera-adder-trees].
 Value][ref-arm-cmsis-dsp-v1-17-1-vector-absolute-value] supplies a concrete saturating endpoint contract;
 saturation is not mandatory for every interface.
 
+---
+
 <a id="sv-arc-023"></a>
 
 ### SV-ARC-023: Specify every algorithm parameter and state role
@@ -1838,6 +1947,8 @@ completion belong to the surrounding CRC block's framing contract.
 
 **Technical basis:** [S01](sv-code-standard.md#s01).
 
+---
+
 <a id="sv-arc-024"></a>
 
 ### SV-ARC-024: Bound parameterization by useful, testable configurations
@@ -1903,6 +2014,8 @@ share a combinational transfer path. Those semantics remain part of qualificatio
 
 **Technical basis:** [S01](sv-code-standard.md#s01).
 
+---
+
 <a id="sv-arc-025"></a>
 
 ### SV-ARC-025: Let composition select configuration and dependencies
@@ -1965,7 +2078,11 @@ adapter or a memory implementation whose contract supports them.
 **Technical basis:** [S01](sv-code-standard.md#s01), [S02](sv-code-standard.md#s02),
 [S03](sv-code-standard.md#s03).
 
+---
+
 ## Evolution and integration
+
+---
 
 <a id="sv-arc-026"></a>
 
@@ -2047,6 +2164,8 @@ has been established.
 **Technical basis:** This guide's contract-preservation policy, with complementary
 refactoring motivation in [S06](sv-code-standard.md#s06).
 
+---
+
 <a id="sv-arc-027"></a>
 
 ### SV-ARC-027: Version integration contracts as they evolve
@@ -2116,6 +2235,8 @@ for this record.
 
 **Technical basis:** This guide's contract-evolution policy.
 
+---
+
 <a id="sv-arc-028"></a>
 
 ### SV-ARC-028: Build and verify reusable blocks in isolation
@@ -2171,6 +2292,8 @@ boundaries. It must identify any environmental assumptions separately from check
 DUT behavior.
 
 **Technical basis:** [S04](sv-code-standard.md#s04).
+
+---
 
 <a id="sv-arc-029"></a>
 
@@ -2258,6 +2381,8 @@ release_status: pending_evidence
 
 **Technical basis:** This guide's optimization and observability policy.
 
+---
+
 <a id="sv-arc-030"></a>
 
 ### SV-ARC-030: Deliver a reproducible integration package
@@ -2333,12 +2458,16 @@ for path in sorted(package.rglob("*")):
 **Technical basis:** [S02](sv-code-standard.md#s02), [S03](sv-code-standard.md#s03). The
 stated obligation is this guide's policy.
 
+---
+
 <a id="observability-and-debug"></a>
 
 ## Observability, diagnostics, and debug control
 
 For a processor debug interface, define who samples each event, who transports the trace, and who can change
 execution. Source inspection establishes the block boundaries. Simulation and proof address their behavior.
+
+---
 
 <a id="sv-arc-031"></a>
 
@@ -2401,6 +2530,8 @@ of a functional feedback path.
 **Technical basis:** Separation of breakpoint comparison, observation registers, and
 trace in [debug example, S16](sv-code-standard.md#s16). The noninterference obligation is a
 policy generalized by this guide, not a proven result for that repository.
+
+---
 
 <a id="sv-arc-032"></a>
 
@@ -2497,6 +2628,8 @@ host clock requires an additional reviewed atomic-transfer mechanism.
 debug_unit_debug_regs.sv,
 with additional integration obligations defined here.
 
+---
+
 <a id="sv-arc-033"></a>
 
 ### SV-ARC-033: Specify trace events, capacity, and loss policy
@@ -2589,6 +2722,8 @@ debug_unit_instruction_trace.sv.
 Loss detection is a proposed composition requirement, not a capability attributed to
 that isolated register.
 
+---
+
 <a id="sv-arc-034"></a>
 
 ### SV-ARC-034: Define sticky-event capture and clear priority
@@ -2662,6 +2797,8 @@ debug_unit_debug_regs.sv
 and [CSR contracts](sv-compliance.md#sv-sec-007). A name borrowed from another processor
 requires a separate compatibility claim if its map or exception architecture is also
 intended to match.
+
+---
 
 <a id="sv-arc-035"></a>
 
@@ -2758,6 +2895,8 @@ requirements; this local state machine does not establish them by itself.
 **Technical basis:** The comparator in
 debug_unit_breakpoint.sv
 and the separation of acceptance from effects in [SV-ARC-009](#sv-arc-009).
+
+---
 
 <a id="sv-arc-036"></a>
 
@@ -2862,6 +3001,8 @@ legality of starting another command. The fragment is not a complete AXI bridge.
 [debug example, S16](sv-code-standard.md#s16). This generalized architecture rule does not
 represent an executed validation campaign on that repository.
 
+---
+
 ## Arbitration and credit-based capacity
 
 **Partial effects after decomposition.** Retrying a parent operation that was split into separately committed
@@ -2869,6 +3010,8 @@ children MUST use its declared partial-progress and idempotency contract. A late
 not establish that earlier children had no visible effect. Preserve the required child outcomes and drain owned
 responses; [SV-PIT-096](sv-common-pitfalls.md#sv-pit-096) illustrates a retained aggregate result. Whether
 unissued children are subsequently issued remains specific to the adopted operation contract.
+
+---
 
 <a id="sv-arc-037"></a>
 
@@ -2980,6 +3123,8 @@ checks; a round-robin arbiter with a lock on the selected input, `LockIn`, `Fair
 priority updates. The requirement and example are this guide's policy and original illustration, not a
 claim that the external arbiters were verified here. See the corresponding failure in
 [SV-PIT-068](sv-common-pitfalls.md#sv-pit-068).
+
+---
 
 <a id="sv-arc-038"></a>
 
@@ -3096,7 +3241,11 @@ motivation, and a local credit counter for local give/take, initialization, and 
 conservation and restart obligations are this guide's explicit integration policy; the cited counter is not
 evidence for a complete link-recovery mechanism.
 
+---
+
 ## Advanced ownership, power, and memory integrity
+
+---
 
 <a id="sv-arc-039"></a>
 
@@ -3225,6 +3374,8 @@ Q-channel state, QACTIVE, and implementation rules; and
 slow/fast FSM, wakeup, and low-power entry behavior. The generic protocol above
 adapts their resource-availability principles without importing either interface.
 
+---
+
 <a id="sv-arc-040"></a>
 
 ### SV-ARC-040: Specify isolation values and ordered release at every power boundary
@@ -3307,6 +3458,8 @@ Its concrete timing values are device-specific and are not adopted as universal
 limits here. [OpenTitan power-manager sequencing](https://opentitan.org/book/hw/ip/pwrmgr/doc/theory_of_operation.html)
 separates power/clock restoration from initialization. The per-pin inactive-value
 rule is this guide's protocol-level deduction; it is not a quotation of IEEE 1801.
+
+---
 
 <a id="sv-arc-041"></a>
 
@@ -3421,6 +3574,8 @@ Readiness on one channel does not imply acceptance on another, and a response MU
 dependency rules. An endpoint may withhold acceptance when permitted; independent early acceptance is not
 mandatory. The AXI4-Lite write-channel example in [SV-PIT-094](sv-common-pitfalls.md#sv-pit-094) illustrates
 retained assembly without treating this rule's internal combinational join as an AXI implementation.
+
+---
 
 <a id="sv-arc-042"></a>
 
@@ -3549,6 +3704,8 @@ and [Avoiding Deadlock Using Single Slave Per ID][ref-avoiding-deadlock-using-si
 The general review obligation is this guide's policy; the admission example is
 an explicitly restricted design choice derived from that documented strategy.
 
+---
+
 <a id="sv-arc-043"></a>
 
 ### SV-ARC-043: Preserve memory integrity across partial writes and repair
@@ -3666,6 +3823,8 @@ and Intel 7300 MCH datasheet 318082-001, sections 7.3.8–7.3.10
 ([PDF](https://web.archive.org/web/20240204055021/https://www.intel.com/content/dam/doc/datasheet/7300-chipset-memory-controller-hub-datasheet.pdf)).
 The reviewed public examples inform this guide's integrity policy; no external
 implementation has been verified by this review.
+
+---
 
 <a id="sv-arc-044"></a>
 
@@ -3802,7 +3961,11 @@ provides a concrete configuration-ownership design. Its bank-switching mechanism
 does not copy inactive values into a primary bank. The staged-copy example and
 validation policy above are original alternatives, not an NVDLA implementation.
 
+---
+
 ## Transaction adaptation and shared-memory publication
+
+---
 
 <a id="sv-arc-045"></a>
 
@@ -3926,6 +4089,8 @@ non-modifiable restrictions; AMD's supported modes are product-specific. The
 bundle requires explicit qualification of a transformation rather than treating
 either document as a universal prohibition on width conversion.
 
+---
+
 <a id="sv-arc-046"></a>
 
 ### SV-ARC-046: Preserve atomic-operation support and completion end to end
@@ -4043,6 +4208,8 @@ plain AXI4. Arm Issue K describes AXI5 profiles; its unsupported-exclusive behav
 into a claim that every unsuccessful or unsupported exclusive write necessarily has no effect. The stated
 integration obligation is this guide's policy.
 
+---
+
 <a id="sv-arc-047"></a>
 
 ### SV-ARC-047: Publish shared-memory ownership only after the required visibility
@@ -4127,7 +4294,14 @@ provides a product example of payload, ownership, then interrupt publication.
 The general requirement above is this guide's integration policy inferred from
 those sources; their platform details are not universal RTL requirements.
 
-## Accompanied implementations: pipeline and memory
+---
+
+<a id="accompanied-implementations-pipeline-and-memory"></a>
+
+## Reference implementations for pipeline and memory
+
+Paths in this section illustrate the file layout of an adopting design. For source that can be copied directly
+from a guide, use the [complete register and formal harness](test/sv-tests-formal.md#symbiyosys).
 
 A pipeline and memory design can separate these responsibilities into six files.
 
@@ -4170,6 +4344,8 @@ A pipeline-depth change MUST satisfy the admitted worst-case budget, including
 arbitration, CDC, and bounded stalls where applicable. [SV-ARC-017](#sv-arc-017) gives
 a reviewable budget example. The recurring deadline violation caused by changing only
 a pipeline parameter belongs in [SV-PIT-035](sv-common-pitfalls.md#sv-pit-035).
+
+---
 
 ## Recommended architecture decision record
 

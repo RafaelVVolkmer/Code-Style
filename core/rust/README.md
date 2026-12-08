@@ -35,7 +35,12 @@ Each has a failure scenario and a verification design. The [allocation
 regression](rust-code-standard.md#allocation-regression)
 provides six host tests and explicitly identifies native, concurrency and unsafe-tool evidence still required.
 
-Define a Cargo workspace, compiler profile and CI runner for the crate under review. Record which checks ran. See the standard's
+For a first crate, document ownership at one public API, exercise its error path and run `cargo test`
+from that crate's root. Add the unsafe and FFI controls when the crate owns such a boundary.
+The complete guide examples are Markdown blocks. Copy the named files into a matching Cargo workspace to
+repeat their checks. The local documentation workflow checks the Markdown.
+
+Define the compiler profile for the crate under review. Record which checks ran. See the standard's
 [example validation record](rust-code-standard.md#example-validation-record) for the checks performed on
 extracted examples and their limitations.
 

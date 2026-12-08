@@ -43,127 +43,146 @@ summarizes the tool profiles and scope of the reported checks.
 <details>
 <summary><strong>On this page</strong></summary>
 
-- [SystemVerilog Compliance and Assurance](#systemverilog-compliance-and-assurance)
-  - [Navigation](#navigation)
-  - [Acceptance controls](#acceptance-controls)
-    - [SV-COMP-001: Limit every claim to the assessed object](#sv-comp-001)
-    - [SV-COMP-002: Freeze the baseline and all build inputs](#sv-comp-002)
-    - [SV-COMP-003: Link requirements to observable effects](#sv-comp-003)
-    - [SV-COMP-004: Qualify supported configurations](#sv-comp-004)
-    - [SV-COMP-005: Block material defects and control waivers](#sv-comp-005)
-    - [SV-COMP-006: Qualify the verification infrastructure](#sv-comp-006)
-    - [SV-COMP-007: Distinguish failure, inconclusive, and not run](#sv-comp-007)
-    - [SV-COMP-008: Apply independence appropriate to risk](#sv-comp-008)
-    - [SV-COMP-009: Keep coverage claims tied to their measurements](#sv-comp-009)
-    - [SV-COMP-010: Verify implementation and effective constraints](#sv-comp-010)
-    - [SV-COMP-011: Preserve correspondence between models](#sv-comp-011)
-    - [SV-COMP-012: Select change verification by impact](#sv-comp-012)
-    - [SV-COMP-013: Control provenance and the supply chain](#sv-comp-013)
-    - [SV-COMP-014: Distinguish functional safety and security](#sv-comp-014)
-    - [SV-COMP-015: Adopt external standards by applicability](#sv-comp-015)
-    - [SV-COMP-016: Deliver residual risks and integration obligations](#sv-comp-016)
-    - [SV-COMP-017: Preserve sufficient and accessible evidence](#sv-comp-017)
-    - [SV-COMP-018: Close a release with explicit outstanding work](#sv-comp-018)
-  - [Profile-specific gates](#profile-specific-gates)
-    - [Conditional FPGA implementation gates](#conditional-fpga-implementation-gates)
-    - [Incremental verification flow](#incremental-verification-flow)
-  - [External standards and applicability](#external-standards-and-applicability)
-    - [Language, verification, and IP exchange](#language-verification-and-ip-exchange)
-    - [Verification and validation: IEEE 1012-2024](#verification-and-validation-ieee-1012-2024)
-    - [Systems engineering, requirements, and architecture](#systems-engineering-requirements-and-architecture)
-    - [Automotive functional safety: ISO 26262](#automotive-functional-safety-iso-26262)
-    - [General functional safety: IEC 61508](#general-functional-safety-iec-61508)
-    - [Railway applications: EN 50126 and EN 50129](#railway-applications-en-50126-and-en-50129)
-    - [Industrial cybersecurity: IEC and EN IEC 62443](#industrial-cybersecurity-iec-and-en-iec-62443)
-    - [Automotive cybersecurity: ISO/SAE 21434](#automotive-cybersecurity-isosae-21434)
-    - [Security evaluation: ISO/IEC 15408](#security-evaluation-isoiec-15408)
-    - [Nuclear instrumentation and control: IEC 62566](#nuclear-instrumentation-and-control-iec-62566)
-    - [Airborne electronic hardware: ED-80/DO-254](#airborne-electronic-hardware-ed-80do-254)
-    - [Turning references into an auditable project mapping](#turning-references-into-an-auditable-project-mapping)
-  - [Dynamic verification and assertions](#dynamic-verification-and-assertions)
-    - [Planning and incremental development](#planning-and-incremental-development)
-    - [SV-VER-001: Maintain a traceable verification plan](#sv-ver-001)
-    - [SV-VER-002: Verify at the level where the risk occurs](#sv-ver-002)
-    - [SV-VER-003: Verify incrementally](#sv-ver-003)
-    - [SV-VER-004: Exercise supported parameter sets](#sv-ver-004)
-    - [SV-VER-005: Verify reset with work in progress](#sv-ver-005)
-    - [Testbenches that observe and check](#testbenches-that-observe-and-check)
-    - [SV-VER-006: Use an independent reference model](#sv-ver-006)
-    - [SV-VER-007: Compare accepted transactions](#sv-ver-007)
-    - [SV-VER-008: Treat randomization failure as test failure](#sv-ver-008)
-    - [SV-VER-009: Preserve complete reproduction information](#sv-ver-009)
-    - [SV-VER-010: Define race-free driving and sampling](#sv-ver-010)
-    - [SV-VER-011: Bound waits and control test termination](#sv-ver-011)
-    - [SV-VER-012: Choose a methodology proportionate to complexity](#sv-ver-012)
-    - [SV-VER-013: Separate coverage collection from error detection](#sv-ver-013)
-    - [Assertions close to contracts](#assertions-close-to-contracts)
-    - [SV-VER-014: Keep properties small and identifiable](#sv-ver-014)
-    - [SV-VER-015: Make sampling and implication explicit](#sv-ver-015)
-    - [SV-VER-016: Check reset independently of disabled properties](#sv-ver-016)
-    - [SV-VER-017: Guard temporal history](#sv-ver-017)
-    - [SV-VER-018: Check unknown values under their qualifiers](#sv-ver-018)
-    - [SV-VER-019: Qualify the language features used by each tool](#sv-ver-019)
-    - [Verification qualification and regressions](#verification-qualification-and-regressions)
-    - [SV-VER-020: Demonstrate that required assertions are enabled](#sv-ver-020)
-    - [SV-VER-021: Keep evidence from different stages distinct](#sv-ver-021)
-    - [SV-VER-022: Assess the environment's defect-detection power](#sv-ver-022)
-    - [SV-VER-023: Declare the fault-injection model](#sv-ver-023)
-    - [SV-VER-024: Close verification against requirements and gaps](#sv-ver-024)
-    - [Verification-infrastructure contracts](#verification-infrastructure-contracts)
-    - [SV-VER-025: Declare subroutine lifetime and arguments explicitly](#sv-ver-025)
-    - [SV-VER-026: Validate plusargs against a configuration contract](#sv-ver-026)
-    - [SV-VER-027: Own random streams and preserve their replay contract](#sv-ver-027)
-    - [SV-VER-028: Give register models access and prediction contracts](#sv-ver-028)
-    - [SV-VER-029: Qualify physical-time resolution and conversion](#sv-ver-029)
-    - [SV-VER-030: Qualify foreign-model boundaries and state conversion](#sv-ver-030)
-    - [SV-VER-031: Preserve inherited verification-phase obligations](#sv-ver-031)
-    - [Complete example: a passive ready/valid protocol checker](#complete-example-a-passive-readyvalid-protocol-checker)
-    - [Complete example: a fixed one-cycle delay](#complete-example-a-fixed-one-cycle-delay)
-    - [Recommended gates by change type](#recommended-gates-by-change-type)
-    - [SV-VER-032: Define assertion attempt ownership and match selection](#sv-ver-032)
-    - [SV-VER-033: Give performance measurements an observable contract](#sv-ver-033)
-  - [Hardware security requirements](#hardware-security-requirements)
-    - [SV-SEC-001: Define assets, trust boundaries, and the attacker](#sv-sec-001)
-    - [SV-SEC-002: Make authorization complete and deny by default](#sv-sec-002)
-    - [SV-SEC-003: Establish a secure reset and initialization state](#sv-sec-003)
-    - [SV-SEC-004: Authorize before the protected effect](#sv-sec-004)
-    - [SV-SEC-005: Preserve security metadata with its transaction](#sv-sec-005)
-    - [SV-SEC-006: Check the entire address range without overflow](#sv-sec-006)
-    - [SV-SEC-007: Specify CSR permissions and read side effects](#sv-sec-007)
-    - [SV-SEC-008: Define lock persistence and authorized unlocking](#sv-sec-008)
-    - [SV-SEC-009: Authorize each debug capability by lifecycle](#sv-sec-009)
-    - [SV-SEC-010: Include DFT and test paths in the security boundary](#sv-sec-010)
-    - [SV-SEC-011: Inventory every copy of a secret](#sv-sec-011)
-    - [SV-SEC-012: Give zeroization a complete temporal contract](#sv-sec-012)
-    - [SV-SEC-013: Define safe behavior for invalid security states](#sv-sec-013)
-    - [SV-SEC-014: Treat unknowns as verification evidence, not protection](#sv-sec-014)
-    - [SV-SEC-015: Cross security decisions atomically with their data](#sv-sec-015)
-    - [SV-SEC-016: Reestablish security across power and retention transitions](#sv-sec-016)
-    - [SV-SEC-017: Specify permitted digital information flow](#sv-sec-017)
-    - [SV-SEC-018: Assess physical side channels using physical evidence](#sv-sec-018)
-    - [SV-SEC-019: Bound the fault-injection claim](#sv-sec-019)
-    - [SV-SEC-020: Preserve and verify countermeasures after implementation](#sv-sec-020)
-    - [SV-SEC-021: Qualify entropy and cryptographic randomness](#sv-sec-021)
-    - [SV-SEC-022: Bound resource exhaustion and incomplete operations](#sv-sec-022)
-    - [SV-SEC-023: Cover microarchitectural state across context changes](#sv-sec-023)
-    - [SV-SEC-024: Qualify security-relevant configuration variants](#sv-sec-024)
-    - [SV-SEC-025: Exercise both authorized and denied security paths](#sv-sec-025)
-    - [SV-SEC-026: Keep evidence levels and limitations explicit](#sv-sec-026)
-    - [SV-SEC-027: Control provenance and authenticated updates](#sv-sec-027)
-    - [SV-SEC-028: Turn applicable findings into regression obligations](#sv-sec-028)
-    - [SV-SEC-029: Keep nonce and IV allocation within the key lifetime](#sv-sec-029)
-    - [SV-SEC-030: Decode security-control encodings by their exact meaning](#sv-sec-030)
-    - [SV-SEC-031: Verify alert delivery and the health of its transport](#sv-sec-031)
-    - [SV-SEC-032: Commit authenticated plaintext only after verification](#sv-sec-032)
-    - [SV-SEC-033: Qualify protected configuration update protocols](#sv-sec-033)
-  - [Evidence records](#evidence-records)
-    - [Verification campaign manifest](#verification-campaign-manifest)
-    - [Example channel traceability](#example-channel-traceability)
-    - [Exception record](#exception-record)
-  - [Evidence from scoped example runs](#evidence-from-scoped-example-runs)
-    - [Preserved historical evidence](#preserved-historical-evidence)
+- [Navigation](#navigation)
+- [Acceptance controls](#acceptance-controls)
+- [Profile-specific gates](#profile-specific-gates)
+  - [Conditional FPGA implementation gates](#conditional-fpga-implementation-gates)
+  - [Incremental verification flow](#incremental-verification-flow)
+- [External standards and applicability](#external-standards-and-applicability)
+  - [Language, verification, and IP exchange](#language-verification-and-ip-exchange)
+  - [Verification and validation: IEEE 1012-2024](#verification-and-validation-ieee-1012-2024)
+  - [Systems engineering, requirements, and architecture](#systems-engineering-requirements-and-architecture)
+  - [Automotive functional safety: ISO 26262](#automotive-functional-safety-iso-26262)
+  - [General functional safety: IEC 61508](#general-functional-safety-iec-61508)
+  - [Railway applications: EN 50126 and EN 50129](#railway-applications-en-50126-and-en-50129)
+  - [Industrial cybersecurity: IEC and EN IEC 62443](#industrial-cybersecurity-iec-and-en-iec-62443)
+  - [Automotive cybersecurity: ISO/SAE 21434](#automotive-cybersecurity-isosae-21434)
+  - [Security evaluation: ISO/IEC 15408](#security-evaluation-isoiec-15408)
+  - [Nuclear instrumentation and control: IEC 62566](#nuclear-instrumentation-and-control-iec-62566)
+  - [Airborne electronic hardware: ED-80/DO-254](#airborne-electronic-hardware-ed-80do-254)
+  - [Turning references into an auditable project mapping](#turning-references-into-an-auditable-project-mapping)
+- [Dynamic verification and assertions](#dynamic-verification-and-assertions)
+- [Hardware security requirements](#hardware-security-requirements)
+- [Evidence records](#evidence-records)
+  - [Verification campaign manifest](#verification-campaign-manifest)
+  - [Example channel traceability](#example-channel-traceability)
+  - [Exception record](#exception-record)
+- [Evidence from scoped example runs](#evidence-from-scoped-example-runs)
+  - [Preserved historical evidence](#preserved-historical-evidence)
+
+<details>
+<summary>Acceptance controls</summary>
+
+- [SV-COMP-001: Limit every claim to the assessed object](#sv-comp-001)
+- [SV-COMP-002: Freeze the baseline and all build inputs](#sv-comp-002)
+- [SV-COMP-003: Link requirements to observable effects](#sv-comp-003)
+- [SV-COMP-004: Qualify supported configurations](#sv-comp-004)
+- [SV-COMP-005: Block material defects and control waivers](#sv-comp-005)
+- [SV-COMP-006: Qualify the verification infrastructure](#sv-comp-006)
+- [SV-COMP-007: Distinguish failure, inconclusive, and not run](#sv-comp-007)
+- [SV-COMP-008: Apply independence appropriate to risk](#sv-comp-008)
+- [SV-COMP-009: Keep coverage claims tied to their measurements](#sv-comp-009)
+- [SV-COMP-010: Verify implementation and effective constraints](#sv-comp-010)
+- [SV-COMP-011: Preserve correspondence between models](#sv-comp-011)
+- [SV-COMP-012: Select change verification by impact](#sv-comp-012)
+- [SV-COMP-013: Control provenance and the supply chain](#sv-comp-013)
+- [SV-COMP-014: Distinguish functional safety and security](#sv-comp-014)
+- [SV-COMP-015: Adopt external standards by applicability](#sv-comp-015)
+- [SV-COMP-016: Deliver residual risks and integration obligations](#sv-comp-016)
+- [SV-COMP-017: Preserve sufficient and accessible evidence](#sv-comp-017)
+- [SV-COMP-018: Close a release with explicit outstanding work](#sv-comp-018)
 
 </details>
+
+<details>
+<summary>Dynamic verification and assertions</summary>
+
+- [Planning and incremental development](#planning-and-incremental-development)
+- [SV-VER-001: Maintain a traceable verification plan](#sv-ver-001)
+- [SV-VER-002: Verify at the level where the risk occurs](#sv-ver-002)
+- [SV-VER-003: Verify incrementally](#sv-ver-003)
+- [SV-VER-004: Exercise supported parameter sets](#sv-ver-004)
+- [SV-VER-005: Verify reset with work in progress](#sv-ver-005)
+- [Testbenches that observe and check](#testbenches-that-observe-and-check)
+- [SV-VER-006: Use an independent reference model](#sv-ver-006)
+- [SV-VER-007: Compare accepted transactions](#sv-ver-007)
+- [SV-VER-008: Treat randomization failure as test failure](#sv-ver-008)
+- [SV-VER-009: Preserve complete reproduction information](#sv-ver-009)
+- [SV-VER-010: Define race-free driving and sampling](#sv-ver-010)
+- [SV-VER-011: Bound waits and control test termination](#sv-ver-011)
+- [SV-VER-012: Choose a methodology proportionate to complexity](#sv-ver-012)
+- [SV-VER-013: Separate coverage collection from error detection](#sv-ver-013)
+- [Assertions close to contracts](#assertions-close-to-contracts)
+- [SV-VER-014: Keep properties small and identifiable](#sv-ver-014)
+- [SV-VER-015: Make sampling and implication explicit](#sv-ver-015)
+- [SV-VER-016: Check reset independently of disabled properties](#sv-ver-016)
+- [SV-VER-017: Guard temporal history](#sv-ver-017)
+- [SV-VER-018: Check unknown values under their qualifiers](#sv-ver-018)
+- [SV-VER-019: Qualify the language features used by each tool](#sv-ver-019)
+- [Verification qualification and regressions](#verification-qualification-and-regressions)
+- [SV-VER-020: Demonstrate that required assertions are enabled](#sv-ver-020)
+- [SV-VER-021: Keep evidence from different stages distinct](#sv-ver-021)
+- [SV-VER-022: Assess the environment's defect-detection power](#sv-ver-022)
+- [SV-VER-023: Declare the fault-injection model](#sv-ver-023)
+- [SV-VER-024: Close verification against requirements and gaps](#sv-ver-024)
+- [Verification-infrastructure contracts](#verification-infrastructure-contracts)
+- [SV-VER-025: Declare subroutine lifetime and arguments explicitly](#sv-ver-025)
+- [SV-VER-026: Validate plusargs against a configuration contract](#sv-ver-026)
+- [SV-VER-027: Own random streams and preserve their replay contract](#sv-ver-027)
+- [SV-VER-028: Give register models access and prediction contracts](#sv-ver-028)
+- [SV-VER-029: Qualify physical-time resolution and conversion](#sv-ver-029)
+- [SV-VER-030: Qualify foreign-model boundaries and state conversion](#sv-ver-030)
+- [SV-VER-031: Preserve inherited verification-phase obligations](#sv-ver-031)
+- [Complete example: a passive ready/valid protocol checker](#complete-example-a-passive-readyvalid-protocol-checker)
+- [Complete example: a fixed one-cycle delay](#complete-example-a-fixed-one-cycle-delay)
+- [Recommended gates by change type](#recommended-gates-by-change-type)
+- [SV-VER-032: Define assertion attempt ownership and match selection](#sv-ver-032)
+- [SV-VER-033: Give performance measurements an observable contract](#sv-ver-033)
+
+</details>
+
+<details>
+<summary>Hardware security requirements</summary>
+
+- [SV-SEC-001: Define assets, trust boundaries, and the attacker](#sv-sec-001)
+- [SV-SEC-002: Make authorization complete and deny by default](#sv-sec-002)
+- [SV-SEC-003: Establish a secure reset and initialization state](#sv-sec-003)
+- [SV-SEC-004: Authorize before the protected effect](#sv-sec-004)
+- [SV-SEC-005: Preserve security metadata with its transaction](#sv-sec-005)
+- [SV-SEC-006: Check the entire address range without overflow](#sv-sec-006)
+- [SV-SEC-007: Specify CSR permissions and read side effects](#sv-sec-007)
+- [SV-SEC-008: Define lock persistence and authorized unlocking](#sv-sec-008)
+- [SV-SEC-009: Authorize each debug capability by lifecycle](#sv-sec-009)
+- [SV-SEC-010: Include DFT and test paths in the security boundary](#sv-sec-010)
+- [SV-SEC-011: Inventory every copy of a secret](#sv-sec-011)
+- [SV-SEC-012: Give zeroization a complete temporal contract](#sv-sec-012)
+- [SV-SEC-013: Define safe behavior for invalid security states](#sv-sec-013)
+- [SV-SEC-014: Treat unknowns as verification evidence, not protection](#sv-sec-014)
+- [SV-SEC-015: Cross security decisions atomically with their data](#sv-sec-015)
+- [SV-SEC-016: Reestablish security across power and retention transitions](#sv-sec-016)
+- [SV-SEC-017: Specify permitted digital information flow](#sv-sec-017)
+- [SV-SEC-018: Assess physical side channels using physical evidence](#sv-sec-018)
+- [SV-SEC-019: Bound the fault-injection claim](#sv-sec-019)
+- [SV-SEC-020: Preserve and verify countermeasures after implementation](#sv-sec-020)
+- [SV-SEC-021: Qualify entropy and cryptographic randomness](#sv-sec-021)
+- [SV-SEC-022: Bound resource exhaustion and incomplete operations](#sv-sec-022)
+- [SV-SEC-023: Cover microarchitectural state across context changes](#sv-sec-023)
+- [SV-SEC-024: Qualify security-relevant configuration variants](#sv-sec-024)
+- [SV-SEC-025: Exercise both authorized and denied security paths](#sv-sec-025)
+- [SV-SEC-026: Keep evidence levels and limitations explicit](#sv-sec-026)
+- [SV-SEC-027: Control provenance and authenticated updates](#sv-sec-027)
+- [SV-SEC-028: Turn applicable findings into regression obligations](#sv-sec-028)
+- [SV-SEC-029: Keep nonce and IV allocation within the key lifetime](#sv-sec-029)
+- [SV-SEC-030: Decode security-control encodings by their exact meaning](#sv-sec-030)
+- [SV-SEC-031: Verify alert delivery and the health of its transport](#sv-sec-031)
+- [SV-SEC-032: Commit authenticated plaintext only after verification](#sv-sec-032)
+- [SV-SEC-033: Qualify protected configuration update protocols](#sv-sec-033)
+
+</details>
+
+</details>
+
+---
 
 ## Navigation
 
@@ -175,9 +194,13 @@ summarizes the tool profiles and scope of the reported checks.
 - [Evidence records](#evidence-records)
 - [Evidence from scoped example runs](#delivery-evidence)
 
+---
+
 <a id="acceptance"></a>
 
 ## Acceptance controls
+
+---
 
 <a id="sv-comp-001"></a>
 
@@ -228,6 +251,8 @@ exclusions; its unexecuted result stays visible.
 
 **Technical basis:** [S01](sv-code-standard.md#s01) and
 [IEEE 1012-2024](#std-ieee-1012). The rule is this collection's policy.
+
+---
 
 <a id="sv-comp-002"></a>
 
@@ -284,6 +309,8 @@ record the external tools and target prerequisites specified by the rule.
 [S03](sv-code-standard.md#s03), and the supporting-process profile in
 [ISO 26262-8](#std-iso-26262).
 
+---
+
 <a id="sv-comp-003"></a>
 
 ### SV-COMP-003: Link requirements to observable effects
@@ -329,6 +356,8 @@ records whether the stall condition is reachable.
 
 **Technical basis:** [S04](sv-code-standard.md#s04) and
 [ISO/IEC/IEEE 29148](#std-requirements).
+
+---
 
 <a id="sv-comp-004"></a>
 
@@ -378,6 +407,8 @@ gate explicitly NOT_RUN.
 
 **Technical basis:** [S01](sv-code-standard.md#s01) and
 [S04](sv-code-standard.md#s04).
+
+---
 
 <a id="sv-comp-005"></a>
 
@@ -431,6 +462,8 @@ conditions that trigger reassessment.
 **Technical basis:** [S07](sv-code-standard.md#s07),
 [S08](sv-code-standard.md#s08). Recurring diagnostic failures are catalogued in
 [common pitfalls](sv-common-pitfalls.md).
+
+---
 
 <a id="sv-comp-006"></a>
 
@@ -490,6 +523,8 @@ addition to the process exit code.
 **Technical basis:** [S07](sv-code-standard.md#s07),
 [S08](sv-code-standard.md#s08), and the applicable tool-confidence process.
 
+---
+
 <a id="sv-comp-007"></a>
 
 ### SV-COMP-007: Distinguish failure, inconclusive, and not run
@@ -537,6 +572,8 @@ inconsistent-assumption result.
 
 **Technical basis:** [S08](sv-code-standard.md#s08) and
 [formal-result interpretation](test/sv-tests-formal.md#sv-fv-004).
+
+---
 
 <a id="sv-comp-008"></a>
 
@@ -589,6 +626,8 @@ review:
 basis; assignment of a role still needs review under that plan.
 
 **Technical basis:** [IEEE 1012-2024](#std-ieee-1012) and the selected sector profile.
+
+---
 
 <a id="sv-comp-009"></a>
 
@@ -653,6 +692,8 @@ campaign status.
 
 **Technical basis:** [S04](sv-code-standard.md#s04).
 
+---
+
 <a id="sv-comp-010"></a>
 
 ### SV-COMP-010: Verify implementation and effective constraints
@@ -704,6 +745,8 @@ delays, and emits reports for implementation review.
 
 **Technical basis:** [S09](sv-code-standard.md#s09),
 [S10](sv-code-standard.md#s10), and [S12](sv-code-standard.md#s12).
+
+---
 
 <a id="sv-comp-011"></a>
 
@@ -758,6 +801,8 @@ and implementation wrapper to be assessed against it.
 **Technical basis:** [S01](sv-code-standard.md#s01) and
 [S09](sv-code-standard.md#s09).
 
+---
+
 <a id="sv-comp-012"></a>
 
 ### SV-COMP-012: Select change verification by impact
@@ -807,6 +852,8 @@ if "memory_semantics" in changes:
 **Why this is correct:** The corrected selection adds checks driven by reset, latency, and memory-contract impact
 while retaining the baseline gates.
 
+---
+
 <a id="sv-comp-013"></a>
 
 ### SV-COMP-013: Control provenance and the supply chain
@@ -852,6 +899,8 @@ if sha256(archive.read_bytes()).hexdigest() != expected:
 
 **Why this is correct:** The corrected comparison checks the archive against a digest in the controlled dependency
 lock; provenance review remains part of the full rule.
+
+---
 
 <a id="sv-comp-014"></a>
 
@@ -905,6 +954,8 @@ interaction review.
 **Technical basis:** [ISO 26262](#std-iso-26262) and
 [ISO/SAE 21434](#std-iso-sae-21434).
 
+---
+
 <a id="sv-comp-015"></a>
 
 ### SV-COMP-015: Adopt external standards by applicability
@@ -957,6 +1008,8 @@ standard:
 **Why this is correct:** The corrected example selects an identified edition and item, assigns responsibility, and
 keeps clause assessment explicitly incomplete.
 
+---
+
 <a id="sv-comp-016"></a>
 
 ### SV-COMP-016: Deliver residual risks and integration obligations
@@ -1002,6 +1055,8 @@ obligation:
 
 **Why this is correct:** The corrected obligation identifies the clock domain, qualified reset-release mechanism,
 consumer, owner, and required evidence.
+
+---
 
 <a id="sv-comp-017"></a>
 
@@ -1050,6 +1105,8 @@ Path("run.json").write_text(json.dumps({
 **Why this is correct:** The corrected implementation preserves the combined log and a machine-readable record of
 arguments, configuration, and return code.
 
+---
+
 <a id="sv-comp-018"></a>
 
 ### SV-COMP-018: Close a release with explicit outstanding work
@@ -1092,6 +1149,9 @@ if unclosed:
 
 **Why this is correct:** The corrected gate enumerates required work and requires an explicit pass for every
 mandatory result.
+
+---
+
 <a id="gates"></a>
 
 ## Profile-specific gates
@@ -1159,6 +1219,8 @@ A quick change regression can combine elaboration, lint, smoke tests, and affect
 tests/proofs. Larger campaigns can expand seeds, configurations, and implementation
 analysis. Selection remains risk-based; a reset change requires reset analysis in
 its own review, even if a larger campaign is scheduled later.
+
+---
 
 <a id="external-standards"></a>
 
@@ -1403,6 +1465,9 @@ guidance. They MUST NOT be relabelled as ISO/IEC/IEEE/EN certification schemes.
 Organizational assessments also do not prove circuit correctness. A mathematical
 theorem requires a demonstrated connection to finite-width operations and the actual
 RTL before it can support an implementation claim; see the [formal guide](test/sv-tests-formal.md).
+
+---
+
 <a id="dynamic-verification"></a>
 
 ## Dynamic verification and assertions
@@ -1412,6 +1477,8 @@ complement formal analysis. Each SVA example has a particular clock, reset, and
 transaction contract that must be preserved when integrated.
 
 ### Planning and incremental development
+
+---
 
 <a id="sv-ver-001"></a>
 
@@ -1457,6 +1524,8 @@ status: NOT_RUN
 **Why this is correct:** The corrected plan identifies the requirement, observable, scenario, checker, coverage
 targets, and acceptance condition.
 
+---
+
 <a id="sv-ver-002"></a>
 
 ### SV-VER-002: Verify at the level where the risk occurs
@@ -1498,6 +1567,8 @@ c_full: cover property (@(posedge clk_i)
 
 **Why this is correct:** The corrected block-level invariant and boundary covers observe the FIFO state where the
 selected risk occurs.
+
+---
 
 <a id="sv-ver-003"></a>
 
@@ -1543,6 +1614,8 @@ if (before["status"] != "FAIL_CHECK" or
 
 **Why this is correct:** The corrected comparison requires the intended defect check to fail on the affected
 revision and the corrected revision to pass.
+
+---
 
 <a id="sv-ver-004"></a>
 
@@ -1603,6 +1676,8 @@ for width, depth, stages in cases:
 **Why this is correct:** The corrected example rejects unsupported values and selects multiple boundary/branch
 configurations for the declared regression; it does not claim exhaustive coverage.
 
+---
+
 <a id="sv-ver-005"></a>
 
 ### SV-VER-005: Verify reset with work in progress
@@ -1653,7 +1728,11 @@ end
 items, and reconciles accepted work. This accounting equation alone does not require a drained queue; final test
 termination has the separate obligation in SV-VER-011.
 
+---
+
 ### Testbenches that observe and check
+
+---
 
 <a id="sv-ver-006"></a>
 
@@ -1695,6 +1774,8 @@ def signed_saturating_add8(a, b):
 
 **Why this is correct:** The corrected model uses unbounded integer arithmetic first, then applies the signed
 eight-bit saturation contract.
+
+---
 
 <a id="sv-ver-007"></a>
 
@@ -1774,6 +1855,8 @@ end
 **Why this is correct:** The corrected monitor updates its queue only on actual input/output handshakes and
 detects an unsolicited output.
 
+---
+
 <a id="sv-ver-008"></a>
 
 ### SV-VER-008: Treat randomization failure as test failure
@@ -1845,6 +1928,8 @@ driver.send(item);
 **Why this is correct:** The corrected code checks the operation directly and terminates the test before sending
 an invalid transaction.
 
+---
+
 <a id="sv-ver-009"></a>
 
 ### SV-VER-009: Preserve complete reproduction information
@@ -1886,6 +1971,8 @@ behavior that produced a result.
 
 **Why this is correct:** The corrected record preserves those reproduction inputs and keeps an unexecuted campaign
 marked NOT_RUN.
+
+---
 
 <a id="sv-ver-010"></a>
 
@@ -1944,6 +2031,8 @@ endclocking : drv_cb
 
 **Why this is correct:** The corrected interface declares clocking-block sampling/driving skew; the driver must
 access signals through that clocking block.
+
+---
 
 <a id="sv-ver-011"></a>
 
@@ -2045,6 +2134,8 @@ endtask : wait_for_response
 **Why this is correct:** The corrected loop examines each permitted sample, accepts a response on the inclusive
 deadline, and reports a bounded failure.
 
+---
+
 <a id="sv-ver-012"></a>
 
 ### SV-VER-012: Choose a methodology proportionate to complexity
@@ -2125,6 +2216,8 @@ end
 **Why this is correct:** The corrected compact testbench checks all input pairs for its stated small combinational
 domain without requiring unrelated methodology infrastructure.
 
+---
+
 <a id="sv-ver-013"></a>
 
 ### SV-VER-013: Separate coverage collection from error detection
@@ -2192,7 +2285,11 @@ end
 **Why this is correct:** The corrected assertion is independent of the coverage-enable setting; optional coverage
 collection has its own condition.
 
+---
+
 ### Assertions close to contracts
+
+---
 
 <a id="sv-ver-014"></a>
 
@@ -2235,6 +2332,8 @@ a_payload_stable: assert property (@(posedge clk_i)
 
 **Why this is correct:** The corrected hold check is split into named persistence and payload properties. Other
 obligations need their own appropriately triggered properties.
+
+---
 
 <a id="sv-ver-015"></a>
 
@@ -2314,6 +2413,8 @@ a_loaded_value_visible_next_sample: assert property (@(posedge clk_i)
 **Why this is correct:** The corrected nonoverlapping implication compares the next sampled register with the
 input sampled at the load event.
 
+---
+
 <a id="sv-ver-016"></a>
 
 ### SV-VER-016: Check reset independently of disabled properties
@@ -2355,6 +2456,8 @@ a_reset_clears_valid: assert property (@(posedge clk_i)
 
 **Why this is correct:** The corrected synchronous-reset obligation stays active during reset, and a separate
 assertion checks that reset itself is known.
+
+---
 
 <a id="sv-ver-017"></a>
 
@@ -2409,6 +2512,8 @@ a_one_cycle_value: assert property (@(posedge clk_i)
 **Why this is correct:** The corrected monitor enables the historical comparison only after its reset-qualified
 history-valid state is established.
 
+---
+
 <a id="sv-ver-018"></a>
 
 ### SV-VER-018: Check unknown values under their qualifiers
@@ -2449,6 +2554,8 @@ a_valid_payload_known: assert property (@(posedge clk_i)
 
 **Why this is correct:** The corrected checks apply knownness to controls and to payload only when its validity
 qualifier requires meaningful data.
+
+---
 
 <a id="sv-ver-019"></a>
 
@@ -2501,7 +2608,11 @@ capabilities:
 **Why this is correct:** The corrected capability plan identifies each required feature and positive/negative
 fixtures for the exact frontend version.
 
+---
+
 ### Verification qualification and regressions
+
+---
 
 <a id="sv-ver-020"></a>
 
@@ -2551,6 +2662,8 @@ endmodule : assertion_negative_fixture
 
 **Why this is correct:** The corrected isolated fixture deliberately fails an assertion. Qualification succeeds
 only when the outer runner recognizes the expected failure; this is not a product test expected to pass.
+
+---
 
 <a id="sv-ver-021"></a>
 
@@ -2604,6 +2717,8 @@ gates:
 
 **Why this is correct:** The corrected record keeps each method, owner, and execution result separate.
 
+---
+
 <a id="sv-ver-022"></a>
 
 ### SV-VER-022: Assess the environment's defect-detection power
@@ -2656,6 +2771,8 @@ survivors = [r["id"] for r in campaign_results if r["status"] == "survived"]
 
 **Why this is correct:** The corrected accounting requires explicit result categories and retains surviving
 mutation identities for review.
+
+---
 
 <a id="sv-ver-023"></a>
 
@@ -2735,6 +2852,8 @@ fault_model:
 **Why this is correct:** The corrected record defines fault sites, duration, multiplicity, clock/reset
 assumptions, observed effects, and reaction limits.
 
+---
+
 <a id="sv-ver-024"></a>
 
 ### SV-VER-024: Close verification against requirements and gaps
@@ -2777,7 +2896,11 @@ for gap in verification_gaps:
 **Why this is correct:** The corrected closure checks each gap for an accepted disposition, owner, and reviewed
 rationale.
 
+---
+
 ### Verification-infrastructure contracts
+
+---
 
 <a id="sv-ver-025"></a>
 
@@ -2863,6 +2986,8 @@ Synchronization of a shared referenced count remains the caller's obligation.
 and lowRISC DV, function declarations.
 Requiring every direction is this collection's uniform policy.
 
+---
+
 <a id="sv-ver-026"></a>
 
 ### SV-VER-026: Validate plusargs against a configuration contract
@@ -2924,6 +3049,8 @@ effective seed, and preserves the simulator exit status.
 **Technical basis.** [Google, plusarg assignment and void casts](https://google.github.io/styleguide/verilogguide.html)
 and lowRISC DV, code within assertions.
 Domain, duplicates, and whole-string validation are project obligations.
+
+---
 
 <a id="sv-ver-027"></a>
 
@@ -2993,6 +3120,8 @@ stimulus-invariant checks determine whether the campaign exercised its goals.
 [Google, forbidden system functions](https://google.github.io/styleguide/verilogguide.html#forbidden-system-functions),
 and [Accellera committee discussion of thread RNG changes](https://www.accellera.org/images/eda/sv-ec/8489.html).
 The stream-ownership and replay requirements are this guide's policy.
+
+---
 
 <a id="sv-ver-028"></a>
 
@@ -3085,6 +3214,8 @@ and [Doulos Easier UVM, Register Layer][ref-doulos-easier-uvm-register-layer].
 These historical methodology references do not replace qualification of the
 project's pinned UVM implementation.
 
+---
+
 <a id="sv-ver-029"></a>
 
 ### SV-VER-029: Qualify physical-time resolution and conversion
@@ -3174,6 +3305,8 @@ The [Google delay guidance](https://google.github.io/styleguide/verilogguide.htm
 supports explicit units. This guide additionally requires qualification of precision;
 it does not adopt CORE-V-VERIF's blanket prohibition on local time declarations.
 
+---
+
 <a id="sv-ver-030"></a>
 
 ### SV-VER-030: Qualify foreign-model boundaries and state conversion
@@ -3262,6 +3395,8 @@ the actual simulator version. The explicit X/Z adapter obligation is this guide'
 application of its state-domain policy, not a claim that Verilator executes four-state
 unknown propagation.
 
+---
+
 <a id="sv-ver-031"></a>
 
 ### SV-VER-031: Preserve inherited verification-phase obligations
@@ -3336,6 +3471,8 @@ lowRISC DV, class definitions and factory,
 and [Doulos Easier UVM, configuration and phasing guidance][ref-doulos-easier-uvm-register-layer].
 Where these house styles differ, the selected project profile must state its
 decision without weakening required initialization or checking.
+
+---
 
 ### Complete example: a passive ready/valid protocol checker
 
@@ -3511,6 +3648,8 @@ behavior in simulation, prove them formally, or perform four-state analysis.
 | Debug, CSR, or trace observation | Read side effects, permissions, coherence, and overflow; functional comparison with identical stimuli when noninterfering observation is claimed |
 | Refactoring claimed to preserve behavior | Affected regression and equivalence with explicit assumptions and scope |
 
+---
+
 <a id="sv-ver-032"></a>
 
 ### SV-VER-032: Define assertion attempt ownership and match selection
@@ -3635,6 +3774,8 @@ policy is this guide's adaptation. They do not establish support in a specific
 simulation or formal tool. See [SV-PIT-103](sv-common-pitfalls.md#sv-pit-103) and
 [SV-PIT-104](sv-common-pitfalls.md#sv-pit-104).
 
+---
+
 <a id="sv-ver-033"></a>
 
 ### SV-VER-033: Give performance measurements an observable contract
@@ -3743,6 +3884,8 @@ states limits of its idealized estimate, while its
 describes selected stall/latency counters. The contract and original examples
 above are this guide's synthesis, not a company-wide coding mandate.
 
+---
+
 <a id="hardware-security"></a>
 
 ## Hardware security requirements
@@ -3758,6 +3901,8 @@ The SystemVerilog examples are scoped checker or implementation fragments. Input
 such as authorization decisions must themselves be trustworthy under the stated
 threat model. A property does not establish the correctness of a predicate simply
 because that predicate is named `authorized`.
+
+---
 
 <a id="sv-sec-001"></a>
 
@@ -3809,6 +3954,8 @@ and assessed/excluded attacker capabilities.
 **Basis and evidence:** A reviewed threat model and derived requirements. See the
 [OpenTitan secure hardware implementation guidelines][ref-opentitan-secure-hardware-implementation-guidelines].
 
+---
+
 <a id="sv-sec-002"></a>
 
 ### SV-SEC-002: Make authorization complete and deny by default
@@ -3858,6 +4005,8 @@ the enumerated operations.
 **Basis and evidence:** Permission-matrix tests, deny-path coverage, and observation
 of protected effects; [CWE-1262](https://cwe.mitre.org/data/definitions/1262.html).
 
+---
+
 <a id="sv-sec-003"></a>
 
 ### SV-SEC-003: Establish a secure reset and initialization state
@@ -3904,6 +4053,8 @@ policy completion and transaction authorization.
 applicable, and independent known-value checks;
 [CWE-1271](https://cwe.mitre.org/data/definitions/1271.html).
 
+---
+
 <a id="sv-sec-004"></a>
 
 ### SV-SEC-004: Authorize before the protected effect
@@ -3947,6 +4098,8 @@ between clock edges. Evidence must cover the effect's actual implementation.
 
 **Basis:** [CWE-1280](https://cwe.mitre.org/data/definitions/1280.html) and
 [CWE-1264](https://cwe.mitre.org/data/definitions/1264.html).
+
+---
 
 <a id="sv-sec-005"></a>
 
@@ -4015,6 +4168,8 @@ Security-attribute translation is further described by
 [CWE-1311](https://cwe.mitre.org/data/definitions/1311.html); use
 [SV-ARC-008](sv-module-architecture.md#sv-arc-008) for the general semantic-adapter contract.
 
+---
+
 <a id="sv-sec-006"></a>
 
 ### SV-SEC-006: Check the entire address range without overflow
@@ -4069,6 +4224,8 @@ against both the region and address-space limits.
 protected ranges; use it only when overlap is the actual weakness, not as a generic
 classification for every address arithmetic error.
 
+---
+
 <a id="sv-sec-007"></a>
 
 ### SV-SEC-007: Specify CSR permissions and read side effects
@@ -4122,6 +4279,8 @@ audit does not substitute for preventing the protected effect.
 [OpenTitan register generation](https://opentitan.org/book/util/reggen/index.html)
 and [CWE-1262](https://cwe.mitre.org/data/definitions/1262.html).
 
+---
+
 <a id="sv-sec-008"></a>
 
 ### SV-SEC-008: Define lock persistence and authorized unlocking
@@ -4164,6 +4323,8 @@ keep the lock monotonic during operation.
 **Basis and evidence:** Reset-domain combinations and access checks while policy
 reloads; [CWE-1231](https://cwe.mitre.org/data/definitions/1231.html) and
 [CWE-1234](https://cwe.mitre.org/data/definitions/1234.html).
+
+---
 
 <a id="sv-sec-009"></a>
 
@@ -4230,6 +4391,8 @@ memory-write capabilities separately.
 [RISC-V debug interfaces](https://opentitan.org/book/hw/ip/rv_dm/doc/interfaces.html),
 and [SoC debug control](https://opentitan.org/book/hw/ip/soc_dbg_ctrl/).
 
+---
+
 <a id="sv-sec-010"></a>
 
 ### SV-SEC-010: Include DFT and test paths in the security boundary
@@ -4278,6 +4441,8 @@ protected-state inventory, with explicit test-path checks.
 **Basis:** [CWE-1191](https://cwe.mitre.org/data/definitions/1191.html) and
 [CWE-1234](https://cwe.mitre.org/data/definitions/1234.html).
 
+---
+
 <a id="sv-sec-011"></a>
 
 ### SV-SEC-011: Inventory every copy of a secret
@@ -4321,6 +4486,8 @@ mechanisms, and leaves completeness unapproved until reviewed.
 
 **Basis and evidence:** Inventory-to-implementation traceability and tests for old
 copies; [CWE-1239](https://cwe.mitre.org/data/definitions/1239.html).
+
+---
 
 <a id="sv-sec-012"></a>
 
@@ -4381,6 +4548,8 @@ leakage require additional evidence.
 **Basis:** [CWE-1272](https://cwe.mitre.org/data/definitions/1272.html) and
 [CWE-1239](https://cwe.mitre.org/data/definitions/1239.html).
 
+---
+
 <a id="sv-sec-013"></a>
 
 ### SV-SEC-013: Define safe behavior for invalid security states
@@ -4439,6 +4608,8 @@ invalid-state alarm; implementation preservation still requires the stated post-
 **Basis:** [CWE-1245](https://cwe.mitre.org/data/definitions/1245.html) and
 [OpenTitan security-countermeasure verification][ref-opentitan-security-countermeasure-verification].
 
+---
+
 <a id="sv-sec-014"></a>
 
 ### SV-SEC-014: Treat unknowns as verification evidence, not protection
@@ -4476,6 +4647,8 @@ protected effect separately.
 
 **Basis and evidence:** Four-state tests and reset/initial-state review;
 [CWE-1271](https://cwe.mitre.org/data/definitions/1271.html).
+
+---
 
 <a id="sv-sec-015"></a>
 
@@ -4528,6 +4701,8 @@ includes the complete security-relevant transaction.
 **Basis and evidence:** CDC/RDC structural review, atomicity checks, constraints,
 and revocation tests; [CWE-1264](https://cwe.mitre.org/data/definitions/1264.html).
 
+---
+
 <a id="sv-sec-016"></a>
 
 ### SV-SEC-016: Reestablish security across power and retention transitions
@@ -4567,6 +4742,8 @@ epoch management and power sequencing remain explicit contracts.
 **Basis and evidence:** Power-aware simulation/analysis and retained-state tests;
 [CWE-1272](https://cwe.mitre.org/data/definitions/1272.html) where retained sensitive
 information is the actual weakness. See the conditional [UPF profile](#std-ieee-language).
+
+---
 
 <a id="sv-sec-017"></a>
 
@@ -4613,6 +4790,8 @@ The paired harness must model shared environmental choices consistently and must
 not assume equal secrets. This is a digital observation policy, not evidence of
 resistance to power or electromagnetic measurement. The relevant failure analysis
 belongs in [sv-common-pitfalls.md](sv-common-pitfalls.md).
+
+---
 
 <a id="sv-sec-018"></a>
 
@@ -4672,6 +4851,8 @@ conditions, method, and predeclared acceptance criterion, with execution status 
 **Basis:** [CWE-1300](https://cwe.mitre.org/data/definitions/1300.html), which concerns
 physical side channels.
 
+---
+
 <a id="sv-sec-019"></a>
 
 ### SV-SEC-019: Bound the fault-injection claim
@@ -4727,6 +4908,8 @@ response, and excluded mechanisms.
 
 **Basis:** [CWE-1247](https://cwe.mitre.org/data/definitions/1247.html) and the
 [OpenTitan countermeasure verification framework][ref-opentitan-security-countermeasure-verification].
+
+---
 
 <a id="sv-sec-020"></a>
 
@@ -4791,6 +4974,8 @@ example, not universal alarm timing. Check reset-time behavior independently.
 **Basis:** [OpenTitan secure hardware guidelines][ref-opentitan-secure-hardware-implementation-guidelines]
 and [countermeasure verification](https://opentitan.org/book/doc/contributing/dv/sec_cm_dv_framework/index.html).
 
+---
+
 <a id="sv-sec-021"></a>
 
 ### SV-SEC-021: Qualify entropy and cryptographic randomness
@@ -4849,6 +5034,8 @@ entropy subsystem is unhealthy.
 Consumer-allocation review is supported by [OpenTitan recommendation 12][ref-opentitan-recommendation-12]; review
 intentional reuse under the selected algorithm/countermeasure.
 
+---
+
 <a id="sv-sec-022"></a>
 
 ### SV-SEC-022: Bound resource exhaustion and incomplete operations
@@ -4901,6 +5088,8 @@ without assuming that the external receiver always cooperates.
 progress checks. [CWE-1245](https://cwe.mitre.org/data/definitions/1245.html) is
 relevant only when an improper FSM is the actual cause.
 
+---
+
 <a id="sv-sec-023"></a>
 
 ### SV-SEC-023: Cover microarchitectural state across context changes
@@ -4952,6 +5141,8 @@ shared microarchitectural observations still need their own policy.
 architectural and microarchitectural effects;
 [CWE-1342](https://cwe.mitre.org/data/definitions/1342.html).
 
+---
+
 <a id="sv-sec-024"></a>
 
 ### SV-SEC-024: Qualify security-relevant configuration variants
@@ -5000,6 +5191,8 @@ profile-specific requirements.
 **Evidence:** Configuration-to-requirement traceability, rejected-configuration
 tests, and assessed elaborated variants.
 
+---
+
 <a id="sv-sec-025"></a>
 
 ### SV-SEC-025: Exercise both authorized and denied security paths
@@ -5042,6 +5235,8 @@ both authorized and denied requests.
 
 **Evidence:** Reachability results, negative tests, assumption review, and a
 detected protection mutation under the assessed configuration.
+
+---
 
 <a id="sv-sec-026"></a>
 
@@ -5089,6 +5284,8 @@ leaves the overall claim unapproved.
 [SV-COMP-001](#sv-comp-001), [SV-COMP-007](#sv-comp-007), and
 [IEEE 1012](#std-ieee-1012).
 
+---
+
 <a id="sv-sec-027"></a>
 
 ### SV-SEC-027: Control provenance and authenticated updates
@@ -5128,6 +5325,8 @@ an allowed version, and the permitted target partition.
 **Basis and evidence:** Dependency manifests, authenticated-update tests, and
 rollback/recovery scenarios;
 [CWE-1310](https://cwe.mitre.org/data/definitions/1310.html).
+
+---
 
 <a id="sv-sec-028"></a>
 
@@ -5177,6 +5376,9 @@ revision results; missing evidence remains NOT_RUN.
 **Evidence:** Reviewed applicability, the corrected contract, and reproducible
 regression artifacts. Historical examples and recurring weaknesses are catalogued
 in [sv-common-pitfalls.md](sv-common-pitfalls.md#cwe-cve).
+
+---
+
 <a id="sv-sec-029"></a>
 
 ### SV-SEC-029: Keep nonce and IV allocation within the key lifetime
@@ -5239,6 +5441,8 @@ and consumers. Check allocation traces, key establishment/reload, invocation bud
 interruption. See [SV-PIT-063](sv-common-pitfalls.md#sv-pit-063). These examples do not implement or certify a
 cryptographic primitive.
 
+---
+
 <a id="sv-sec-030"></a>
 
 ### SV-SEC-030: Decode security-control encodings by their exact meaning
@@ -5290,6 +5494,8 @@ remains part of the contract.
 exact multibit meanings. This guide does not require OpenTitan's encodings for every project. Exercise all
 codewords, X/Z where relevant, reset and transition behavior, chosen fault sites, and the qualified
 implementation. See [SV-PIT-064](sv-common-pitfalls.md#sv-pit-064) and SV-SEC-013/014/019/020.
+
+---
 
 <a id="sv-sec-031"></a>
 
@@ -5371,6 +5577,8 @@ acknowledgements, transport errors, and specified power transitions; retain evid
 responses. See [SV-PIT-065](sv-common-pitfalls.md#sv-pit-065). Use a frontend qualified for the shown SVA sequence
 syntax.
 
+---
+
 <a id="sv-sec-032"></a>
 
 ### SV-SEC-032: Commit authenticated plaintext only after verification
@@ -5430,6 +5638,8 @@ defines authenticated decryption as plaintext on successful verification or fail
 quarantine/commit architecture is this guide's engineering adaptation. Exercise bad/missing/truncated tags, wrong
 message or key context, backpressure, partial messages, reset and abort, and attempted early downstream effects.
 See [SV-PIT-066](sv-common-pitfalls.md#sv-pit-066) and SV-SEC-004/005/011/012.
+
+---
 
 <a id="sv-sec-033"></a>
 
@@ -5530,6 +5740,8 @@ the cost and limited fault scope of shadowing; it does not recommend applying it
 indiscriminately to every register. This guide's example is original and omits its
 complementary redundant storage implementation.
 
+---
+
 <a id="evidence-records"></a>
 
 ## Evidence records
@@ -5595,6 +5807,8 @@ A waiver for a specific diagnostic does not waive the corresponding functional
 requirement. For example, a reset observed by synchronous checker properties and
 asynchronous auxiliary state does not justify omitting RDC analysis of the
 production design.
+
+---
 
 <a id="delivery-evidence"></a>
 

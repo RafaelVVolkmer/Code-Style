@@ -266,36 +266,31 @@ functional-safety level merely because these coding rules were followed.
 
 ## Repository baseline and effective profile
 
-A tool profile pins each executable, parser and API catalogue independently. The following example records
-the settings needed to reproduce a check.
+The [quality workflow](../../.github/workflows/quality.yml) runs Lua 5.4 on Ubuntu.
+The interpreter and compiler come from the distribution. Record their patch versions for each run.
+The [Lua runner](../../scripts/check/lua.lua) selects the following tools and configurations.
 
 | Authority | Observed setting |
 | --- | --- |
-| Toolchain lock | Lua 5.5.1; Selene 0.31.0; StyLua 2.5.2; LuaLS 3.19.1. |
+| CI toolchain | Lua 5.4; Selene 0.31.0; StyLua 2.5.2; LuaLS 3.19.1. |
 | EditorConfig | Lua and extensionless hooks: spaces, indentation 3, width 80. |
 | StyLua configuration | Lua54 grammar; width 80; Unix newlines; AutoPreferDouble. |
-| Selene configuration | Standard `project-lua`. |
-| Selene API catalogue | Lua 5.4 grammar; `lua51` API base with selected I/O and UTF-8 additions. |
-| LuaLS configuration | Runtime Lua 5.5; explicit diagnostic severities. |
+| Selene configuration | Standard `code-style-lua`. |
+| Selene API catalogue | Lua 5.4 grammar; `lua51` API base with selected I/O, table and UTF-8 additions. |
+| LuaLS configuration | Runtime Lua 5.4; explicit diagnostic severities. |
 | Lua runner | Syntax, initialization boundary, measured complexity, dictionary, Selene, StyLua and LuaLS. |
 | Markdown policy | Markdown lint configuration; ordinary prose width 120. |
 
-**Do not collapse these into one version number.** The selected execution runtime is Lua 5.5.1; the
-formatter accepts its configured Lua54 grammar; Selene uses its own declared API catalogue; LuaLS models Lua
-5.5. The Selene base does not make Lua 5.1 the execution target. Conversely, LuaLS accepting a name does not
-prove Selene recognizes it. Features must satisfy every applicable gate.
+StyLua and Selene parse Lua 5.4 syntax. The [Selene catalogue](../../tools/lint/code/lua/code-style-lua.yml)
+starts from the Lua 5.1 API and adds signatures for selected later functions, including `table.unpack` and
+`utf8.offset`. A runtime feature also needs support in each checker used for that source profile.
+Qualify additions through the catalogue, parser, formatter, runtime and tests.
 
-The catalogue adds signatures for `io.lines`, `io.stderr.write`, `utf8.codes` and `utf8.len` to its base. It
-is not blanket approval of every later API such as `table.pack`, `table.unpack`, `math.type`, `string.pack`
-or host-specific libraries. Qualify additions through the catalogue, parser, formatter, runtime and tests;
-do not hide missing names behind global allowlists.
-
-LuaLS marks `undefined-global` and `duplicate-set-field` as errors and `redefined-local` as a warning. The
-runner invokes LuaLS with `--checklevel=Warning`. Required executables are resolved through `PROJECT_LUA`,
-`PROJECT_LUAC`, `PROJECT_SELENE`, `PROJECT_STYLUA` and `PROJECT_LUALS`.
-A missing required tool is a failure. These
-observations describe the retrieved configuration, not a full tool run performed while authoring these
-files.
+The [LuaLS configuration](../../tools/lint/code/lua/luals.json) selects Lua 5.4 and marks
+`undefined-global` and `duplicate-set-field` as errors and `redefined-local` as a warning.
+The runner uses `--checklevel=Warning`. Its executable overrides are `CODE_STYLE_LUA`,
+`CODE_STYLE_LUAC`, `CODE_STYLE_SELENE`, `CODE_STYLE_STYLUA` and `CODE_STYLE_LUALS`.
+The workflow sets the first two to `lua5.4` and `luac5.4`.
 
 ### Execution and language model
 
@@ -308,7 +303,7 @@ Lua values are dynamically typed and objects are managed by the runtime. The run
 pointer ownership, fixed table layout, deterministic resource finalization or OS-thread synchronization. The
 host profile must identify its numeric model, memory/resource limits, encoding, locale, native dependencies,
 clock, scheduling and yield rules. LuaLS annotations assist analysis but do not impose runtime types. See
-the [Lua manual][lua55].
+the [Lua manual][lua54].
 
 The baseline is a trusted hosted-tooling profile, not a hard-real-time or hostile-code sandbox profile.
 LuaJIT, Luau, other Lua versions, embedded hosts and native extensions require separately named assumptions
@@ -368,7 +363,7 @@ review convention says so; a deviation records its counting and applicability ru
 | [Roblox][roblox] | Organization, documentation and readable interfaces. | No tabs, Luau syntax or Roblox host APIs. |
 | Olivine Labs | Style, modules and tests. | Legacy examples need current-profile review. |
 | [Hisham on modules][modules] | Lexical state and module tables. | Not a peer-port architecture. |
-| [Lua manuals][lua55] | Semantic authority for the selected runtime. | A manual does not choose project style. |
+| [Lua manuals][lua54] | Semantic authority for the selected runtime. | A manual does not choose project style. |
 | StyLua, [Selene][selene], [LuaLS][luals] | Tool behavior. | Repository settings and versions. |
 
 Luacheck remains a possible supplementary reference, not a required repository gate introduced here.
@@ -410,11 +405,11 @@ are reported as passed.
 
 **Class:** PORTABILITY / CORRECTNESS. **Obligation:** project requirement.
 
-Use the locked Lua 5.5.1 runtime for repository qualification. Write syntax accepted by the configured Lua54
-formatter and use APIs recognized by the project-lua Selene standard, or obtain a reviewed tool-profile change.
+Use the Lua 5.4 runtime from the workflow for repository qualification. Write syntax accepted by the configured Lua54
+formatter and use APIs recognized by the code-style-lua Selene standard, or obtain a reviewed tool-profile change.
 Record these as three different constraints.
 
-**Rationale:** LuaLS selecting Lua 5.5 does not expand the formatter grammar or Selene API catalogue. A
+**Rationale:** LuaLS selecting Lua 5.4 does not expand the formatter grammar or Selene API catalogue. A
 successful parser run is not evidence that every other check accepts a feature.
 
 **Verification design:** Record the lock digest, tool versions, target OS, numeric representation, locale,
@@ -423,17 +418,17 @@ interpreters.
 
 **Related failure scenarios:** [LPIT-051](lua-common-pitfalls.md#lpit-051).
 
-**Source context:** [Repository profile](#repository-profile); [Lua 5.5 manual][lua55].
+**Source context:** [Repository profile](#repository-profile); [Lua 5.4 manual][lua54].
 
 #### Local examples
 
 **Contract or layout example (not executable):**
 
 > ```text
-> runtime: Lua 5.5.1
+> runtime: Lua 5.4
 > formatter syntax: Lua54
-> Selene standard: project-lua, based on lua51
-> LuaLS runtime: Lua 5.5
+> Selene standard: code-style-lua, based on lua51
+> LuaLS runtime: Lua 5.4
 > ```
 
 **Noncompliant fragment or claim (do not copy):**
@@ -461,7 +456,7 @@ ownership, or make comments enforce runtime types.
 rationale, evidence and review condition. Correct diagnostics at their source; do not add blanket
 suppressions.
 
-**Source context:** [Governance](#governance); [Lua 5.5 manual][lua55].
+**Source context:** [Governance](#governance); [Lua 5.4 manual][lua54].
 
 #### Local examples
 
@@ -546,7 +541,7 @@ profile-specific code behind its owning adapter.
 **Noncompliant fragment or claim (do not copy):**
 
 > ```text
-> Parse under LuaJIT and declare the source qualified for Lua 5.5.1.
+> Parse under LuaJIT and declare the source qualified for Lua 5.4.
 > ```
 
 ---
@@ -819,7 +814,7 @@ metamethods because the runtime looks them up by name.
 **Verification design:** Review all leading-underscore names. Require an actual language or external API
 purpose; do not create cosmetic pseudo-metamethods.
 
-**Source context:** [Lua metamethods][lua55].
+**Source context:** [Lua metamethods][lua54].
 
 #### Local examples
 
@@ -1050,7 +1045,7 @@ declarations; permit multiple assignment when receiving one documented result tu
 **Related failure scenarios:** [LPIT-005](lua-common-pitfalls.md#lpit-005),
 [LPIT-028](lua-common-pitfalls.md#lpit-028).
 
-**Source context:** [Lua local scope][lua55].
+**Source context:** [Lua local scope][lua54].
 
 #### Local examples
 
@@ -1094,7 +1089,7 @@ bindings and result states on failure.
 **Related failure scenarios:** [LPIT-004](lua-common-pitfalls.md#lpit-004),
 [LPIT-005](lua-common-pitfalls.md#lpit-005).
 
-**Source context:** [Lua scope][lua55]; LuaLS configuration.
+**Source context:** [Lua scope][lua54]; LuaLS configuration.
 
 #### Local examples
 
@@ -1284,7 +1279,7 @@ forward. Use a Lua parser, not a raw keyword count, for future automated enforce
 **Related failure scenarios:** [LPIT-027](lua-common-pitfalls.md#lpit-027),
 [LPIT-029](lua-common-pitfalls.md#lpit-029).
 
-**Source context:** [Lua goto][lua55].
+**Source context:** [Lua goto][lua54].
 
 #### Local examples
 
@@ -1336,7 +1331,7 @@ acquired resources are released.
 
 **Related failure scenarios:** [LPIT-028](lua-common-pitfalls.md#lpit-028).
 
-**Source context:** [Lua block and goto semantics][lua55].
+**Source context:** [Lua block and goto semantics][lua54].
 
 #### Local examples
 
@@ -1470,7 +1465,7 @@ invalidate state even without OS threads.
 **Verification design:** Test maximum depth, cycles and callback reentry. Measure the actual runtime
 behavior instead of assuming a C-style stack frame size.
 
-**Source context:** [Lua function calls][lua55].
+**Source context:** [Lua function calls][lua54].
 
 #### Local examples
 
@@ -1508,7 +1503,7 @@ NaN, infinities and over-budget input where applicable.
 **Related failure scenarios:** [LPIT-016](lua-common-pitfalls.md#lpit-016),
 [LPIT-021](lua-common-pitfalls.md#lpit-021).
 
-**Source context:** [Lua values][lua55].
+**Source context:** [Lua values][lua54].
 
 #### Local examples
 
@@ -1556,7 +1551,7 @@ field.
 **Related failure scenarios:** [LPIT-001](lua-common-pitfalls.md#lpit-001),
 [LPIT-002](lua-common-pitfalls.md#lpit-002).
 
-**Source context:** [Lua truth values][lua55].
+**Source context:** [Lua truth values][lua54].
 
 #### Local examples
 
@@ -1596,7 +1591,7 @@ intended effects occur.
 **Related failure scenarios:** [LPIT-002](lua-common-pitfalls.md#lpit-002),
 [LPIT-003](lua-common-pitfalls.md#lpit-003).
 
-**Source context:** [Lua logical operators][lua55].
+**Source context:** [Lua logical operators][lua54].
 
 #### Local examples
 
@@ -1639,7 +1634,7 @@ accidental string indices.
 **Related failure scenarios:** [LPIT-007](lua-common-pitfalls.md#lpit-007),
 [LPIT-009](lua-common-pitfalls.md#lpit-009), [LPIT-010](lua-common-pitfalls.md#lpit-010).
 
-**Source context:** [Lua table length][lua55].
+**Source context:** [Lua table length][lua54].
 
 #### Local examples
 
@@ -1682,7 +1677,7 @@ without accidentally skipping shifted elements.
 **Related failure scenarios:** [LPIT-010](lua-common-pitfalls.md#lpit-010),
 [LPIT-011](lua-common-pitfalls.md#lpit-011), [LPIT-012](lua-common-pitfalls.md#lpit-012).
 
-**Source context:** [Lua traversal][lua55].
+**Source context:** [Lua traversal][lua54].
 
 #### Local examples
 
@@ -1726,7 +1721,7 @@ rejected input leaves public state unchanged.
 **Related failure scenarios:** [LPIT-013](lua-common-pitfalls.md#lpit-013),
 [LPIT-014](lua-common-pitfalls.md#lpit-014).
 
-**Source context:** [Lua references][lua55].
+**Source context:** [Lua references][lua54].
 
 #### Local examples
 
@@ -1763,7 +1758,7 @@ claimed.
 
 **Related failure scenarios:** [LPIT-015](lua-common-pitfalls.md#lpit-015).
 
-**Source context:** [Lua constructors and metatables][lua55].
+**Source context:** [Lua constructors and metatables][lua54].
 
 #### Local examples
 
@@ -1804,7 +1799,7 @@ count-bearing representation when values must be stored.
 **Related failure scenarios:** [LPIT-006](lua-common-pitfalls.md#lpit-006),
 [LPIT-007](lua-common-pitfalls.md#lpit-007), [LPIT-033](lua-common-pitfalls.md#lpit-033).
 
-**Source context:** [Lua result adjustment][lua55].
+**Source context:** [Lua result adjustment][lua54].
 
 #### Local examples
 
@@ -1844,7 +1839,7 @@ equivalent but differently encoded text.
 
 **Related failure scenarios:** [LPIT-017](lua-common-pitfalls.md#lpit-017).
 
-**Source context:** [Lua strings and UTF-8][lua55]; Selene UTF-8 additions.
+**Source context:** [Lua strings and UTF-8][lua54]; Selene UTF-8 additions.
 
 #### Local examples
 
@@ -1880,7 +1875,7 @@ maximum size.
 
 **Related failure scenarios:** [LPIT-018](lua-common-pitfalls.md#lpit-018).
 
-**Source context:** [Lua pattern functions][lua55].
+**Source context:** [Lua pattern functions][lua54].
 
 #### Local examples
 
@@ -1916,7 +1911,7 @@ output. Keep output budgets explicit.
 **Related failure scenarios:** [LPIT-019](lua-common-pitfalls.md#lpit-019),
 [LPIT-020](lua-common-pitfalls.md#lpit-020).
 
-**Source context:** [Lua string functions][lua55].
+**Source context:** [Lua string functions][lua54].
 
 #### Local examples
 
@@ -1953,7 +1948,7 @@ largest accepted count. Test the chosen runtime representation independently.
 [LPIT-022](lua-common-pitfalls.md#lpit-022), [LPIT-023](lua-common-pitfalls.md#lpit-023),
 [LPIT-024](lua-common-pitfalls.md#lpit-024), [LPIT-025](lua-common-pitfalls.md#lpit-025).
 
-**Source context:** [Lua numerals and conversions][lua55].
+**Source context:** [Lua numerals and conversions][lua54].
 
 #### Local examples
 
@@ -2000,7 +1995,7 @@ Establish integer domains before using a subtraction-based bound.
 
 **Related failure scenarios:** [LPIT-024](lua-common-pitfalls.md#lpit-024).
 
-**Source context:** [Lua arithmetic][lua55].
+**Source context:** [Lua arithmetic][lua54].
 
 #### Local examples
 
@@ -2040,7 +2035,7 @@ mask bounds. Compile profile-specific operators with every required checker.
 
 **Related failure scenarios:** [LPIT-025](lua-common-pitfalls.md#lpit-025).
 
-**Source context:** [Lua arithmetic and bitwise operations][lua55].
+**Source context:** [Lua arithmetic and bitwise operations][lua54].
 
 #### Local examples
 
@@ -2078,7 +2073,7 @@ canonical ordering where bytes are signed or hashed.
 **Related failure scenarios:** [LPIT-011](lua-common-pitfalls.md#lpit-011),
 [LPIT-023](lua-common-pitfalls.md#lpit-023), [LPIT-026](lua-common-pitfalls.md#lpit-026).
 
-**Source context:** [Lua binary formats][lua55]; [LSTYLE-001](#lstyle-001).
+**Source context:** [Lua binary formats][lua54]; [LSTYLE-001](#lstyle-001).
 
 #### Local examples
 
@@ -2162,7 +2157,7 @@ both and does not publish a partial output.
 **Related failure scenarios:** [LPIT-001](lua-common-pitfalls.md#lpit-001),
 [LPIT-030](lua-common-pitfalls.md#lpit-030).
 
-**Source context:** [Lua protected calls][lua55].
+**Source context:** [Lua protected calls][lua54].
 
 #### Local examples
 
@@ -2207,7 +2202,7 @@ changing diagnostic settings cannot remove required work.
 
 **Related failure scenarios:** [LPIT-034](lua-common-pitfalls.md#lpit-034).
 
-**Source context:** [Lua assert and errors][lua55].
+**Source context:** [Lua assert and errors][lua54].
 
 #### Local examples
 
@@ -2255,7 +2250,7 @@ Verify stable status mapping, cleanup and retained primary diagnostics.
 [LPIT-029](lua-common-pitfalls.md#lpit-029), [LPIT-030](lua-common-pitfalls.md#lpit-030),
 [LPIT-031](lua-common-pitfalls.md#lpit-031), [LPIT-040](lua-common-pitfalls.md#lpit-040).
 
-**Source context:** [Lua error handling][lua55].
+**Source context:** [Lua error handling][lua54].
 
 #### Local examples
 
@@ -2295,7 +2290,7 @@ preserved error and output state. Include exception paths through the owning pro
 [LPIT-029](lua-common-pitfalls.md#lpit-029), [LPIT-032](lua-common-pitfalls.md#lpit-032),
 [LPIT-035](lua-common-pitfalls.md#lpit-035), [LPIT-036](lua-common-pitfalls.md#lpit-036).
 
-**Source context:** [Lua finalization][lua55].
+**Source context:** [Lua finalization][lua54].
 
 #### Local examples
 
@@ -2333,7 +2328,7 @@ and coroutine cancellation. Keep close order explicit.
 
 **Related failure scenarios:** [LPIT-037](lua-common-pitfalls.md#lpit-037).
 
-**Source context:** [Lua to-be-closed variables][lua55].
+**Source context:** [Lua to-be-closed variables][lua54].
 
 #### Local examples
 
@@ -2411,7 +2406,7 @@ retained memory and allocation behavior on the selected VM.
 **Related failure scenarios:** [LPIT-014](lua-common-pitfalls.md#lpit-014),
 [LPIT-020](lua-common-pitfalls.md#lpit-020).
 
-**Source context:** [Lua memory management][lua55].
+**Source context:** [Lua memory management][lua54].
 
 #### Local examples
 
@@ -2447,7 +2442,7 @@ capacity check is not a proof about the entire VM allocator.
 **Verification design:** Use controlled host fault injection where supported and retain the
 runtime/allocator profile. Keep availability claims narrower than the evidence.
 
-**Source context:** [Lua errors and memory management][lua55].
+**Source context:** [Lua errors and memory management][lua54].
 
 #### Local examples
 
@@ -2485,7 +2480,7 @@ objects are allowed. Reject metatables on untrusted record inputs when the contr
 **Related failure scenarios:** [LPIT-015](lua-common-pitfalls.md#lpit-015),
 [LPIT-016](lua-common-pitfalls.md#lpit-016).
 
-**Source context:** [Lua metatables][lua55].
+**Source context:** [Lua metatables][lua54].
 
 #### Local examples
 
@@ -2527,7 +2522,7 @@ Check retained memory after unbind and quiescence.
 
 **Related failure scenarios:** [LPIT-042](lua-common-pitfalls.md#lpit-042).
 
-**Source context:** [Lua lexical scope][lua55]; [LMOD-016](lua-module-architecture.md#lmod-016).
+**Source context:** [Lua lexical scope][lua54]; [LMOD-016](lua-module-architecture.md#lmod-016).
 
 #### Local examples
 
@@ -2565,7 +2560,7 @@ teardown of a suspended task.
 **Related failure scenarios:** [LPIT-038](lua-common-pitfalls.md#lpit-038),
 [LPIT-039](lua-common-pitfalls.md#lpit-039).
 
-**Source context:** [Lua coroutines][lua55].
+**Source context:** [Lua coroutines][lua54].
 
 #### Local examples
 
@@ -2603,7 +2598,7 @@ work under the actual host synchronization model.
 **Related failure scenarios:** [LPIT-040](lua-common-pitfalls.md#lpit-040),
 [LPIT-041](lua-common-pitfalls.md#lpit-041).
 
-**Source context:** [Lua coroutines and C API][lua55].
+**Source context:** [Lua coroutines and C API][lua54].
 
 #### Local examples
 
@@ -2641,7 +2636,7 @@ collection. Record retained handles separately from Lua heap estimates.
 
 **Related failure scenarios:** [LPIT-036](lua-common-pitfalls.md#lpit-036).
 
-**Source context:** [Lua GC][lua55].
+**Source context:** [Lua GC][lua54].
 
 #### Local examples
 
@@ -2679,7 +2674,7 @@ isolated test environment. Do not execute hostile samples in general unit tests.
 **Related failure scenarios:** [LPIT-016](lua-common-pitfalls.md#lpit-016),
 [LPIT-047](lua-common-pitfalls.md#lpit-047).
 
-**Source context:** [Lua loading functions][lua55]; [LBAN-001](#lban-001).
+**Source context:** [Lua loading functions][lua54]; [LBAN-001](#lban-001).
 
 #### Local examples
 
@@ -2717,7 +2712,7 @@ Record which roots and native libraries are trusted.
 **Related failure scenarios:** [LPIT-045](lua-common-pitfalls.md#lpit-045),
 [LPIT-046](lua-common-pitfalls.md#lpit-046).
 
-**Source context:** [Lua require][lua55]; Repository runner.
+**Source context:** [Lua require][lua54]; Repository runner.
 
 #### Local examples
 
@@ -2753,7 +2748,7 @@ parsing. Check exit status, timeout and output limits.
 
 **Related failure scenarios:** [LPIT-048](lua-common-pitfalls.md#lpit-048).
 
-**Source context:** [Lua OS and I/O libraries][lua55].
+**Source context:** [Lua OS and I/O libraries][lua54].
 
 #### Local examples
 
@@ -2828,7 +2823,7 @@ disabled diagnostics do not change required state transitions.
 **Related failure scenarios:** [LPIT-020](lua-common-pitfalls.md#lpit-020),
 [LPIT-031](lua-common-pitfalls.md#lpit-031), [LPIT-050](lua-common-pitfalls.md#lpit-050).
 
-**Source context:** [Lua strings][lua55].
+**Source context:** [Lua strings][lua54].
 
 #### Local examples
 
@@ -2866,7 +2861,7 @@ reference implementation where the contract permits one.
 **Related failure scenarios:** [LPIT-023](lua-common-pitfalls.md#lpit-023),
 [LPIT-026](lua-common-pitfalls.md#lpit-026), [LPIT-041](lua-common-pitfalls.md#lpit-041).
 
-**Source context:** [Lua C API][lua55].
+**Source context:** [Lua C API][lua54].
 
 #### Local examples
 
@@ -2901,7 +2896,7 @@ numeric type.
 **Verification design:** Test clock jumps, deadline expiry, retry exhaustion and deterministic replay. Keep
 the test RNG out of production authentication or token generation.
 
-**Source context:** [Lua clock and random libraries][lua55].
+**Source context:** [Lua clock and random libraries][lua54].
 
 #### Local examples
 
@@ -3002,10 +2997,8 @@ documentation generator that is not present in the repository.
 
 **Class:** ANALYZABILITY. **Obligation:** project requirement.
 
-Run scripts/check/lua.lua from the repository root with the locked tools. Preserve its syntax,
-dictionary, Selene, StyLua and LuaLS stages. Use PROJECT_LUA, PROJECT_LUAC,
-PROJECT_SELENE, PROJECT_STYLUA and
-PROJECT_LUALS only as documented executable overrides.
+Run `lua5.4 scripts/check/lua.lua` from the repository root after the [local setup](../../README.md#run-the-checks).
+Use the [effective profile](#repository-profile) for executable overrides, syntax and API coverage.
 
 **Rationale:** A parallel ad hoc lint recipe can omit extensionless hooks, the custom standard or
 warning-level LuaLS failures.
@@ -3022,7 +3015,7 @@ invoke the script there. Save versions and the complete exit status.
 **Contract or layout example (not executable):**
 
 > ```text
-> lua ./scripts/check/lua.lua
+> lua5.4 scripts/check/lua.lua
 > ```
 
 **Noncompliant fragment or claim (do not copy):**
@@ -3039,12 +3032,11 @@ invoke the script there. Save versions and the complete exit status.
 
 **Class:** ANALYZABILITY. **Obligation:** project requirement.
 
-The current runner discovers tracked .lua files and extensionless programs through its shebang logic; it
+The runner checks working-tree Lua files and extensionless Lua programs identified by their shebang; it
 does not extract Lua fences from Markdown. Validate embedded complete examples explicitly. Do not claim
 documentation-only changes caused all examples to be linted by that runner.
 
-**Rationale:** Documentation examples can drift even when the repository check passes. The wrapper and
-workflow also have distinct source-detection code.
+**Rationale:** Documentation examples can drift even when the repository check passes. The workflow calls the same runner.
 
 **Verification design:** Extract examples to a disposable checkout, use exact paths with direct checkers,
 and run complete tests. Never accidentally stage extraction artifacts in a production branch.
@@ -3497,7 +3489,7 @@ sample.
 
 **Related failure scenarios:** [LPIT-053](lua-common-pitfalls.md#lpit-053).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3527,7 +3519,7 @@ clock, GC mode and effective workload configuration. Keep JIT and interpreter re
 **Related controls:** [LSTYLE-001](lua-code-standard.md#lstyle-001),
 [LSTYLE-004](lua-code-standard.md#lstyle-004).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3558,7 +3550,7 @@ collection enabled.
 
 **Related failure scenarios:** [LPIT-053](lua-common-pitfalls.md#lpit-053).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3590,7 +3582,7 @@ method for hard deadlines.
 
 **Related failure scenarios:** [LPIT-054](lua-common-pitfalls.md#lpit-054).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3618,7 +3610,7 @@ runtime internals.
 
 **Related controls:** [LSTYLE-050](lua-code-standard.md#lstyle-050).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3648,7 +3640,7 @@ Measure peak memory.
 **Related controls:** [LSTYLE-036](lua-code-standard.md#lstyle-036),
 [LSTYLE-050](lua-code-standard.md#lstyle-050).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3678,7 +3670,7 @@ operations.
 **Related controls:** [LSTYLE-033](lua-code-standard.md#lstyle-033),
 [LSTYLE-053](lua-code-standard.md#lstyle-053).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3706,7 +3698,7 @@ on the selected runtime.
 
 **Related controls:** [LSTYLE-058](lua-code-standard.md#lstyle-058).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3735,7 +3727,7 @@ adversarial key diversity.
 
 **Related controls:** [LSTYLE-056](lua-code-standard.md#lstyle-056).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3764,7 +3756,7 @@ each batch size.
 **Related controls:** [LSTYLE-059](lua-code-standard.md#lstyle-059),
 [LSTYLE-062](lua-code-standard.md#lstyle-062).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3791,7 +3783,7 @@ the oracle from the same optimized transformation being tested.
 
 **Related controls:** [LSTYLE-068](lua-code-standard.md#lstyle-068).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3822,7 +3814,7 @@ against every backend.
 **Related controls:** [LSTYLE-062](lua-code-standard.md#lstyle-062),
 [LSTYLE-071](lua-code-standard.md#lstyle-071).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3852,7 +3844,7 @@ limits.
 **Related controls:** [LSTYLE-050](lua-code-standard.md#lstyle-050),
 [LSTYLE-063](lua-code-standard.md#lstyle-063).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3884,7 +3876,7 @@ collector settings.
 
 **Related failure scenarios:** [LPIT-053](lua-common-pitfalls.md#lpit-053).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3912,7 +3904,7 @@ baseline.
 
 **Related controls:** [LSTYLE-069](lua-code-standard.md#lstyle-069).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3941,7 +3933,7 @@ changes.
 **Related controls:** [LSTYLE-002](lua-code-standard.md#lstyle-002),
 [LSTYLE-070](lua-code-standard.md#lstyle-070).
 
-**Source context:** [Lua runtime and collection model][lua55].
+**Source context:** [Lua runtime and collection model][lua54].
 
 #### Local examples
 
@@ -3984,7 +3976,7 @@ failure handling.
 
 **Related failure scenarios:** [LPIT-047](lua-common-pitfalls.md#lpit-047).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4014,7 +4006,7 @@ failure handling.
 **Related controls:** [LSTYLE-004](lua-code-standard.md#lstyle-004),
 [LSTYLE-057](lua-code-standard.md#lstyle-057).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4044,7 +4036,7 @@ failure handling.
 
 **Related controls:** [LSTYLE-058](lua-code-standard.md#lstyle-058).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4075,7 +4067,7 @@ failure handling.
 **Related controls:** [LSTYLE-008](lua-code-standard.md#lstyle-008),
 [LSTYLE-052](lua-code-standard.md#lstyle-052).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4105,7 +4097,7 @@ failure handling.
 **Related controls:** [LSTYLE-004](lua-code-standard.md#lstyle-004),
 [LSTYLE-008](lua-code-standard.md#lstyle-008).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4137,7 +4129,7 @@ failure handling.
 
 **Related failure scenarios:** [LPIT-048](lua-common-pitfalls.md#lpit-048).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4168,7 +4160,7 @@ failure handling.
 **Related controls:** [LSTYLE-047](lua-code-standard.md#lstyle-047),
 [LSTYLE-061](lua-code-standard.md#lstyle-061).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4198,7 +4190,7 @@ failure handling.
 **Related controls:** [LSTYLE-023](lua-code-standard.md#lstyle-023),
 [LSTYLE-045](lua-code-standard.md#lstyle-045).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4229,7 +4221,7 @@ failure handling.
 **Related controls:** [LSTYLE-052](lua-code-standard.md#lstyle-052),
 [LSTYLE-061](lua-code-standard.md#lstyle-061).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4259,7 +4251,7 @@ failure handling.
 
 **Related controls:** [LSTYLE-063](lua-code-standard.md#lstyle-063).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4290,7 +4282,7 @@ failure handling.
 **Related controls:** [LSTYLE-047](lua-code-standard.md#lstyle-047),
 [LSTYLE-056](lua-code-standard.md#lstyle-056).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4321,7 +4313,7 @@ failure handling.
 **Related controls:** [LSTYLE-023](lua-code-standard.md#lstyle-023),
 [LSTYLE-024](lua-code-standard.md#lstyle-024), [LSTYLE-025](lua-code-standard.md#lstyle-025).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4351,7 +4343,7 @@ failure handling.
 **Related controls:** [LSTYLE-043](lua-code-standard.md#lstyle-043),
 [LSTYLE-044](lua-code-standard.md#lstyle-044), [LSTYLE-046](lua-code-standard.md#lstyle-046).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4381,7 +4373,7 @@ failure handling.
 **Related controls:** [LSTYLE-027](lua-code-standard.md#lstyle-027),
 [LSTYLE-050](lua-code-standard.md#lstyle-050), [LSTYLE-063](lua-code-standard.md#lstyle-063).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4412,7 +4404,7 @@ failure handling.
 **Related controls:** [LSTYLE-058](lua-code-standard.md#lstyle-058),
 [LSTYLE-062](lua-code-standard.md#lstyle-062).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4443,7 +4435,7 @@ failure handling.
 **Related controls:** [LSTYLE-002](lua-code-standard.md#lstyle-002),
 [LSTYLE-064](lua-code-standard.md#lstyle-064), [LSTYLE-069](lua-code-standard.md#lstyle-069).
 
-**Source context:** [Lua facilities and semantics][lua55].
+**Source context:** [Lua facilities and semantics][lua54].
 
 #### Local examples
 
@@ -4636,10 +4628,8 @@ complexity analyzer score is fabricated here.
 
 ## Appendix C. Repository checks and authoring record
 
-From a checkout, resolve its root with `git rev-parse --show-toplevel`, change to that absolute directory
-and use the locked tools. The canonical invocation is `lua ./scripts/check/lua.lua`. The word `lua` here
-means the selected locked executable, not any unrelated program on PATH. Provide the documented `PROJECT_*`
-overrides when the executables are installed elsewhere.
+After the [local setup](../../README.md#run-the-checks), run `lua5.4 scripts/check/lua.lua` from the checkout root.
+Use the executable overrides in the [effective profile](#repository-profile) to select the interpreter and compiler.
 
 The runner uses the working Git inventory: tracked files and untracked additions, excluding deleted
 files and ignored dependency caches. Its Lua selection includes supported extensionless shebang entries.
@@ -4648,11 +4638,11 @@ explicit extraction. See the implemented gate contract.
 
 | Stage | Actual runner behavior | Evidence it does not supply |
 | --- | --- | --- |
-| Syntax | Batched `luac -p`. | Runtime behavior or API correctness. |
+| Syntax | Per-file `luac -l -p`. | Runtime behavior or API correctness. |
 | Structure | Compiler-listing check of the outer initialization boundary. | Function contracts, complete SESE or ownership proof. |
 | Complexity | Locked AST adapter; cyclomatic 10 and cognitive 15 limits. | Cohesion or behavioral correctness. |
 | Dictionary | Dictionary generator with `--check`. | Full prose/security correctness. |
-| Selene | Repository `selene.toml` and `project-lua` standard. | Every rule in the Lua guides. |
+| Selene | Repository `selene.toml` and `code-style-lua` standard. | Every rule in the Lua guides. |
 | StyLua | `--check` and repository `stylua.toml`. | Semantic correctness or ownership. |
 | LuaLS | Workspace check with repository config, level Warning. | Runtime enforcement of annotations. |
 
@@ -4670,8 +4660,8 @@ SESE, naming, ownership, complexity, or runtime correctness.
 
 Extract complete documentation examples into `.cache/tests/lua-examples/` before
 executing them. Test them with the selected runtime and retain their results;
-contextual and negative fragments are not standalone test programs. A local Lua
-5.4 run does not qualify the locked Lua 5.5 runtime or a LuaJIT profile.
+contextual and negative fragments are not standalone test programs. Record Lua 5.5 and LuaJIT results
+separately when either profile is supported.
 
 ### Integration and migration
 
@@ -4862,6 +4852,8 @@ lua .cache/tests/lua-examples/coroutine_regression.lua
 The five cases cover normal completion, suspended close, failed suspended close, body failure and combined
 body/close failure. The last case checks that the original body result remains available even when closing
 reports another error. This fixture does not establish native cancellation or LuaJIT behavior.
+
+A separate run of the complete block with the CI interpreter, Lua 5.4, passed all five cases.
 
 **Authoring check, 2026-09-25:** Lua 5.5.1 syntax and all five runtime cases passed. StyLua 2.5.2 and LuaLS 3.19.1
 passed.

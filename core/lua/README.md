@@ -22,7 +22,12 @@ then use the topic guides for explanations and examples. No C guide is required.
 | [Lua module architecture](lua-module-architecture.md) | Dependency direction, interfaces, lifecycle, and composition |
 | [Common Lua pitfalls](lua-common-pitfalls.md) | Failure scenarios and regression-test design |
 
-Follow the [local setup][local-checks], then run `lua scripts/check/lua.lua` for syntax, formatting,
+CI runs Lua 5.4. The [effective profile](lua-code-standard.md#repository-profile) links the runtime,
+formatter grammar, Selene catalogue and LuaLS configuration. For a first script, document its returned
+values and exercise the failure path. The single-exit convention adds a label even to short predicates.
+Review its cost when adopting the full style profile. Native bindings and LuaJIT require separate checks.
+
+Follow the [local setup][local-checks], then run `lua5.4 scripts/check/lua.lua` for syntax, formatting,
 Selene, LuaLS and complexity. Run `lua scripts/check/eof.lua` for the terminal comment and blank lines.
 Keep generated reports and tool caches outside the source tree.
 

@@ -14,6 +14,10 @@ Proof](https://lean-lang.org/doc/reference/4.35.0/ValidatingProofs/).
 <summary><strong>On this page</strong></summary>
 
 - [Acceptance controls](#acceptance-controls)
+  - [LFV-001: Review meaning before accepting the proof](#lfv-001)
+  - [LFV-002: Audit the transitive theorem closure](#lfv-002)
+  - [LFV-003: Export and replay the intended roots](#lfv-003)
+  - [LFV-004: Require intended negative-control failures](#lfv-004)
 - [Negative controls](#negative-controls)
 - [Commands and boundaries](#commands-and-boundaries)
 
@@ -22,6 +26,8 @@ Proof](https://lean-lang.org/doc/reference/4.35.0/ValidatingProofs/).
 ---
 
 ## Acceptance controls
+
+---
 
 <a id="lfv-001"></a>
 
@@ -52,6 +58,8 @@ theorem safe (safeAlready : False) : False := safeAlready
 **Verification and limits:** Use elaborated contract snapshots and human specification review. The first
 example is an implication, not an implementation proof. No test can substitute for the required universal result.
 
+---
+
 <a id="lfv-002"></a>
 
 ### LFV-002: Audit the transitive theorem closure
@@ -76,6 +84,8 @@ theorem unfinished : False := by
 **Verification and limits:** Run the environment audit and inspect its root selection. A source-text search
 cannot replace transitive dependency collection. The allowlist checks axioms, not whether premises hold in C.
 
+---
+
 <a id="lfv-003"></a>
 
 ### LFV-003: Export and replay the intended roots
@@ -86,8 +96,8 @@ pinned toolchain. Require the expected export and successful checker exit. Keep 
 **Rationale and examples:** An accepted compilation and a completed replay provide different evidence.
 
 ```sh
-# Conforming: from verification/theorems with the pinned Lake on PATH.
-lake --wfail build StorageAudit
+# Conforming: from the example Lake package root with the pinned Lake on PATH.
+lake --wfail build Audit
 lake check
 ```
 
@@ -96,9 +106,11 @@ lake check
 lake build
 ```
 
-**Verification and limits:** Default replay targets are `Storage` and `StorageTests`; audit code is
+**Verification and limits:** The example package declares default replay targets `Model` and `ModelTests`; audit code is
 built explicitly and does not become a default export. Kernel replay requires working Linux bubblewrap
 namespaces. `lake check --paranoid` adds independent checkers only when actually executed successfully.
+
+---
 
 <a id="lfv-004"></a>
 

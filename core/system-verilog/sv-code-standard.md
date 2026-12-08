@@ -34,100 +34,131 @@ summarizes the tool profiles and scope of the reported checks.
 <details>
 <summary><strong>On this page</strong></summary>
 
-- [SystemVerilog code standard](#systemverilog-code-standard)
-  - [Navigation](#navigation)
-  - [Common governance](#common-governance)
-    - [Profiles](#profiles)
-    - [Examples and claim boundaries](#examples-and-claim-boundaries)
-  - [Identity, style, and composition](#identity-style-and-composition)
-    - [SV-RTL-001: Freeze the language and tool profile](#sv-rtl-001)
-    - [SV-RTL-002: Separate RTL, DV, formal, and technology sources](#sv-rtl-002)
-    - [SV-RTL-003: Give each file one primary design unit](#sv-rtl-003)
-    - [SV-RTL-004: Keep formatting stable](#sv-rtl-004)
-    - [SV-RTL-005: Make names communicate type and role](#sv-rtl-005)
-    - [SV-RTL-006: Identify direction, state, and domain in names](#sv-rtl-006)
-    - [SV-RTL-051: Make quantities, units, and scales explicit](#sv-rtl-051)
-      - [Vocabulary and spelling](#vocabulary-and-spelling)
-      - [Component order](#component-order)
-      - [Value unit and representation width](#value-unit-and-representation-width)
-      - [Permitted structural names](#permitted-structural-names)
-      - [Conversions and semantic review](#conversions-and-semantic-review)
-    - [SV-RTL-007: Connect ports and parameters explicitly](#sv-rtl-007)
-    - [SV-RTL-008: Declare every signal](#sv-rtl-008)
-    - [SV-RTL-009: Keep packages free of shared hardware state](#sv-rtl-009)
-    - [SV-RTL-010: Restrict macro use](#sv-rtl-010)
-  - [Types, widths, and arithmetic](#types-widths-and-arithmetic)
-    - [SV-RTL-011: Preserve four-state hardware representation](#sv-rtl-011)
-    - [SV-RTL-012: Distinguish packed words from unpacked collections](#sv-rtl-012)
-    - [SV-RTL-013: Group payload fields that share validity](#sv-rtl-013)
-    - [SV-RTL-014: Express literal width intentionally](#sv-rtl-014)
-    - [SV-RTL-015: Make signedness explicit at every boundary](#sv-rtl-015)
-    - [SV-RTL-016: Preserve carry and full products](#sv-rtl-016)
-    - [SV-RTL-017: Bound shifts and bit selections](#sv-rtl-017)
-    - [SV-RTL-018: Define division and remainder domains](#sv-rtl-018)
-    - [SV-RTL-019: Specify fixed-point format and rounding](#sv-rtl-019)
-    - [SV-RTL-020: Validate enum conversions and reserved values](#sv-rtl-020)
-    - [SV-RTL-021: Make truncation explicit](#sv-rtl-021)
-    - [SV-RTL-022: Declare admissible parameter domains](#sv-rtl-022)
-    - [SV-RTL-023: Handle depth one and zero-stage pipelines](#sv-rtl-023)
-  - [Combinational and sequential processes](#combinational-and-sequential-processes)
-    - [SV-RTL-024: Select a process that expresses the intent](#sv-rtl-024)
-    - [SV-RTL-025: Give each variable one owner](#sv-rtl-025)
-    - [SV-RTL-026: Use nonblocking assignments for state](#sv-rtl-026)
-    - [SV-RTL-027: Assign complete defaults with a defined policy](#sv-rtl-027)
-    - [SV-RTL-028: Write combinational dependencies in calculation order](#sv-rtl-028)
-    - [SV-RTL-029: Make next-state priorities explicit](#sv-rtl-029)
-    - [SV-RTL-030: Complete case behavior and review qualifiers](#sv-rtl-030)
-    - [SV-RTL-031: Keep unknowns visible in decoders](#sv-rtl-031)
-    - [SV-RTL-032: Define product behavior without assigning X](#sv-rtl-032)
-    - [SV-RTL-033: Distinguish logical equality from case equality](#sv-rtl-033)
-    - [SV-RTL-053: Distinguish Boolean, bitwise, and reduction operations](#sv-rtl-053)
-    - [SV-RTL-034: Bound loops and functions by their hardware cost](#sv-rtl-034)
-    - [SV-RTL-035: Name generate branches and isolate configurations](#sv-rtl-035)
-    - [SV-RTL-036: Express RTL latency through state and clocks](#sv-rtl-036)
-    - [SV-RTL-052: Distinguish initialization from continuous assignment](#sv-rtl-052)
-  - [Reset, clocks, FSMs, and resources](#reset-clocks-fsms-and-resources)
-    - [SV-RTL-037: Define reset policy per domain](#sv-rtl-037)
-    - [SV-RTL-038: Initialize control and isolate invalid data](#sv-rtl-038)
-    - [SV-RTL-039: Distinguish clock enable from clock gating](#sv-rtl-039)
-    - [SV-RTL-040: Give CDC a protocol and a physical implementation](#sv-rtl-040)
-    - [SV-RTL-041: Analyze reset-domain crossings and reconvergence](#sv-rtl-041)
-    - [SV-RTL-042: Define safe FSM outputs and recovery](#sv-rtl-042)
-    - [SV-RTL-043: Specify FIFO and counter boundary behavior](#sv-rtl-043)
-    - [SV-RTL-044: Specify observable memory semantics](#sv-rtl-044)
-    - [SV-RTL-045: Confine tristates and I/O behavior to the appropriate boundary](#sv-rtl-045)
-    - [SV-RTL-046: Authorize external effects at their commit point](#sv-rtl-046)
-    - [SV-RTL-047: Justify timing exceptions and CDC attributes](#sv-rtl-047)
-    - [SV-RTL-048: Evaluate PPA on the selected target](#sv-rtl-048)
-    - [SV-RTL-054: Confirm inference of the intended resources](#sv-rtl-054)
-    - [SV-RTL-049: Keep functional communication on explicit interfaces](#sv-rtl-049)
-    - [SV-RTL-050: Make diagnostics affect the corresponding gate](#sv-rtl-050)
-  - [Advanced transition and activity contracts](#advanced-transition-and-activity-contracts)
-    - [SV-RTL-055: Constrain the transitions of a published Gray code](#sv-rtl-055)
-    - [SV-RTL-056: Isolate inactive datapaths under an explicit transaction contract](#sv-rtl-056)
-  - [Quick review checklist](#quick-review-checklist)
-  - [Sources and adaptation decisions](#sources-and-adaptation-decisions)
-    - [How the references were combined](#how-the-references-were-combined)
-    - [S01, IEEE and Accellera: language](#s01-ieee-and-accellera-language)
-    - [S02, lowRISC: RTL](#s02-lowrisc-rtl)
-    - [S03, Google: style, contracts, and flow](#s03-google-style-contracts-and-flow)
-    - [S04, lowRISC: verification](#s04-lowrisc-verification)
-    - [S05, SystemVerilog.dev: design patterns](#s05-systemverilogdev-design-patterns)
-    - [S06, AMIQ EDA: maintenance and refactoring](#s06-amiq-eda-maintenance-and-refactoring)
-    - [S07, Verible](#s07-verible)
-    - [S08, Verilator](#s08-verilator)
-    - [S09, AMD: synthesis and FPGA resources](#s09-amd-synthesis-and-fpga-resources)
-    - [S10, Intel/Altera: reset and synchronization](#s10-intelaltera-reset-and-synchronization)
-    - [S11, Rule structure and units](#s11-rule-structure-and-units)
-    - [S12, AMD: methodology, resources, and constraints](#s12-amd-methodology-resources-and-constraints)
-    - [S13, Altera/Intel: inferred memory and collision behavior](#s13-alteraintel-inferred-memory-and-collision-behavior)
-    - [S14, NVIDIA NVDLA: IP integration contract](#s14-nvidia-nvdla-ip-integration-contract)
-    - [S15, Arm: AXI handshake obligations](#s15-arm-axi-handshake-obligations)
-    - [S16, Debug organization and integration](#s16-debug-organization-and-integration)
-    - [Reference attribution and licenses](#reference-attribution-and-licenses)
-  - [Terminology](#terminology)
+- [Navigation](#navigation)
+- [Common governance](#common-governance)
+  - [Profiles](#profiles)
+  - [Examples and claim boundaries](#examples-and-claim-boundaries)
+- [Identity, style, and composition](#identity-style-and-composition)
+- [Types, widths, and arithmetic](#types-widths-and-arithmetic)
+- [Combinational and sequential processes](#combinational-and-sequential-processes)
+- [Reset, clocks, FSMs, and resources](#reset-clocks-fsms-and-resources)
+- [Advanced transition and activity contracts](#advanced-transition-and-activity-contracts)
+- [Quick review checklist](#quick-review-checklist)
+- [Sources and adaptation decisions](#sources-and-adaptation-decisions)
+  - [How the references were combined](#how-the-references-were-combined)
+  - [S01, IEEE and Accellera: language](#s01-ieee-and-accellera-language)
+  - [S02, lowRISC: RTL](#s02-lowrisc-rtl)
+  - [S03, Google: style, contracts, and flow](#s03-google-style-contracts-and-flow)
+  - [S04, lowRISC: verification](#s04-lowrisc-verification)
+  - [S05, SystemVerilog.dev: design patterns](#s05-systemverilogdev-design-patterns)
+  - [S06, AMIQ EDA: maintenance and refactoring](#s06-amiq-eda-maintenance-and-refactoring)
+  - [S07, Verible](#s07-verible)
+  - [S08, Verilator](#s08-verilator)
+  - [S09, AMD: synthesis and FPGA resources](#s09-amd-synthesis-and-fpga-resources)
+  - [S10, Intel/Altera: reset and synchronization](#s10-intelaltera-reset-and-synchronization)
+  - [S11, Rule structure and units](#s11-rule-structure-and-units)
+  - [S12, AMD: methodology, resources, and constraints](#s12-amd-methodology-resources-and-constraints)
+  - [S13, Altera/Intel: inferred memory and collision behavior](#s13-alteraintel-inferred-memory-and-collision-behavior)
+  - [S14, NVIDIA NVDLA: IP integration contract](#s14-nvidia-nvdla-ip-integration-contract)
+  - [S15, Arm: AXI handshake obligations](#s15-arm-axi-handshake-obligations)
+  - [S16, Debug organization and integration](#s16-debug-organization-and-integration)
+  - [Reference attribution and licenses](#reference-attribution-and-licenses)
+- [Terminology](#terminology)
+
+<details>
+<summary>Identity, style, and composition</summary>
+
+- [SV-RTL-001: Freeze the language and tool profile](#sv-rtl-001)
+- [SV-RTL-002: Separate RTL, DV, formal, and technology sources](#sv-rtl-002)
+- [SV-RTL-003: Give each file one primary design unit](#sv-rtl-003)
+- [SV-RTL-004: Keep formatting stable](#sv-rtl-004)
+- [SV-RTL-005: Make names communicate type and role](#sv-rtl-005)
+- [SV-RTL-006: Identify direction, state, and domain in names](#sv-rtl-006)
+- [SV-RTL-051: Make quantities, units, and scales explicit](#sv-rtl-051)
+  - [Vocabulary and spelling](#vocabulary-and-spelling)
+  - [Component order](#component-order)
+  - [Value unit and representation width](#value-unit-and-representation-width)
+  - [Permitted structural names](#permitted-structural-names)
+  - [Conversions and semantic review](#conversions-and-semantic-review)
+- [SV-RTL-007: Connect ports and parameters explicitly](#sv-rtl-007)
+- [SV-RTL-008: Declare every signal](#sv-rtl-008)
+- [SV-RTL-009: Keep packages free of shared hardware state](#sv-rtl-009)
+- [SV-RTL-010: Restrict macro use](#sv-rtl-010)
 
 </details>
+
+<details>
+<summary>Types, widths, and arithmetic</summary>
+
+- [SV-RTL-011: Preserve four-state hardware representation](#sv-rtl-011)
+- [SV-RTL-012: Distinguish packed words from unpacked collections](#sv-rtl-012)
+- [SV-RTL-013: Group payload fields that share validity](#sv-rtl-013)
+- [SV-RTL-014: Express literal width intentionally](#sv-rtl-014)
+- [SV-RTL-015: Make signedness explicit at every boundary](#sv-rtl-015)
+- [SV-RTL-016: Preserve carry and full products](#sv-rtl-016)
+- [SV-RTL-017: Bound shifts and bit selections](#sv-rtl-017)
+- [SV-RTL-018: Define division and remainder domains](#sv-rtl-018)
+- [SV-RTL-019: Specify fixed-point format and rounding](#sv-rtl-019)
+- [SV-RTL-020: Validate enum conversions and reserved values](#sv-rtl-020)
+- [SV-RTL-021: Make truncation explicit](#sv-rtl-021)
+- [SV-RTL-022: Declare admissible parameter domains](#sv-rtl-022)
+- [SV-RTL-023: Handle depth one and zero-stage pipelines](#sv-rtl-023)
+
+</details>
+
+<details>
+<summary>Combinational and sequential processes</summary>
+
+- [SV-RTL-024: Select a process that expresses the intent](#sv-rtl-024)
+- [SV-RTL-025: Give each variable one owner](#sv-rtl-025)
+- [SV-RTL-026: Use nonblocking assignments for state](#sv-rtl-026)
+- [SV-RTL-027: Assign complete defaults with a defined policy](#sv-rtl-027)
+- [SV-RTL-028: Write combinational dependencies in calculation order](#sv-rtl-028)
+- [SV-RTL-029: Make next-state priorities explicit](#sv-rtl-029)
+- [SV-RTL-030: Complete case behavior and review qualifiers](#sv-rtl-030)
+- [SV-RTL-031: Keep unknowns visible in decoders](#sv-rtl-031)
+- [SV-RTL-032: Define product behavior without assigning X](#sv-rtl-032)
+- [SV-RTL-033: Distinguish logical equality from case equality](#sv-rtl-033)
+- [SV-RTL-053: Distinguish Boolean, bitwise, and reduction operations](#sv-rtl-053)
+- [SV-RTL-034: Bound loops and functions by their hardware cost](#sv-rtl-034)
+- [SV-RTL-035: Name generate branches and isolate configurations](#sv-rtl-035)
+- [SV-RTL-036: Express RTL latency through state and clocks](#sv-rtl-036)
+- [SV-RTL-052: Distinguish initialization from continuous assignment](#sv-rtl-052)
+
+</details>
+
+<details>
+<summary>Reset, clocks, FSMs, and resources</summary>
+
+- [SV-RTL-037: Define reset policy per domain](#sv-rtl-037)
+- [SV-RTL-038: Initialize control and isolate invalid data](#sv-rtl-038)
+- [SV-RTL-039: Distinguish clock enable from clock gating](#sv-rtl-039)
+- [SV-RTL-040: Give CDC a protocol and a physical implementation](#sv-rtl-040)
+- [SV-RTL-041: Analyze reset-domain crossings and reconvergence](#sv-rtl-041)
+- [SV-RTL-042: Define safe FSM outputs and recovery](#sv-rtl-042)
+- [SV-RTL-043: Specify FIFO and counter boundary behavior](#sv-rtl-043)
+- [SV-RTL-044: Specify observable memory semantics](#sv-rtl-044)
+- [SV-RTL-045: Confine tristates and I/O behavior to the appropriate boundary](#sv-rtl-045)
+- [SV-RTL-046: Authorize external effects at their commit point](#sv-rtl-046)
+- [SV-RTL-047: Justify timing exceptions and CDC attributes](#sv-rtl-047)
+- [SV-RTL-048: Evaluate PPA on the selected target](#sv-rtl-048)
+- [SV-RTL-054: Confirm inference of the intended resources](#sv-rtl-054)
+- [SV-RTL-049: Keep functional communication on explicit interfaces](#sv-rtl-049)
+- [SV-RTL-050: Make diagnostics affect the corresponding gate](#sv-rtl-050)
+
+</details>
+
+<details>
+<summary>Advanced transition and activity contracts</summary>
+
+- [SV-RTL-055: Constrain the transitions of a published Gray code](#sv-rtl-055)
+- [SV-RTL-056: Isolate inactive datapaths under an explicit transaction contract](#sv-rtl-056)
+
+</details>
+
+</details>
+
+---
 
 ## Navigation
 
@@ -137,6 +168,8 @@ summarizes the tool profiles and scope of the reported checks.
 - [Dynamic verification and security](sv-compliance.md)
 - [Testing and formal verification](test/sv-tests-formal.md)
 - [Sources and adaptation decisions](#sources)
+
+---
 
 <a id="governance"></a>
 
@@ -189,7 +222,11 @@ The [formal register example](test/sv-tests-formal.md#independent-symbiyosys-exa
 design, harness and task configuration. For each example, record which parameters, simulation cases,
 synthesis settings or proof obligations were actually checked.
 
+---
+
 ## Identity, style, and composition
+
+---
 
 <a id="sv-rtl-001"></a>
 
@@ -261,6 +298,8 @@ features:
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-002"></a>
 
 ### SV-RTL-002: Separate RTL, DV, formal, and technology sources
@@ -317,6 +356,8 @@ formal/channel_harness.sv
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-003"></a>
 
 ### SV-RTL-003: Give each file one primary design unit
@@ -369,6 +410,8 @@ endmodule : parity_check
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-004"></a>
 
 ### SV-RTL-004: Keep formatting stable
@@ -379,6 +422,9 @@ bundle's policy.
 final newline, no tabs, and no trailing spaces. Lines MUST remain within 100 columns,
 except URLs, paths, or data whose meaning would be damaged by splitting. Identifiers
 MUST use ASCII; documentation MAY use UTF-8. Write prose and comments in English.
+Use the [module comment layout](sv-documentation.md#spacing-banners-and-diagnostic-ownership)
+for file headers, section banners and declaration contracts. Document ports, clock edges,
+reset behavior and transfer timing where they affect the caller.
 
 **Rationale:** The format follows the consulted RTL guides without importing the C
 profile's eight-column tabs. Visual changes must remain distinguishable from functional
@@ -414,6 +460,8 @@ end
 
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
+
+---
 
 <a id="sv-rtl-005"></a>
 
@@ -475,6 +523,8 @@ endfunction : is_word_aligned
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-006"></a>
 
 ### SV-RTL-006: Identify direction, state, and domain in names
@@ -534,6 +584,8 @@ assign remaining_bytes_o = remaining_bytes_q;
 
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
+
+---
 
 <a id="sv-rtl-051"></a>
 
@@ -722,6 +774,8 @@ dimensional correctness.
 [SV-DOC-004](sv-documentation.md#sv-doc-004), and [SV-RTL-019](#sv-rtl-019).
 Vocabulary, suffix order, and exception scope are this guide's decisions.
 
+---
+
 <a id="sv-rtl-007"></a>
 
 ### SV-RTL-007: Connect ports and parameters explicitly
@@ -773,6 +827,8 @@ hold_register #(.Width(8)) u_sample (
 
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
+
+---
 
 <a id="sv-rtl-008"></a>
 
@@ -849,6 +905,8 @@ endmodule : signal_copy
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-009"></a>
 
 ### SV-RTL-009: Keep packages free of shared hardware state
@@ -904,6 +962,8 @@ endpackage : word_pkg
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-010"></a>
 
 ### SV-RTL-010: Restrict macro use
@@ -958,7 +1018,11 @@ compile only the intended checker.
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 ## Types, widths, and arithmetic
+
+---
 
 <a id="sv-rtl-011"></a>
 
@@ -1017,6 +1081,8 @@ end
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-012"></a>
 
 ### SV-RTL-012: Distinguish packed words from unpacked collections
@@ -1074,6 +1140,8 @@ assign first_byte = words[0][7:0]; // Explicit low-byte extraction.
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-013"></a>
 
 ### SV-RTL-013: Group payload fields that share validity
@@ -1127,6 +1195,8 @@ typedef struct packed {
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-014"></a>
 
 ### SV-RTL-014: Express literal width intentionally
@@ -1173,6 +1243,8 @@ assign all_ones = '1;
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-015"></a>
 
 ### SV-RTL-015: Make signedness explicit at every boundary
@@ -1218,6 +1290,8 @@ assign less_than_o = signed_ext < unsigned_ext;
 
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
+
+---
 
 <a id="sv-rtl-016"></a>
 
@@ -1288,6 +1362,8 @@ makes the product expression's intended full width explicit.
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-017"></a>
 
 ### SV-RTL-017: Bound shifts and bit selections
@@ -1332,6 +1408,8 @@ assign shifted_o = shift_valid_o
 
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
+
+---
 
 <a id="sv-rtl-018"></a>
 
@@ -1387,6 +1465,8 @@ bundle's policy.
 
 **Additional technical basis:** [YosysHQ 0.66, Binary operators][ref-yosyshq-0-66-binary-operators] documents the
 distinction between truncating and floored division.
+
+---
 
 <a id="sv-rtl-019"></a>
 
@@ -1482,6 +1562,8 @@ intermediate precision and output conversion boundaries. The preservation requir
 **Additional technical basis:** [AMD PG149, Convergent Rounding, version
 7.2][ref-amd-pg149-convergent-rounding-version-7-2] distinguishes midpoint parity from one-direction tie rules.
 
+---
+
 <a id="sv-rtl-020"></a>
 
 ### SV-RTL-020: Validate enum conversions and reserved values
@@ -1537,6 +1619,8 @@ end
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-021"></a>
 
 ### SV-RTL-021: Make truncation explicit
@@ -1578,6 +1662,8 @@ assign discarded_nonzero_o = |value_i[15:8];
 
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
+
+---
 
 <a id="sv-rtl-022"></a>
 
@@ -1626,6 +1712,8 @@ def validate_memory_config(config):
 
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
+
+---
 
 <a id="sv-rtl-023"></a>
 
@@ -1679,7 +1767,11 @@ separate zero-stage generate branch.
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 ## Combinational and sequential processes
+
+---
 
 <a id="sv-rtl-024"></a>
 
@@ -1739,6 +1831,8 @@ end
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-025"></a>
 
 ### SV-RTL-025: Give each variable one owner
@@ -1791,6 +1885,8 @@ end
 
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
+
+---
 
 <a id="sv-rtl-026"></a>
 
@@ -1849,6 +1945,8 @@ end
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-027"></a>
 
 ### SV-RTL-027: Assign complete defaults with a defined policy
@@ -1902,6 +2000,8 @@ end
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-028"></a>
 
 ### SV-RTL-028: Write combinational dependencies in calculation order
@@ -1949,6 +2049,8 @@ end
 
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
+
+---
 
 <a id="sv-rtl-029"></a>
 
@@ -2038,6 +2140,8 @@ end
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-030"></a>
 
 ### SV-RTL-030: Complete case behavior and review qualifiers
@@ -2117,6 +2221,8 @@ a_legal_state: assert property (@(posedge clk_i)
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-031"></a>
 
 ### SV-RTL-031: Keep unknowns visible in decoders
@@ -2175,6 +2281,8 @@ end
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-032"></a>
 
 ### SV-RTL-032: Define product behavior without assigning X
@@ -2224,6 +2332,8 @@ test failure when rejection is supported behavior.
 
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
+
+---
 
 <a id="sv-rtl-033"></a>
 
@@ -2277,6 +2387,8 @@ a_operands_known: assert property (@(posedge clk_i)
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-053"></a>
 
 ### SV-RTL-053: Distinguish Boolean, bitwise, and reduction operations
@@ -2326,6 +2438,8 @@ assign has_match = |(request_mask & grant_mask);
 
 **Technical basis:** lowRISC RTL, Logical vs Bitwise,
 with this guide's acceptance policy and original examples.
+
+---
 
 <a id="sv-rtl-034"></a>
 
@@ -2391,6 +2505,8 @@ endfunction : calculate_parity
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-035"></a>
 
 ### SV-RTL-035: Name generate branches and isolate configurations
@@ -2452,6 +2568,8 @@ end
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-036"></a>
 
 ### SV-RTL-036: Express RTL latency through state and clocks
@@ -2510,6 +2628,8 @@ end
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-052"></a>
 
 ### SV-RTL-052: Distinguish initialization from continuous assignment
@@ -2561,7 +2681,11 @@ assign selected = select_i & payload_i;
 and [AMD UG901, Initial Values](https://docs.amd.com/r/en-US/ug901-vivado-synthesis/Initial-Values).
 Separating the declaration from `assign` is this guide's clarity policy.
 
+---
+
 ## Reset, clocks, FSMs, and resources
+
+---
 
 <a id="sv-rtl-037"></a>
 
@@ -2620,6 +2744,8 @@ assign rst_domain_no = reset_release_q[1];
 ```
 
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03), [S09](#s09), [S10](#s10).
+
+---
 
 <a id="sv-rtl-038"></a>
 
@@ -2693,6 +2819,8 @@ This is output-validity control, not zeroization of the retained storage.
 
 **Additional technical basis:** The reset-process distinction is supported by [AMD UG949, Issues When Trying to
 Eliminate Reset in HDL Code][ref-amd-ug949-issues-when-trying-to-eliminate-reset-in-h].
+
+---
 
 <a id="sv-rtl-039"></a>
 
@@ -2768,6 +2896,8 @@ implementations qualified under their actual device and timing flow.
 mux][ref-altera-parameterizable-macros-v24-3-glitchless-clock] specifies source activity and relation conditions;
 [AMD UG572 revision 1.11, BUFGCTRL][ref-amd-ug572-revision-1-11-bufgctrl] describes distinct CE/S/IGNORE behavior.
 Apply the chosen primitive's conditions, not a universal mux timing bound.
+
+---
 
 <a id="sv-rtl-040"></a>
 
@@ -2875,6 +3005,8 @@ FPGAs][ref-altera-wp-01082-understanding-metastability-in-fpgas]
 and [Quartus synchronizer activity semantics][ref-quartus-synchronizer-activity-semantics].
 Historical device constants are not a qualification for a current target.
 
+---
+
 <a id="sv-rtl-041"></a>
 
 ### SV-RTL-041: Analyze reset-domain crossings and reconvergence
@@ -2946,6 +3078,8 @@ Solution][ref-build-reliable-and-efficient-reset-networks-with-a-c],
 DVCon Europe 2020, assertion-side reset crossings and isolation/reset-order
 solutions.
 
+---
+
 <a id="sv-rtl-042"></a>
 
 ### SV-RTL-042: Define safe FSM outputs and recovery
@@ -3011,6 +3145,8 @@ end
 
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
+
+---
 
 <a id="sv-rtl-043"></a>
 
@@ -3104,6 +3240,8 @@ that range before elaboration.
 
 **Technical basis:** [S01](#s01), [S02](#s02), [S03](#s03). The stated obligation is this
 bundle's policy.
+
+---
 
 <a id="sv-rtl-044"></a>
 
@@ -3205,6 +3343,8 @@ macro; the target wrapper must be checked against it.
 **Technical basis:** [S01](#s01), [S09](#s09), [S13](#s13). The stated obligation is this
 bundle's policy.
 
+---
+
 <a id="sv-rtl-045"></a>
 
 ### SV-RTL-045: Confine tristates and I/O behavior to the appropriate boundary
@@ -3259,6 +3399,8 @@ assign input_data_o = pad_io;
 
 **Technical basis:** [S01](#s01), [S09](#s09).
 
+---
+
 <a id="sv-rtl-046"></a>
 
 ### SV-RTL-046: Authorize external effects at their commit point
@@ -3304,6 +3446,8 @@ a_authorized_write: assert property (@(posedge clk_i)
 ```
 
 **Technical basis:** [S01](#s01).
+
+---
 
 <a id="sv-rtl-047"></a>
 
@@ -3379,6 +3523,8 @@ report_timing -from $src -to $dst -max_paths 20 -file cdc_paths.rpt
 **Additional technical basis:** The pin and hold-edge distinction is documented in [AMD UG1292 v2024.1,
 p.4][ref-amd-ug1292-v2024-1-p-4] and [UG903, Multicycle Paths][ref-ug903-multicycle-paths].
 
+---
+
 <a id="sv-rtl-048"></a>
 
 ### SV-RTL-048: Evaluate PPA on the selected target
@@ -3449,6 +3595,8 @@ print(f"Cell area change: {area_change}")
 Element Activity][ref-amd-ug907-netlist-element-activity]. [UG835, `read_saif`][ref-ug835-read-saif] documents
 hierarchy stripping, unmatched-net output, and the error-suppression behavior of `-quiet`. These tool-specific
 facts motivate the general evidence policy; they do not set a universal minimum annotation percentage.
+
+---
 
 <a id="sv-rtl-054"></a>
 
@@ -3542,6 +3690,8 @@ properties; a cell count alone is insufficient.
 the Output of Read Data Registers][ref-amd-ug949-checking-for-multi-fanout-on-the-output-of]; its specific
 inference conditions are target-dependent.
 
+---
+
 <a id="sv-rtl-049"></a>
 
 ### SV-RTL-049: Keep functional communication on explicit interfaces
@@ -3589,6 +3739,8 @@ consumer u_consumer (
 
 **Technical basis:** [S01](#s01), [S02](#s02), [S04](#s04). The stated obligation is this
 bundle's policy.
+
+---
 
 <a id="sv-rtl-050"></a>
 
@@ -3645,7 +3797,11 @@ else:
 
 **Technical basis:** [S07](#s07), [S08](#s08).
 
+---
+
 ## Advanced transition and activity contracts
+
+---
 
 <a id="sv-rtl-055"></a>
 
@@ -3762,6 +3918,8 @@ documented profile. a dual-clock FIFO with Gray-coded pointers documents unit po
 power-of-two depth, delayed remote pointers, physical constraints, and restricted reset behavior. The batch
 adapter and the general publication contract here are original integration examples.
 
+---
+
 <a id="sv-rtl-056"></a>
 
 ### SV-RTL-056: Isolate inactive datapaths under an explicit transaction contract
@@ -3841,6 +3999,8 @@ motivate activity suppression. [AMD UG907, Netlist Element Activity][ref-amd-ug9
 explains activity annotation and unmatched-net limitations. The transaction obligations
 and example above are this guide's engineering policy and original adaptation.
 
+---
+
 ## Quick review checklist
 
 Before accepting a change, identify the changed contract, affected parameters,
@@ -3848,6 +4008,8 @@ clock/reset signals, external effects, and checkers observing those effects. The
 the [pitfalls catalog](sv-common-pitfalls.md). For arithmetic changes, start with
 intermediate widths; for pipeline changes, start with conservation, ordering, cancellation,
 and deadlines. Complete gates belong to the [assurance guide](sv-compliance.md).
+
+---
 
 <a id="sources"></a>
 
@@ -4073,6 +4235,8 @@ redistributed.
 
 Specific CWE/CVE, formal-verification, and sector-standard sources appear beside the
 relevant statements in their respective guides, keeping evidence close to its use.
+
+---
 
 ## Terminology
 

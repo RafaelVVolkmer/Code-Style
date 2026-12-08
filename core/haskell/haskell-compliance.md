@@ -12,6 +12,9 @@ conformance claim to the functions, build and properties actually checked.
 <summary><strong>On this page</strong></summary>
 
 - [Acceptance controls](#acceptance-controls)
+  - [HCOMP-001: Record the effective build and rule evidence](#hcomp-001)
+  - [HCOMP-002: Apply the declared warning and analysis profile](#hcomp-002)
+  - [HCOMP-003: Make deviations reviewable](#hcomp-003)
 - [Verification matrix](#verification-matrix)
 - [Commands and source revisions](#commands-and-source-revisions)
 
@@ -20,6 +23,8 @@ conformance claim to the functions, build and properties actually checked.
 ---
 
 ## Acceptance controls
+
+---
 
 <a id="hcomp-001"></a>
 
@@ -39,12 +44,15 @@ Nonconforming: cite a successful formatter run for partiality, termination or FF
 **Verification and limit:** Compare records with the build plan and source diff. This guide does not add a
 machine-readable conformance engine; reviewers own the rule-to-evidence assessment.
 
+---
+
 <a id="hcomp-002"></a>
 
 ### HCOMP-002: Apply the declared warning and analysis profile
 
-**MUST · builds.** Preserve the current library flags `-Wall -Wcompat -Wincomplete-uni-patterns -Werror`.
-The executable and test components currently use `-Wall -Werror`. Record these differences. Assess proposed
+**MUST · builds.** Declare warning flags per component. The reference library uses
+`-Wall -Wcompat -Wincomplete-uni-patterns -Werror` .
+Its executable and test components use `-Wall -Werror`. Record these differences. Assess proposed
 diagnostics on GHC 9.4.7 before changing the profile; do not imply that `-Wall` enables every warning.
 
 **Reason and examples:** Conforming: add a warning with its expected failure case and compatible source changes.
@@ -52,6 +60,8 @@ Nonconforming: claim `-Wpartial-fields` or `-Wmissing-export-lists` is active me
 
 **Verification and limit:** Inspect effective command lines. Candidate additions include those two flags and
 `-Wincomplete-record-updates`; these are review suggestions, not configured gates. Warnings do not prove totality.
+
+---
 
 <a id="hcomp-003"></a>
 
@@ -100,12 +110,9 @@ hlint src
 cabal test
 ```
 
-Use the formal campaign for refinement checks,
-generated theorem audit and C integration evidence. Ordinary Haskell tests disable the Liquid Haskell flag;
-record that profile in the result. Neither those tests nor the current formal campaign establishes the new
-all-function audit requirement. Keep that coverage gap explicit until the checker and inventory cover every
-owned function. Documentation changes use the
-documentation validation commands.
+Run component tests and refinement checks separately in the adopting package. Record the Cabal flags and
+which modules the plugin checked. A full-function audit also needs a source inventory and explicit results
+for local and generated definitions. The [local checks](../../README.md#run-the-checks) cover the guides.
 
 Tool sources, consulted 2026-10-15:
 

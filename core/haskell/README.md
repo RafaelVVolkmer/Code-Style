@@ -15,7 +15,9 @@ Kowainik supplies the editorial base; the Haskell 2010 Report and GHC 9.4.7 manu
 Local controls govern acceptance. The [source register](haskell-code-standard.md#sources) records precedence
 and revisions. Assess each implementation against its own build, test and refinement evidence.
 
-The code standard requires [Liquid Haskell auditing of every owned function](haskell-code-standard.md#hstyle-liquid-001)
+For a first library, declare the GHC and Cabal profile, keep effects at the boundary and exercise empty,
+invalid and maximum inputs with `cabal test` in that package. Teams adopting individual rules can begin there.
+Full conformance to the formal verifier profile requires [Liquid Haskell auditing of every owned function](haskell-code-standard.md#hstyle-liquid-001)
 and a [mathematical statement above each theorem or formal-property function](haskell-code-standard.md#hstyle-math-001).
 These requirements include existing, private, local and generated code.
 A refinement check on one module covers only the functions included in that run.
@@ -76,6 +78,11 @@ decodeCount n
   | n < 0 || n > 65535 = Nothing
   | otherwise = Just (fromInteger n)
 ```
+
+The refinement above constrains the presence of a result. To check its value as well, test
+`fmap toInteger (decodeCount n) == Just n` throughout the accepted range. A decoder that always
+returns `Just 0` for valid input fails this check at 1. The [reservation example](haskell-documentation.md#complete-module)
+shows how to express a successful operation's exact effect in its refinement.
 
 [local-checks]: ../../README.md#run-the-checks
 

@@ -245,7 +245,7 @@ protect ordinary encapsulation; names and annotation privacy do not create a sec
 **Related controls:** [LSTYLE-007](lua-code-standard.md#lstyle-007),
 [LSTYLE-008](lua-code-standard.md#lstyle-008).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -274,7 +274,7 @@ protocol.
 **Related controls:** [LSTYLE-033](lua-code-standard.md#lstyle-033),
 [LSTYLE-049](lua-code-standard.md#lstyle-049).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -304,7 +304,7 @@ mocks.
 
 **Related failure scenarios:** [LPIT-044](lua-common-pitfalls.md#lpit-044).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -332,7 +332,7 @@ enforcement.
 
 **Related controls:** [LSTYLE-070](lua-code-standard.md#lstyle-070).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -362,7 +362,7 @@ runtime validation.
 
 **Related failure scenarios:** [LPIT-044](lua-common-pitfalls.md#lpit-044).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -391,7 +391,7 @@ for initialization.
 **Related controls:** [LSTYLE-013](lua-code-standard.md#lstyle-013),
 [LSTYLE-058](lua-code-standard.md#lstyle-058).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -419,7 +419,7 @@ functions remain lexical. A file named internal is a policy boundary, not access
 **Related controls:** [LSTYLE-007](lua-code-standard.md#lstyle-007),
 [LSTYLE-052](lua-code-standard.md#lstyle-052).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -448,7 +448,7 @@ peer cycles through a composition-time binding stage.
 
 **Related controls:** [LSTYLE-058](lua-code-standard.md#lstyle-058).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -479,7 +479,7 @@ explicitly rather than attaching hidden singleton state to that cached value.
 **Related failure scenarios:** [LPIT-004](lua-common-pitfalls.md#lpit-004),
 [LPIT-043](lua-common-pitfalls.md#lpit-043).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -510,7 +510,7 @@ object. Copy relevant configuration fields when later caller mutation must not c
 **Related failure scenarios:** [LPIT-013](lua-common-pitfalls.md#lpit-013),
 [LPIT-014](lua-common-pitfalls.md#lpit-014).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -538,7 +538,7 @@ closure can capture that context instead when its retention is documented.
 **Related controls:** [LSTYLE-052](lua-code-standard.md#lstyle-052),
 [LSTYLE-053](lua-code-standard.md#lstyle-053).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -568,7 +568,7 @@ failure-state guarantee. Validate callback availability before starting work.
 
 **Related failure scenarios:** [LPIT-008](lua-common-pitfalls.md#lpit-008).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -597,7 +597,7 @@ results.
 **Related controls:** [LSTYLE-036](lua-code-standard.md#lstyle-036),
 [LSTYLE-043](lua-code-standard.md#lstyle-043).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -625,7 +625,7 @@ a project-owned port unless a named foundation exception applies.
 **Related controls:** [LSTYLE-062](lua-code-standard.md#lstyle-062),
 [LSTYLE-070](lua-code-standard.md#lstyle-070).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -654,7 +654,7 @@ table.
 **Related controls:** [LSTYLE-043](lua-code-standard.md#lstyle-043),
 [LSTYLE-046](lua-code-standard.md#lstyle-046).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -685,7 +685,7 @@ succeeds.
 
 **Related failure scenarios:** [LPIT-040](lua-common-pitfalls.md#lpit-040).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -716,7 +716,7 @@ public contract.
 
 **Related failure scenarios:** [LPIT-042](lua-common-pitfalls.md#lpit-042).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -745,7 +745,7 @@ streams, contexts and handles remain the owner responsibility.
 
 **Related failure scenarios:** [LPIT-035](lua-common-pitfalls.md#lpit-035).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -773,7 +773,7 @@ consumer code.
 
 **Related controls:** [LSTYLE-008](lua-code-standard.md#lstyle-008).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -800,7 +800,7 @@ usable instance and unwind only completed acquisitions.
 
 **Related controls:** [LSTYLE-049](lua-code-standard.md#lstyle-049).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -828,7 +828,7 @@ transitions visible rather than inferred from unrelated nil fields.
 **Related controls:** [LSTYLE-012](lua-code-standard.md#lstyle-012),
 [LSTYLE-049](lua-code-standard.md#lstyle-049).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -860,7 +860,7 @@ them.
 **Related failure scenarios:** [LPIT-039](lua-common-pitfalls.md#lpit-039),
 [LPIT-042](lua-common-pitfalls.md#lpit-042).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -891,7 +891,7 @@ release attempts.
 
 **Related failure scenarios:** [LPIT-032](lua-common-pitfalls.md#lpit-032).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -922,7 +922,7 @@ qualified to-be-closed profile is separate from basic manual resource handling.
 **Related failure scenarios:** [LPIT-036](lua-common-pitfalls.md#lpit-036),
 [LPIT-037](lua-common-pitfalls.md#lpit-037).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -953,7 +953,7 @@ runtime.
 
 **Related failure scenarios:** [LPIT-038](lua-common-pitfalls.md#lpit-038).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -984,7 +984,7 @@ interleavings.
 
 **Related failure scenarios:** [LPIT-041](lua-common-pitfalls.md#lpit-041).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1015,7 +1015,7 @@ adapters. Give consumers only the authority required by their port.
 **Related failure scenarios:** [LPIT-048](lua-common-pitfalls.md#lpit-048),
 [LPIT-049](lua-common-pitfalls.md#lpit-049).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1044,7 +1044,7 @@ variable or caller-supplied module name silently select production code.
 
 **Related failure scenarios:** [LPIT-046](lua-common-pitfalls.md#lpit-046).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1075,7 +1075,7 @@ protocol.
 
 **Related failure scenarios:** [LPIT-045](lua-common-pitfalls.md#lpit-045).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1103,7 +1103,7 @@ propagation. The Lua contract must not expose raw representation assumptions acc
 **Related controls:** [LSTYLE-062](lua-code-standard.md#lstyle-062),
 [LSTYLE-071](lua-code-standard.md#lstyle-071).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1134,7 +1134,7 @@ dependency traps.
 
 **Related failure scenarios:** [LPIT-044](lua-common-pitfalls.md#lpit-044).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1161,7 +1161,7 @@ test-only authority and internal tools unless explicitly shipped.
 
 **Related controls:** [LSTYLE-070](lua-code-standard.md#lstyle-070).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1190,7 +1190,7 @@ unchanged.
 **Related controls:** [LSTYLE-035](lua-code-standard.md#lstyle-035),
 [LSTYLE-043](lua-code-standard.md#lstyle-043), [LSTYLE-072](lua-code-standard.md#lstyle-072).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1217,7 +1217,7 @@ native build and platform inputs. Do not fetch dependencies during require.
 
 **Related controls:** [LSTYLE-070](lua-code-standard.md#lstyle-070).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1244,7 +1244,7 @@ static/shared-library, export-map and symbol-stripping rules for actual native a
 
 **Related controls:** [LSTYLE-071](lua-code-standard.md#lstyle-071).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1273,7 +1273,7 @@ tests. Owner-internal tests may examine internal contracts without making them p
 **Related controls:** [LSTYLE-008](lua-code-standard.md#lstyle-008),
 [LSTYLE-068](lua-code-standard.md#lstyle-068).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1301,7 +1301,7 @@ expected failures, invalid results, exceptions and teardown.
 **Related controls:** [LSTYLE-044](lua-code-standard.md#lstyle-044),
 [LSTYLE-068](lua-code-standard.md#lstyle-068).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1329,7 +1329,7 @@ graph/export checks are recommended additions, not checks already implemented by
 **Related controls:** [LSTYLE-066](lua-code-standard.md#lstyle-066),
 [LSTYLE-067](lua-code-standard.md#lstyle-067).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1358,7 +1358,7 @@ memory.
 **Related controls:** [LSTYLE-033](lua-code-standard.md#lstyle-033),
 [LSTYLE-047](lua-code-standard.md#lstyle-047), [LSTYLE-049](lua-code-standard.md#lstyle-049).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1386,7 +1386,7 @@ Selene, StyLua, LuaLS, documentation, unit, isolation and performance evidence o
 **Related controls:** [LSTYLE-064](lua-code-standard.md#lstyle-064),
 [LSTYLE-066](lua-code-standard.md#lstyle-066), [LSTYLE-069](lua-code-standard.md#lstyle-069).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1417,7 +1417,7 @@ through shutdown.
 **Related controls:** [LSTYLE-023](lua-code-standard.md#lstyle-023),
 [LSTYLE-061](lua-code-standard.md#lstyle-061).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1445,7 +1445,7 @@ owner. Keep such choices out of a portable public contract unless they are genui
 **Related controls:** [LPERF-001](lua-code-standard.md#lperf-001),
 [LPERF-016](lua-code-standard.md#lperf-016).
 
-**Source context:** [Lua module and runtime semantics][lua55].
+**Source context:** [Lua module and runtime semantics][lua54].
 
 #### Local examples
 
@@ -1912,7 +1912,7 @@ method fails and keep independent resources owned until their own release attemp
 
 ## Links and references
 
-[lua55]: https://www.lua.org/manual/5.5/manual.html
+[lua54]: https://www.lua.org/manual/5.4/manual.html
 
 ---
 

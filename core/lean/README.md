@@ -28,6 +28,11 @@ hypotheses and conclusion. Review its agreement with the Lean proposition separa
 | [Lean compliance and assurance](lean-compliance.md) | Profiles, actual tool coverage, deviations and acceptance |
 | [Lean proof validation](test/lean-tests-formal.md) | Statement review, transitive audit, replay and negative controls |
 
+For a first proof, identify the state and observation in the requirement. Replace the transition with a
+deliberately wrong one and check that the theorem fails. In the adopting Lake package, record the root,
+allowed axioms and replay command. The mathematical comment should explain what a state or hypothesis
+represents so the reader can compare it with the formal statement.
+
 The reference profile uses Lean 4.35.0 and its bundled libraries. Mathlib supplies naming and documentation
 conventions. FlexibleLinter supplies review criteria. An axiom audit can allow `propext`, `Quot.sound`
 and `Classical.choice` and check their use transitively. Run the declaration audit and then `lake check` in
@@ -50,7 +55,7 @@ def nextValue (old incoming : Nat) (accept : Bool) : Nat :=
 **Counterexample.** Reflexivity proves this statement even if the transition always accepts the input.
 
 ```lean
-/-- For all natural numbers `old` and `incoming`, evaluating the same refused call twice gives equal values. -/
+/-- Mathematical statement: For all natural numbers `old` and `incoming`, evaluating the same refused call twice gives equal values. -/
 theorem nextValue_eq_self (old incoming : Nat) :
     nextValue old incoming false = nextValue old incoming false := rfl
 ```
@@ -59,7 +64,7 @@ theorem nextValue_eq_self (old incoming : Nat) :
 `incoming` breaks the theorem for arbitrary inputs.
 
 ```lean
-/-- For all natural numbers `old` and `incoming`, refusing the update preserves `old`. -/
+/-- Mathematical statement: For all natural numbers `old` and `incoming`, refusing the update preserves `old`. -/
 theorem nextValue_of_false (old incoming : Nat) :
     nextValue old incoming false = old := rfl
 ```

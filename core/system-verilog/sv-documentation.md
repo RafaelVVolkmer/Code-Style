@@ -36,6 +36,8 @@ Extended recurring-failure and anti-pattern case studies belong to the
 [common-pitfalls guide](sv-common-pitfalls.md). Each rule here includes a local
 incorrect/correct teaching pair that shows the specific defect and its repair.
 
+---
+
 ## Navigation
 
 - [Reading, completion, and adaptation from C](#reading-and-adaptation)
@@ -48,6 +50,7 @@ incorrect/correct teaching pair that shows the specific defect and its repair.
 - [DV classes, tasks, and includes](#document-dv)
 - [Fields, comments, and extraction dialect](#fields-and-dialect)
 - [External contract and delivered examples](#external-contract)
+  - [Completed RTL module](#completed-rtl-module)
 - [Reference, diagram, and publication flow](#documentation-flow)
 - [Acceptance criteria and evidence](#documentation-acceptance)
 - [References and adaptation decisions](#documentation-references)
@@ -63,6 +66,9 @@ summarizes the tool profiles and scope of the reported checks.
 <details>
 <summary><strong>On this page</strong></summary>
 
+<details>
+<summary>IP contracts</summary>
+
 - [SV-DOC-001: Identify the contract authority and revision](#sv-doc-001)
 - [SV-DOC-002: Document purpose, boundary, and integration](#sv-doc-002)
 - [SV-DOC-003: Give ports an operational meaning](#sv-doc-003)
@@ -77,6 +83,12 @@ summarizes the tool profiles and scope of the reported checks.
 - [SV-DOC-012: Scope checkers and formal claims](#sv-doc-012)
 - [SV-DOC-013: Describe security and trust boundaries](#sv-doc-013)
 - [SV-DOC-014: Maintain checkable traceability](#sv-doc-014)
+
+</details>
+
+<details>
+<summary>Source organization and comment style</summary>
+
 - [SV-DOC-015: Version sources, generators, and related changes](#sv-doc-015)
 - [SV-DOC-016: Qualify comments and extraction](#sv-doc-016)
 - [SV-DOC-017: Complete applicable template sections](#sv-doc-017)
@@ -86,6 +98,12 @@ summarizes the tool profiles and scope of the reported checks.
 - [SV-DOC-021: Specify function and task contracts](#sv-doc-021)
 - [SV-DOC-022: Document DV classes and infrastructure](#sv-doc-022)
 - [SV-DOC-023: Record preprocessing and compilation units](#sv-doc-023)
+
+</details>
+
+<details>
+<summary>Extraction, publication and evidence</summary>
+
 - [SV-DOC-024: Check the extraction inventory for completeness](#sv-doc-024)
 - [SV-DOC-025: Make documentation configuration reproducible](#sv-doc-025)
 - [SV-DOC-026: Identify declaration, contract, and netlist sources](#sv-doc-026)
@@ -97,6 +115,10 @@ summarizes the tool profiles and scope of the reported checks.
 - [SV-DOC-032: Separate editorial templates from implementations](#sv-doc-032)
 
 </details>
+
+</details>
+
+---
 
 <a id="reading-and-adaptation"></a>
 
@@ -163,9 +185,9 @@ MUST NOT appear in a contract published as complete. Remove inapplicable section
 Additional dates and named authors are optional; the release record must make the
 commit, provenance, and review owner recoverable.
 
-Bodies marked as pending are not complete RTL or tests. A
-[register documentation example](#documentation-flow)
-accompanies the package. Its results apply to its own sources and configuration.
+Bodies marked as pending are not complete RTL or tests. The
+[register documentation example](#documentation-flow) describes a reference build. Its results apply to its
+own sources and configuration.
 
 The short **Examples** under every rule compare an explicitly incorrect pattern
 with the corrected contract or gate. Incorrect snippets are teaching material and
@@ -181,26 +203,44 @@ Use two spaces per indentation level, UTF-8, LF, a final newline, no tabs or tra
 spaces, and the line limit in SV-RTL-004. Identifiers remain ASCII. Source comments,
 contracts, tables, examples, and explanatory prose use English.
 
-Retained categories keep their complete banners. Banners and administrative headers
-use ordinary `/* ... */` comments; contracts attached to entities use `/** ... */`.
-This preserves the C guide's visual organization without assuming that every SV
-extractor implements Doxygen grouping commands. A profile using documentation-style
-banners must qualify their entity association or use a line-preserving filter.
+Use the framed comments from the [C module templates](../c/c-documentation.md#private-c).
+Keep the SPDX notice in an ordinary `/* ... */` block. Give each source file a framed
+`@file` block with its real filename, owning group and responsibility. Center the
+spaced category name inside its own banner. Place the entity's framed `@brief` block
+immediately above the declaration. Short comments inside a process explain local decisions.
+
+Use `@par` for applicable hardware contracts. For a module, describe the sampling edge,
+reset assertion and release, transfer event, and behavior under backpressure. For a package, describe
+representation and consumers. For an assertion, state the sampling event, reset disable condition and
+obligation. For a DV task, document waits, cancellation and output arguments. Reserve `@return`
+for a function that returns a value. Indent each `@retval` one extra eight-column step.
+
+Place a short `/** @brief ... */` immediately above each documented port, parameter
+or field. This keeps the description attached to the declaration even at the end of an
+ANSI port list. The [completed stage](#completed-rtl-module) shows the form for all eight ports.
+
+The publication profile must keep file headers and section banners separate from entity descriptions.
+Check the rendered entity and port inventory. Publish hardware paragraphs and group relationships on the
+linked contract page when the extractor cannot represent them. Keep excerpts focused on the rule they illustrate.
 
 Leave one blank line between categories and one line containing a space and an asterisk (`*`) between logical contract
 fields. Align tags with spaces. Use named closure for modules, interfaces, packages,
 generate blocks, and other constructs required by the coding standard. The directives
 in [SV-RTL-008](sv-code-standard.md#sv-rtl-008) protect complete files; `.svh` includes
-follow their owner's policy. The editorial `// EOF` marker occupies its own final
+follow their owner's policy. The editorial `/* EOF */` marker occupies its own final
 line, followed by a newline.
 
 The SV parser checks syntax, types, and elaboration. The formatter owns source layout.
 The extractor and Sphinx own their dialect and references. Contract review owns
 meaning and completeness. Evidence from each activity retains that activity's scope.
 
+---
+
 <a id="documentation-rules"></a>
 
 ## Documentation rules
+
+---
 
 <a id="sv-doc-001"></a>
 
@@ -251,6 +291,8 @@ status: DRAFT
 review_result: NOT_RUN
 ```
 
+---
+
 <a id="sv-doc-002"></a>
 
 ### SV-DOC-002: Document purpose, boundary, and integration
@@ -295,8 +337,12 @@ This is a complete combinational unit.
 
 ```systemverilog
 `default_nettype none
-// Functional RTL: enable-qualified comparison of two 12-bit addresses.
-// Run control owns halt acknowledgement and architectural stopping semantics.
+/** ============================================================================
+ *  @brief      Compare two 12-bit addresses while enabled.
+ *
+ *  @par Integration
+ *              Run control owns halt acknowledgement and architectural stopping behavior.
+ * ========================================================================== */
 module breakpoint_match (
   input wire logic enable_i,
   input wire logic [11:0] pc_i,
@@ -307,6 +353,8 @@ module breakpoint_match (
 endmodule : breakpoint_match
 `default_nettype wire
 ```
+
+---
 
 <a id="sv-doc-003"></a>
 
@@ -348,10 +396,15 @@ The surrounding module defines `clk_i` and a ready/valid command channel.
 **Example.**
 
 ```systemverilog
-input logic [15:0] length_bytes_i, // Input: byte count; 16-bit representation.
-input logic command_valid_i,     // Sample length only on valid && ready at clk_i.
-output logic command_ready_o     // Output: capacity to accept this command.
+/** @brief Input: byte count; 16-bit representation. */
+input logic [15:0] length_bytes_i,
+/** @brief Sample length only on valid && ready at clk_i. */
+input logic command_valid_i,
+/** @brief Output: capacity to accept this command. */
+output logic command_ready_o
 ```
+
+---
 
 <a id="sv-doc-004"></a>
 
@@ -394,10 +447,15 @@ These comments define a legal configuration space; the integration gate must enf
 **Example.**
 
 ```systemverilog
-parameter int unsigned DataWidth = 32, // Bits per entry; supported values: 8, 16, 32.
-parameter int unsigned DepthEntries = 4, // Stored entries; supported range: 1..16.
-parameter int unsigned Stages = 1 // Pipeline stages; qualified variants: 0, 1, 3.
+/** @brief Bits per entry; supported values: 8, 16, 32. */
+parameter int unsigned DataWidth = 32,
+/** @brief Stored entries; supported range: 1..16. */
+parameter int unsigned DepthEntries = 4,
+/** @brief Pipeline stages; qualified variants: 0, 1, 3. */
+parameter int unsigned Stages = 1
 ```
+
+---
 
 <a id="sv-doc-005"></a>
 
@@ -458,6 +516,8 @@ always_ff @(posedge clk_i or negedge rst_ni) begin
 end
 ```
 
+---
+
 <a id="sv-doc-006"></a>
 
 ### SV-DOC-006: State the timing and flow contract
@@ -517,6 +577,8 @@ assign input_transfer = rst_ni && in_valid_i && in_ready_o;
 assign output_transfer = rst_ni && out_valid_o && out_ready_i;
 ```
 
+---
+
 <a id="sv-doc-007"></a>
 
 ### SV-DOC-007: Treat structs and interfaces as contracts
@@ -561,14 +623,20 @@ remains a separately documented mapping.
 **Example.**
 
 ```systemverilog
-// Format v1: one retired instruction, qualified by the channel's valid signal.
-// Packed layout: epoch[39:28], pc[27:16], opcode[15:0].
+/** ============================================================================
+ *  @brief      Carry one retired instruction on a valid trace transfer.
+ *
+ *  @par Packed Layout
+ *              Format v1 maps epoch to bits 39:28, pc to 27:16, and opcode to 15:0.
+ * ========================================================================== */
 typedef struct packed {
   logic [11:0] epoch;
   logic [11:0] pc;
   logic [15:0] opcode;
 } retirement_trace_t;
 ```
+
+---
 
 <a id="sv-doc-008"></a>
 
@@ -610,13 +678,16 @@ The result is an unsigned nine-bit sum.
 **Example.**
 
 ```systemverilog
-/**
- * @brief Add two unsigned eight-bit values without losing carry.
- * @param[in] a Input: unsigned integer, 0..255.
- * @param[in] b Input: unsigned integer, 0..255.
- * @return Nine-bit sum, 0..510; unknown input bits follow SV arithmetic.
- * @details Consumes no simulation time and modifies no shared state.
- */
+/** ============================================================================
+ *  @brief      Add two unsigned eight-bit values without losing carry.
+ *
+ *  @details    Consumes no simulation time and modifies no shared state.
+ *
+ *  @param[in]  a Input: unsigned integer, 0..255.
+ *  @param[in]  b Input: unsigned integer, 0..255.
+ *
+ *  @return     Nine-bit sum, 0..510; unknown input bits follow SV arithmetic.
+ * ========================================================================== */
 function automatic logic [8:0] add_with_carry(
   input logic [7:0] a,
   input logic [7:0] b
@@ -624,6 +695,8 @@ function automatic logic [8:0] add_with_carry(
   return {1'b0, a} + {1'b0, b};
 endfunction : add_with_carry
 ```
+
+---
 
 <a id="sv-doc-009"></a>
 
@@ -675,6 +748,8 @@ always_comb begin
   else if (start_fire)  state_d = Active;
 end
 ```
+
+---
 
 <a id="sv-doc-010"></a>
 
@@ -735,6 +810,8 @@ logic fault_d;
 assign fault_d = (fault_q && !clear_fault) || fault_event;
 ```
 
+---
+
 <a id="sv-doc-011"></a>
 
 ### SV-DOC-011: Specify arithmetic and fixed-point representation
@@ -771,11 +848,19 @@ This is a package declaration fragment.
 **Example.**
 
 ```systemverilog
-// Signed W=16, F=12: value = signed(raw) / 4096.
-// Representable range: -8 through 8 - 1/4096.
-// The arithmetic operation that consumes this type must specify rounding/overflow.
+/** ============================================================================
+ *  @brief      Represent a signed 16-bit value with 12 fractional bits.
+ *
+ *  @par Representation
+ *              Divide the signed raw value by 4096. The range is -8 through 8 - 1/4096.
+ *
+ *  @par Arithmetic
+ *              Each consuming operation specifies its rounding and overflow behavior.
+ * ========================================================================== */
 typedef logic signed [15:0] sample_q12_t;
 ```
+
+---
 
 <a id="sv-doc-012"></a>
 
@@ -816,14 +901,22 @@ execution claim.
 **Example.**
 
 ```systemverilog
-// Requirement CHAN_HOLD_001: producer retains a stalled offer.
-// Sampling: clk_i rising edge; reset aborts pending obligations.
-// Environment assumptions: none introduced by this passive checker.
+/** ============================================================================
+ *  @brief      Check producer stability as required by CHAN_HOLD_001.
+ *
+ *  @par Sampling
+ *              Sample on the rising edge of clk_i. Reset aborts pending obligations.
+ *
+ *  @par Assumptions
+ *              This passive checker introduces no environment assumptions.
+ * ========================================================================== */
 ap_hold: assert property (
   @(posedge clk_i) disable iff (!rst_ni)
   valid_i && !ready_i |=> valid_i && $stable(payload_i)
 );
 ```
+
+---
 
 <a id="sv-doc-013"></a>
 
@@ -866,6 +959,8 @@ validation is outside this snippet.
 logic key_read_allowed;
 assign key_read_allowed = session_authorized && lifecycle_allows_key_read;
 ```
+
+---
 
 <a id="sv-doc-014"></a>
 
@@ -912,6 +1007,8 @@ evidence: null
 owner: channel_verification
 ```
 
+---
+
 <a id="sv-doc-015"></a>
 
 ### SV-DOC-015: Version sources, generators, and related changes
@@ -954,6 +1051,8 @@ rtl/status_regs.sv docs/ip/status_regs.md &: spec/status_regs.json tools/gen_reg
 	python3 tools/gen_regs.py --schema spec/status_regs.json \
 		--rtl rtl/status_regs.sv --docs docs/ip/status_regs.md
 ```
+
+---
 
 <a id="sv-doc-016"></a>
 
@@ -998,6 +1097,8 @@ source_suffix = {".md": "markdown"}
 sv_doc_style = "doxygen"
 sv_viewcode = True
 ```
+
+---
 
 <a id="sv-doc-017"></a>
 
@@ -1047,6 +1148,8 @@ for root in roots:
                 raise SystemExit(f"Unfinished release content: {path}")
 ```
 
+---
+
 <a id="sv-doc-018"></a>
 
 ### SV-DOC-018: Identify provenance and file responsibility
@@ -1088,13 +1191,23 @@ adopting project.
 /*
  * SPDX-FileCopyrightText: 2026 Example Project contributors
  * SPDX-License-Identifier: MIT
- * File: channel_register.sv
- * Owner: stream_subsystem
- * Profile: synthesizable RTL
- * Contract: docs/ip/channel_register.md, revision 3
- * Direct dependencies: stream_pkg.sv
  */
+
+/** ============================================================================
+ *  @file       channel_register.sv
+ *  @ingroup    stream_subsystem
+ *
+ *  @brief      Store a channel transfer in synthesizable RTL.
+ *
+ *  @par Contract
+ *              docs/ip/channel_register.md, revision 3
+ *
+ *  @par Direct Module Dependencies
+ *              stream_pkg.sv supplies the channel payload type.
+ * ========================================================================== */
 ```
+
+---
 
 <a id="sv-doc-019"></a>
 
@@ -1141,6 +1254,8 @@ stream_pkg::payload_t accepted_payload_q;
 logic payload_pending_q;
 ```
 
+---
+
 <a id="sv-doc-020"></a>
 
 ### SV-DOC-020: Define the comment dialect and attachment rules
@@ -1181,15 +1296,22 @@ This function belongs in a package or module permitted by the profile.
 **Example.**
 
 ```systemverilog
-/**
- * @brief Return the population parity of an eight-bit value.
- * @param[in] data Input: all eight bits participate in the XOR reduction.
- * @return XOR parity; unknown bits follow four-state reduction semantics.
- */
+/** ============================================================================
+ *  @brief      Return the population parity of an eight-bit value.
+ *
+ *  @param[in]  data Input: all eight bits participate in the XOR reduction.
+ *
+ *  @return     XOR reduction of all eight input bits.
+ *          @retval     0 An even number of bits are set and all bits are known.
+ *          @retval     1 An odd number of bits are set and all bits are known.
+ *          @retval     X At least one input bit is X or Z.
+ * ========================================================================== */
 function automatic logic parity(input logic [7:0] data);
   return ^data;
 endfunction : parity
 ```
+
+---
 
 <a id="sv-doc-021"></a>
 
@@ -1240,18 +1362,22 @@ signals.
 **Example.**
 
 ```systemverilog
-/**
- * @brief Wait for a fixed number of rising clock edges.
- * @param[in] count_cycles Input: number of clk rising edges to wait; zero returns now.
- * @param[out] completed Output: set on normal completion; caller owns cancellation.
- * @details Automatic locals; overlapping calls share only the observed clock.
- */
+/** ============================================================================
+ *  @brief      Wait for a fixed number of rising clock edges.
+ *
+ *  @details    Automatic locals; overlapping calls share only the observed clock.
+ *
+ *  @param[in]  count_cycles Input: number of clk rising edges to wait; zero returns now.
+ *  @param[out] completed Output: set on normal completion; caller owns cancellation.
+ * ========================================================================== */
 task automatic wait_cycles(input int unsigned count_cycles, output bit completed);
   completed = 1'b0;
   repeat (count_cycles) @(posedge clk);
   completed = 1'b1;
 endtask : wait_cycles
 ```
+
+---
 
 <a id="sv-doc-022"></a>
 
@@ -1312,7 +1438,11 @@ independent value.
 class observed_transfer;
   logic [31:0] data;
 
-  // Caller owns the returned object. No shared object handles are copied.
+  /** ==========================================================================
+   *  @brief      Copy the packed data into a new transaction.
+   *
+   *  @return     A new object owned by the caller. This value has no nested handles.
+   * ======================================================================== */
   function observed_transfer copy_value();
     observed_transfer result = new();
     result.data = data;
@@ -1320,6 +1450,8 @@ class observed_transfer;
   endfunction : copy_value
 endclass : observed_transfer
 ```
+
+---
 
 <a id="sv-doc-023"></a>
 
@@ -1367,6 +1499,8 @@ sv_include_dirs = [str(ROOT / "rtl/include")]
 sv_defines = {"CHANNEL_PROFILE": "1"}
 ```
 
+---
+
 <a id="sv-doc-024"></a>
 
 ### SV-DOC-024: Check the extraction inventory for completeness
@@ -1406,6 +1540,8 @@ For a Sphinx build, the inventory checker should compare the published objects a
 ```bash
 python3 "${INVENTORY_CHECKER:?set the inventory checker path}" "${HTML_BUILD:?set the HTML output directory}"
 ```
+
+---
 
 <a id="sv-doc-025"></a>
 
@@ -1454,6 +1590,8 @@ The design manifest below records the parity setting used for both outputs.
   "standard": "1800-2017"
 }
 ```
+
+---
 
 <a id="sv-doc-026"></a>
 
@@ -1509,6 +1647,8 @@ Source contract: contract.md. Technology mapping and functional proof: NOT_RUN.
 ```
 ````
 
+---
+
 <a id="sv-doc-027"></a>
 
 ### SV-DOC-027: Qualify the SystemVerilog frontend and semantics
@@ -1548,6 +1688,8 @@ slang_version
 read_slang -j 1 --std 1800-2017 --no-synthesis-define --top doc_register -G CheckParity=1 -f files.f
 prep -top doc_register -flatten
 ```
+
+---
 
 <a id="sv-doc-028"></a>
 
@@ -1590,6 +1732,8 @@ write_json build/diagram/doc_register.json
 # Caption: coarse generic cells; no technology mapping or physical placement.
 ```
 
+---
+
 <a id="sv-doc-029"></a>
 
 ### SV-DOC-029: Reproduce and invalidate derived artifacts
@@ -1627,6 +1771,8 @@ Run from its directory with the pinned dependencies installed.
 python tools/export_diagram.py
 python tools/check_diagram.py
 ```
+
+---
 
 <a id="sv-doc-030"></a>
 
@@ -1666,6 +1812,8 @@ set -e
 sphinx-build -E -b html -n -W --keep-going docs build/html
 python tools/check_inventory.py build/html
 ```
+
+---
 
 <a id="sv-doc-031"></a>
 
@@ -1743,6 +1891,8 @@ results:
   technology_mapping: NOT_RUN
 ```
 
+---
+
 <a id="sv-doc-032"></a>
 
 ### SV-DOC-032: Separate editorial templates from implementations
@@ -1796,6 +1946,8 @@ illustrates why artifact identity is reviewed against the actual implementation.
 Its architecture implications are specified in
 [SV-ARC-031 through SV-ARC-036](sv-module-architecture.md#observability-and-debug).
 
+---
+
 <a id="build-package"></a>
 
 ## 1. Build `sample_pkg.sv`
@@ -1822,14 +1974,22 @@ groups is not assumed.
 
 `default_nettype none
 
-/* ============================================================================
- * File: sample_pkg.sv
- * Owner: TODO_DOC_SUBSYSTEM
- * Profile: synthesizable shared declarations
- * Purpose: TODO_DOC_PACKAGE_RESPONSIBILITY
- * Contract: TODO_DOC_CONTRACT_PATH_AND_REVISION
- * Direct dependencies: TODO_DOC_DIRECT_DEPENDENCIES_OR_NONE
- * Used by: sample_if, sample_block, and their verification environment
+/** ============================================================================
+ *  @file       sample_pkg.sv
+ *  @ingroup    TODO_DOC_SUBSYSTEM
+ *
+ *  @brief      TODO_DOC_PACKAGE_RESPONSIBILITY.
+ *
+ *  @details    Synthesizable shared declarations.
+ *
+ *  @par Contract
+ *              TODO_DOC_CONTRACT_PATH_AND_REVISION
+ *
+ *  @par Direct Module Dependencies
+ *              TODO_DOC_DIRECT_DEPENDENCIES_OR_NONE
+ *
+ *  @par Used By
+ *              sample_if, sample_block, and their verification environment
  * ========================================================================== */
 ```
 
@@ -1851,25 +2011,31 @@ context. `timeunit` and `timeprecision` belong to the unit, independently of a n
 by the selected language/tool profile; packages do not use module-style parameter lists.
 
 ```systemverilog
-/**
- * @brief Shared payload definitions for the sample channel.
- * @details
- * Public contract: TODO_DOC_SHARED_REPRESENTATION_AND_COMPATIBILITY.
- * Invariants: TODO_DOC_VALID_PAYLOAD_RELATIONSHIPS.
- * Consumers must compile this package before importing its declarations.
- */
+/** ============================================================================
+ *  @brief      Shared payload definitions for the sample channel.
+ *
+ *  @par Public contract
+ *              TODO_DOC_SHARED_REPRESENTATION_AND_COMPATIBILITY.
+ *
+ *  @par Invariants
+ *              TODO_DOC_VALID_PAYLOAD_RELATIONSHIPS.
+ *
+ *  @par Compilation Order
+ *              Compile this package before importing its declarations.
+ * ========================================================================== */
 package sample_pkg;
   timeunit 1ns;
   timeprecision 1ps;
 
-  /* ========================================================================
-   *                    P U B L I C - C O N S T A N T S
-   * ====================================================================== */
+  /** ==========================================================================
+   *                     P U B L I C - C O N S T A N T S
+   * ======================================================================== */
 
-  /**
-   * @brief Maximum payload length represented by this contract, in bytes.
-   * @details TODO_DOC_REASON_FOR_LIMIT_AND_ZERO_LENGTH_POLICY.
-   */
+  /** ==========================================================================
+   *  @brief      Maximum payload length represented by this contract, in bytes.
+   *
+   *  @details    TODO_DOC_REASON_FOR_LIMIT_AND_ZERO_LENGTH_POLICY.
+   * ======================================================================== */
   localparam int unsigned MaxPayloadBytes = 4096;
 ```
 
@@ -1884,40 +2050,52 @@ including reserved values. Define software/wire byte order separately from the
 packed declaration's bit layout.
 
 ```systemverilog
-  /* ========================================================================
+  /** ==========================================================================
    *                         P U B L I C - T Y P E S
-   * ====================================================================== */
+   * ======================================================================== */
 
-  /**
-   * @brief Operation carried by the sample payload.
-   * @details
-   * Transfer: TODO_DOC_TRANSFER_MEANING.
-   * Discard: TODO_DOC_DISCARD_MEANING.
-   * Encodings 2'b10 and 2'b11: TODO_DOC_RESERVED_ENCODING_RESPONSE.
-   */
+  /** ==========================================================================
+   *  @brief      Operation carried by the sample payload.
+   *
+   *  @par Transfer
+   *              TODO_DOC_TRANSFER_MEANING.
+   *
+   *  @par Discard
+   *              TODO_DOC_DISCARD_MEANING.
+   *
+   *  @par Encodings 2'b10 and 2'b11
+   *              TODO_DOC_RESERVED_ENCODING_RESPONSE.
+   * ======================================================================== */
   typedef enum logic [1:0] {
     Transfer = 2'b00,
     Discard  = 2'b01
   } operation_t;
 
-  /**
-   * @brief Payload transferred atomically by the channel.
-   * @details
-   * Fields: operation selects the action; length_bytes measures bytes;
-   * data carries one 32-bit word. The word-to-byte order is
-   * TODO_DOC_BYTE_ORDER, independent of packed declaration order.
-   * Validity: TODO_DOC_FIELD_VALIDITY_AND_CROSS_FIELD_INVARIANTS.
-   */
+  /** ==========================================================================
+   *  @brief      Payload transferred atomically by the channel.
+   *
+   *  @par Fields
+   *              operation selects the action; length_bytes measures bytes; data carries one 32-bit
+   *              word. The word-to-byte order is TODO_DOC_BYTE_ORDER, independent of packed
+   *              declaration order.
+   *
+   *  @par Validity
+   *              TODO_DOC_FIELD_VALIDITY_AND_CROSS_FIELD_INVARIANTS.
+   * ======================================================================== */
   typedef struct packed {
-    operation_t operation;    // Action; reserved values follow the enum contract.
-    logic [15:0] length_bytes; // Byte count; 16-bit representation.
-    logic [31:0] data;        // Payload bits; not a quantity measured in bytes.
+    /** @brief Action; reserved values follow the enum contract. */
+    operation_t operation;
+    /** @brief Byte count; 16-bit representation. */
+    logic [15:0] length_bytes;
+    /** @brief Payload bits; not a quantity measured in bytes. */
+    logic [31:0] data;
   } payload_t;
 
-  /**
-   * @brief Packed view of the complete payload representation.
-   * @details TODO_DOC_WHERE_BIT_LAYOUT_IS_OBSERVABLE_AND_VERSIONED.
-   */
+  /** ==========================================================================
+   *  @brief      Packed view of the complete payload representation.
+   *
+   *  @details    TODO_DOC_WHERE_BIT_LAYOUT_IS_OBSERVABLE_AND_VERSIONED.
+   * ======================================================================== */
   typedef logic [$bits(payload_t)-1:0] payload_bits_t;
 ```
 
@@ -1939,21 +2117,29 @@ the external field table remains required.
 `Input` because the exercised extraction dialect removes `[in]` from the tag.
 
 ```systemverilog
-  /* ========================================================================
+  /** ==========================================================================
    *                     P U B L I C - F U N C T I O N S
-   * ====================================================================== */
+   * ======================================================================== */
 
-  /**
-   * @brief Decide whether a byte count belongs to the supported domain.
-   * @param[in] length_bytes Input: byte count encoded in 16 bits.
-   * @return Predicate value for TODO_DOC_ACCEPTED_DOMAIN.
-   * @pre TODO_DOC_POLICY_FOR_UNKNOWN_INPUT_BITS.
-   * @post The result describes the input; no shared state is modified.
-   * @details
-   * Timing: no simulation time is consumed.
-   * Side effects: none.
-   * Representation: TODO_DOC_ZERO_AND_MAXIMUM_BOUNDARIES.
-   */
+  /** ==========================================================================
+   *  @brief      Decide whether a byte count belongs to the supported domain.
+   *
+   *  @param[in]  length_bytes Input: byte count encoded in 16 bits.
+   *
+   *  @return     Predicate value for TODO_DOC_ACCEPTED_DOMAIN.
+   *
+   *  @pre        TODO_DOC_POLICY_FOR_UNKNOWN_INPUT_BITS.
+   *  @post       The result describes the input; no shared state is modified.
+   *
+   *  @par Timing
+   *              no simulation time is consumed.
+   *
+   *  @par Side effects
+   *              none.
+   *
+   *  @par Representation
+   *              TODO_DOC_ZERO_AND_MAXIMUM_BOUNDARIES.
+   * ======================================================================== */
   function automatic logic is_length_valid(input logic [15:0] length_bytes);
     /* TODO_IMPL_LENGTH_PREDICATE */
   endfunction : is_length_valid
@@ -1974,8 +2160,10 @@ endpackage : sample_pkg
 
 `default_nettype wire
 
-// EOF
+/* EOF */
 ```
+
+---
 
 <a id="build-interface"></a>
 
@@ -1997,13 +2185,19 @@ modport. This declaration template provides neither endpoint behavior nor CDC lo
 
 `default_nettype none
 
-/* ============================================================================
- * File: sample_if.sv
- * Owner: TODO_DOC_SUBSYSTEM
- * Profile: synthesizable channel declaration
- * Purpose: group one ready/valid channel and its payload
- * Contract: TODO_DOC_CONTRACT_PATH_AND_REVISION
- * Direct dependencies: sample_pkg.sv
+/** ============================================================================
+ *  @file       sample_if.sv
+ *  @ingroup    TODO_DOC_SUBSYSTEM
+ *
+ *  @brief      group one ready/valid channel and its payload.
+ *
+ *  @details    Synthesizable channel declaration.
+ *
+ *  @par Contract
+ *              TODO_DOC_CONTRACT_PATH_AND_REVISION
+ *
+ *  @par Direct Module Dependencies
+ *              sample_pkg.sv
  * ========================================================================== */
 ```
 
@@ -2015,24 +2209,39 @@ modport. This declaration template provides neither endpoint behavior nor CDC lo
 and qualify any mechanism used to reject incompatible type choices.
 
 ```systemverilog
-/**
- * @brief One synchronous ready/valid channel.
- * @tparam PayloadT Fixed-size packed payload type accepted by both endpoints.
- * @details
- * Transfer: sampled on the rising edge of clk_i when rst_ni, valid and ready
- * are all asserted.
- * Producer: hold valid and payload stable while an offer is stalled.
- * Consumer: drive ready according to available capacity.
- * Reset: the integration contract defines assertion, release and flushing.
- * During reset: no transaction is accepted while rst_ni is low.
- * Clock domain: both endpoints belong to the same domain; this is not a CDC.
- * Layout: TODO_DOC_EXTERNAL_PACKING_RULES_IF_APPLICABLE.
- */
+/** ============================================================================
+ *  @brief      One synchronous ready/valid channel.
+ *
+ *  @tparam     PayloadT Fixed-size packed payload type accepted by both endpoints.
+ *
+ *  @par Transfer
+ *              sampled on the rising edge of clk_i when rst_ni, valid and ready are all asserted.
+ *
+ *  @par Producer
+ *              hold valid and payload stable while an offer is stalled.
+ *
+ *  @par Consumer
+ *              drive ready according to available capacity.
+ *
+ *  @par Reset
+ *              the integration contract defines assertion, release and flushing.
+ *
+ *  @par During reset
+ *              no transaction is accepted while rst_ni is low.
+ *
+ *  @par Clock domain
+ *              both endpoints belong to the same domain; this is not a CDC.
+ *
+ *  @par Layout
+ *              TODO_DOC_EXTERNAL_PACKING_RULES_IF_APPLICABLE.
+ * ========================================================================== */
 interface sample_if #(
   parameter type PayloadT = sample_pkg::payload_t
 ) (
-  input logic clk_i, // Input: shared rising-edge clock.
-  input logic rst_ni // Input: active-low reset qualifier; see the reset contract.
+  /** @brief Input: shared rising-edge clock. */
+  input logic clk_i,
+  /** @brief Input: active-low reset qualifier; see the reset contract. */
+  input logic rst_ni
 );
   timeunit 1ns;
   timeprecision 1ps;
@@ -2048,17 +2257,20 @@ ownership of each obligation. Endpoint logic implements reset behavior; declarin
 endpoints consume them.
 
 ```systemverilog
-  /* ========================================================================
-   *                        C H A N N E L - S I G N A L S
-   * ====================================================================== */
+  /** ==========================================================================
+   *                      C H A N N E L - S I G N A L S
+   * ======================================================================== */
 
-  logic valid;      // Producer-owned offer indicator.
-  logic ready;      // Consumer-owned acceptance capability.
-  PayloadT payload; // Producer-owned data, meaningful while valid is asserted.
+  /** @brief Producer-owned offer indicator. */
+  logic valid;
+  /** @brief Consumer-owned acceptance capability. */
+  logic ready;
+  /** @brief Producer-owned data, meaningful while valid is asserted. */
+  PayloadT payload;
 
-  /* ========================================================================
-   *                         P U B L I C - M O D P O R T S
-   * ====================================================================== */
+  /** ==========================================================================
+   *                      P U B L I C - M O D P O R T S
+   * ======================================================================== */
 
   modport source (
     input clk_i, rst_ni, ready,
@@ -2096,8 +2308,10 @@ endinterface : sample_if
 
 `default_nettype wire
 
-// EOF
+/* EOF */
 ```
+
+---
 
 <a id="build-module"></a>
 
@@ -2119,14 +2333,22 @@ types across both interface instances are integration preconditions to verify.
 
 `default_nettype none
 
-/* ============================================================================
- * File: sample_block.sv
- * Owner: TODO_DOC_SUBSYSTEM
- * Profile: synthesizable RTL
- * Purpose: TODO_DOC_OBSERVABLE_TRANSFORMATION
- * Contract: TODO_DOC_CONTRACT_PATH_AND_REVISION
- * Direct dependencies: sample_pkg.sv, sample_if.sv
- * Verification: TODO_DOC_TESTPLAN_AND_CHECKER_IDS
+/** ============================================================================
+ *  @file       sample_block.sv
+ *  @ingroup    TODO_DOC_SUBSYSTEM
+ *
+ *  @brief      TODO_DOC_OBSERVABLE_TRANSFORMATION.
+ *
+ *  @details    Synthesizable RTL.
+ *
+ *  @par Contract
+ *              TODO_DOC_CONTRACT_PATH_AND_REVISION
+ *
+ *  @par Direct Module Dependencies
+ *              sample_pkg.sv, sample_if.sv
+ *
+ *  @par Verification
+ *              TODO_DOC_TESTPLAN_AND_CHECKER_IDS
  * ========================================================================== */
 ```
 
@@ -2138,29 +2360,53 @@ types across both interface instances are integration preconditions to verify.
 units, validity, and timing guarantees in addition to their declared types.
 
 ```systemverilog
-/**
- * @brief TODO_DOC_OBSERVABLE_TRANSFORMATION.
- * @details
- * Configuration: 1 <= DepthEntries <= 65535. Depth counts stored transactions.
- * Payload type: in_if and out_if must match PayloadT in layout and semantics.
- * Clock/reset: TODO_DOC_EDGES_ASSERTION_RELEASE_AND_RECOVERY.
- * Transfer: TODO_DOC_INPUT_AND_OUTPUT_ACCEPTANCE_EVENTS.
- * Timing: TODO_DOC_LATENCY_THROUGHPUT_CAPACITY_AND_READY_PATHS.
- * State: TODO_DOC_RESET_FLUSH_RETENTION_AND_EVENT_PRIORITIES.
- * Errors: TODO_DOC_ILLEGAL_INPUT_AND_RESERVED_ENCODING_RESPONSE.
- * Security: TODO_DOC_ASSETS_AND_TRUST_BOUNDARY_IF_APPLICABLE.
- * Evidence: TODO_DOC_VERIFIED_CONFIGURATIONS_AND_RESULT_LOCATION.
- * @pre TODO_DOC_ENVIRONMENT_OBLIGATIONS.
- * @post TODO_DOC_GUARANTEES_UNDER_THOSE_OBLIGATIONS.
- */
+/** ============================================================================
+ *  @brief      TODO_DOC_OBSERVABLE_TRANSFORMATION.
+ *
+ *  @pre        TODO_DOC_ENVIRONMENT_OBLIGATIONS.
+ *  @post       TODO_DOC_GUARANTEES_UNDER_THOSE_OBLIGATIONS.
+ *
+ *  @par Configuration
+ *              1 <= DepthEntries <= 65535. Depth counts stored transactions.
+ *
+ *  @par Payload type
+ *              in_if and out_if must match PayloadT in layout and semantics.
+ *
+ *  @par Clock/reset
+ *              TODO_DOC_EDGES_ASSERTION_RELEASE_AND_RECOVERY.
+ *
+ *  @par Transfer
+ *              TODO_DOC_INPUT_AND_OUTPUT_ACCEPTANCE_EVENTS.
+ *
+ *  @par Timing
+ *              TODO_DOC_LATENCY_THROUGHPUT_CAPACITY_AND_READY_PATHS.
+ *
+ *  @par State
+ *              TODO_DOC_RESET_FLUSH_RETENTION_AND_EVENT_PRIORITIES.
+ *
+ *  @par Errors
+ *              TODO_DOC_ILLEGAL_INPUT_AND_RESERVED_ENCODING_RESPONSE.
+ *
+ *  @par Security
+ *              TODO_DOC_ASSETS_AND_TRUST_BOUNDARY_IF_APPLICABLE.
+ *
+ *  @par Evidence
+ *              TODO_DOC_VERIFIED_CONFIGURATIONS_AND_RESULT_LOCATION.
+ * ========================================================================== */
 module sample_block #(
-  parameter int unsigned DepthEntries = 4, // Transaction capacity, in entries.
-  parameter type PayloadT = sample_pkg::payload_t // Fixed-size packed payload.
+  /** @brief Transaction capacity, in entries. */
+  parameter int unsigned DepthEntries = 4,
+  /** @brief Fixed-size packed payload. */
+  parameter type PayloadT = sample_pkg::payload_t
 ) (
-  input logic clk_i, // Input: rising-edge clock for all stored state.
-  input logic rst_ni, // Input: active-low reset; policy specified above.
-  sample_if.sink in_if, // Channel: input transactions; block drives ready.
-  sample_if.source out_if // Channel: output transactions; block drives valid/data.
+  /** @brief Input: rising-edge clock for all stored state. */
+  input logic clk_i,
+  /** @brief Input: active-low reset; policy specified above. */
+  input logic rst_ni,
+  /** @brief Channel: input transactions; block drives ready. */
+  sample_if.sink in_if,
+  /** @brief Channel: output transactions; block drives valid/data. */
+  sample_if.source out_if
 );
   timeunit 1ns;
   timeprecision 1ps;
@@ -2178,35 +2424,42 @@ rejection of illegal combinations.
 specifies compilation order independently of comments.
 
 ```systemverilog
-  /* ========================================================================
-   *                         P R I V A T E - T Y P E S
-   * ====================================================================== */
+  /** ==========================================================================
+   *                        P R I V A T E - T Y P E S
+   * ======================================================================== */
 
-  /**
-   * @brief Internal control state.
-   * @details
-   * Idle: TODO_DOC_IDLE_OBSERVABLE_CONDITION.
-   * Active: TODO_DOC_ACTIVE_TRANSITIONS_AND_EXIT_CONDITION.
-   * Error: TODO_DOC_RECOVERY_AND_SAFE_OUTPUTS.
-   * Encoding 2'b11: TODO_DOC_ILLEGAL_STATE_RESPONSE.
-   */
+  /** ==========================================================================
+   *  @brief      Internal control state.
+   *
+   *  @par Idle
+   *              TODO_DOC_IDLE_OBSERVABLE_CONDITION.
+   *
+   *  @par Active
+   *              TODO_DOC_ACTIVE_TRANSITIONS_AND_EXIT_CONDITION.
+   *
+   *  @par Error
+   *              TODO_DOC_RECOVERY_AND_SAFE_OUTPUTS.
+   *
+   *  @par Encoding 2'b11
+   *              TODO_DOC_ILLEGAL_STATE_RESPONSE.
+   * ======================================================================== */
   typedef enum logic [1:0] {
     Idle   = 2'b00,
     Active = 2'b01,
     Error  = 2'b10
   } state_t;
 
-  /* ========================================================================
-   *                     P R I V A T E - C O N S T A N T S
-   * ====================================================================== */
+  /** ==========================================================================
+   *                    P R I V A T E - C O N S T A N T S
+   * ======================================================================== */
 
   // Counts every occupancy value from zero through DepthEntries, inclusive.
   localparam int unsigned CountWidthBits =
       (DepthEntries < 2) ? 1 : $clog2(DepthEntries + 1);
 
-  /* ========================================================================
-   *                         P R I V A T E - S T A T E
-   * ====================================================================== */
+  /** ==========================================================================
+   *                        P R I V A T E - S T A T E
+   * ======================================================================== */
 
   state_t state_q, state_d;
   logic [CountWidthBits-1:0] occupancy_entries_q, occupancy_entries_d;
@@ -2225,32 +2478,35 @@ own contracts and parameter relationships.
 appears at its definition, following SV's declaration rules.
 
 ```systemverilog
-  /* ========================================================================
-   *                     P R I V A T E - F U N C T I O N S
-   * ====================================================================== */
+  /** ==========================================================================
+   *                    P R I V A T E - F U N C T I O N S
+   * ======================================================================== */
 
-  /**
-   * @brief Identify the internal error state.
-   * @param[in] state Input: current control state.
-   * @return TODO_DOC_PREDICATE_AND_UNKNOWN_VALUE_POLICY.
-   * @details No time is consumed and no shared state is modified.
-   */
+  /** ==========================================================================
+   *  @brief      Identify the internal error state.
+   *
+   *  @details    No time is consumed and no shared state is modified.
+   *
+   *  @param[in]  state Input: current control state.
+   *
+   *  @return     TODO_DOC_PREDICATE_AND_UNKNOWN_VALUE_POLICY.
+   * ======================================================================== */
   function automatic logic has_error(input state_t state);
     /* TODO_IMPL_STATE_PREDICATE */
   endfunction : has_error
 
-  /* ========================================================================
-   *                 P R I V A T E - C O M B I N A T I O N A L
-   * ====================================================================== */
+  /** ==========================================================================
+   *                P R I V A T E - C O M B I N A T I O N A L
+   * ======================================================================== */
 
   // Priority: TODO_DOC_FLUSH_ERROR_TRANSFER_AND_STATE_UPDATE_PRIORITY.
   always_comb begin : next_state_logic
     /* TODO_IMPL_DEFAULTS_OUTPUTS_AND_NEXT_STATE */
   end
 
-  /* ========================================================================
-   *                    P R I V A T E - S E Q U E N T I A L
-   * ====================================================================== */
+  /** ==========================================================================
+   *                   P R I V A T E - S E Q U E N T I A L
+   * ======================================================================== */
 
   // This template selects asynchronous assertion; confirm the project policy.
   always_ff @(posedge clk_i or negedge rst_ni) begin : state_registers
@@ -2275,8 +2531,10 @@ endmodule : sample_block
 
 `default_nettype wire
 
-// EOF
+/* EOF */
 ```
+
+---
 
 <a id="build-checker"></a>
 
@@ -2299,13 +2557,19 @@ template still contains documentation fields to complete.
 
 `default_nettype none
 
-/* ============================================================================
- * File: sample_channel_sva.sv
- * Owner: TODO_DOC_VERIFICATION_OWNER
- * Profile: simulation/formal checker; excluded from production synthesis
- * Purpose: check producer stability on a stalled ready/valid channel
- * Contract: TODO_DOC_PROTOCOL_REQUIREMENT_ID_AND_REVISION
- * Bind map: TODO_DOC_OBSERVED_INSTANCE_AND_SIGNAL_MAPPING
+/** ============================================================================
+ *  @file       sample_channel_sva.sv
+ *  @ingroup    TODO_DOC_VERIFICATION_OWNER
+ *
+ *  @brief      check producer stability on a stalled ready/valid channel.
+ *
+ *  @details    Simulation/formal checker; excluded from production synthesis.
+ *
+ *  @par Contract
+ *              TODO_DOC_PROTOCOL_REQUIREMENT_ID_AND_REVISION
+ *
+ *  @par Binding
+ *              TODO_DOC_OBSERVED_INSTANCE_AND_SIGNAL_MAPPING
  * ========================================================================== */
 ```
 
@@ -2314,14 +2578,21 @@ template still contains documentation fields to complete.
 ### 4.2. Entity, signals, and properties
 
 ```systemverilog
-/**
- * @brief Observe the producer side of one ready/valid channel.
- * @details
- * Sampling: rising edge of clk_i; asynchronous disable while rst_ni is low.
- * Obligation: a stalled offer remains valid with a stable payload next cycle.
- * Scope: producer behavior only; no end-to-end conservation proof is claimed.
- * Evidence: TODO_DOC_ENABLED_EXERCISED_AND_FORMAL_STATUS_SEPARATELY.
- */
+/** ============================================================================
+ *  @brief      Observe the producer side of one ready/valid channel.
+ *
+ *  @par Sampling
+ *              rising edge of clk_i; asynchronous disable while rst_ni is low.
+ *
+ *  @par Obligation
+ *              a stalled offer remains valid with a stable payload next cycle.
+ *
+ *  @par Scope
+ *              producer behavior only; no end-to-end conservation proof is claimed.
+ *
+ *  @par Evidence
+ *              TODO_DOC_ENABLED_EXERCISED_AND_FORMAL_STATUS_SEPARATELY.
+ * ========================================================================== */
 module sample_channel_sva #(
   parameter type PayloadT = sample_pkg::payload_t
 ) (
@@ -2334,18 +2605,28 @@ module sample_channel_sva #(
   timeunit 1ns;
   timeprecision 1ps;
 
-  /* ========================================================================
-   *                    P R O T O C O L - P R O P E R T I E S
-   * ====================================================================== */
+  /** ==========================================================================
+   *                  P R O T O C O L - P R O P E R T I E S
+   * ======================================================================== */
 
-  // Requirement: TODO_DOC_STALL_STABILITY_REQUIREMENT_ID.
-  // Reset aborts pending obligations; release policy belongs to the environment.
+  /** ==========================================================================
+   *  @brief      A stalled producer holds its offer through the next sample.
+   *
+   *  @par Sampling
+   *              Sample on the rising edge of clk_i. An active reset aborts the
+   *              pending obligation.
+   *
+   *  @par Requirement
+   *              TODO_DOC_STALL_STABILITY_REQUIREMENT_ID
+   * ======================================================================== */
   ap_hold_when_stalled: assert property (
     @(posedge clk_i) disable iff (!rst_ni)
     valid_i && !ready_i |=> valid_i && $stable(payload_i)
   );
 
-  // Reachability of one transfer; this is not a correctness property.
+  /** ==========================================================================
+   *  @brief      Cover a rising edge that accepts an offered transfer.
+   * ======================================================================== */
   cp_transfer: cover property (
     @(posedge clk_i) disable iff (!rst_ni)
     valid_i && ready_i
@@ -2355,7 +2636,7 @@ endmodule : sample_channel_sva
 
 `default_nettype wire
 
-// EOF
+/* EOF */
 ```
 
 ### 4.3. Accompanying checker table
@@ -2379,6 +2660,8 @@ change. History using `$past`, fairness, bounds, and reset follows the formal gu
 Counterexample and cover waveforms identify their task and result separately from
 Yosys structural diagrams.
 
+---
+
 <a id="build-testbench"></a>
 
 ## 5. Build `tb_sample.sv`
@@ -2399,14 +2682,22 @@ and `$finish` belong specifically to the testbench profile.
 
 `default_nettype none
 
-/* ============================================================================
- * File: tb_sample.sv
- * Owner: TODO_DOC_VERIFICATION_OWNER
- * Profile: simulation-only testbench
- * Purpose: TODO_DOC_TEST_SCOPE_AND_EXCLUSIONS
- * Testplan: TODO_DOC_REQUIREMENT_AND_TEST_IDS
- * Direct dependencies: sample_pkg, sample_if, sample_block
- * Result: TODO_DOC_SCOREBOARD_ASSERTION_TIMEOUT_AND_EXIT_POLICY
+/** ============================================================================
+ *  @file       tb_sample.sv
+ *  @ingroup    TODO_DOC_VERIFICATION_OWNER
+ *
+ *  @brief      TODO_DOC_TEST_SCOPE_AND_EXCLUSIONS.
+ *
+ *  @details    Simulation-only testbench.
+ *
+ *  @par Direct Module Dependencies
+ *              sample_pkg, sample_if, sample_block
+ *
+ *  @par Test Plan
+ *              TODO_DOC_REQUIREMENT_AND_TEST_IDS
+ *
+ *  @par Completion
+ *              TODO_DOC_SCOREBOARD_ASSERTION_TIMEOUT_AND_EXIT_POLICY
  * ========================================================================== */
 ```
 
@@ -2415,21 +2706,28 @@ and `$finish` belong specifically to the testbench profile.
 ### 5.2. Configuration and composition
 
 ```systemverilog
-/**
- * @brief TODO_DOC_TEST_RESPONSIBILITY.
- * @details
- * Configuration: DepthEntries=4 and PayloadT=sample_pkg::payload_t.
- * Reset: TODO_DOC_INITIAL_AND_MID_TRANSACTION_RESET_SCENARIOS.
- * Randomization: TODO_DOC_SEED_CONSTRAINTS_AND_REPRODUCTION_COMMAND.
- * Completion: TODO_DOC_DRAIN_OBJECTIONS_WATCHDOG_AND_ERROR_POLICY.
- */
+/** ============================================================================
+ *  @brief      TODO_DOC_TEST_RESPONSIBILITY.
+ *
+ *  @par Configuration
+ *              DepthEntries=4 and PayloadT=sample_pkg::payload_t.
+ *
+ *  @par Reset
+ *              TODO_DOC_INITIAL_AND_MID_TRANSACTION_RESET_SCENARIOS.
+ *
+ *  @par Randomization
+ *              TODO_DOC_SEED_CONSTRAINTS_AND_REPRODUCTION_COMMAND.
+ *
+ *  @par Completion
+ *              TODO_DOC_DRAIN_OBJECTIONS_WATCHDOG_AND_ERROR_POLICY.
+ * ========================================================================== */
 module tb_sample;
   timeunit 1ns;
   timeprecision 1ps;
 
-  /* ========================================================================
-   *                       T E S T - C O N F I G U R A T I O N
-   * ====================================================================== */
+  /** ==========================================================================
+   *                   T E S T - C O N F I G U R A T I O N
+   * ======================================================================== */
 
   localparam int unsigned DepthEntries = 4;
   localparam time ClockPeriodNs = 10ns;
@@ -2438,9 +2736,9 @@ module tb_sample;
   logic clk;
   logic rst_n;
 
-  /* ========================================================================
-   *                             C O M P O S I T I O N
-   * ====================================================================== */
+  /** ==========================================================================
+   *                          C O M P O S I T I O N
+   * ======================================================================== */
 
   sample_if #(.PayloadT(payload_t)) input_bus (
     .clk_i(clk),
@@ -2462,9 +2760,9 @@ module tb_sample;
     .out_if(output_bus)
   );
 
-  /* ========================================================================
-   *                          T E S T - E X E C U T I O N
-   * ====================================================================== */
+  /** ==========================================================================
+   *                       T E S T - E X E C U T I O N
+   * ======================================================================== */
 
   initial begin : run_test
     /* TODO_IMPL_CLOCK_RESET_DRIVERS_MONITORS_CHECKERS_AND_FINISH */
@@ -2474,7 +2772,7 @@ endmodule : tb_sample
 
 `default_nettype wire
 
-// EOF
+/* EOF */
 ```
 
 `ClockPeriodNs` is a `time` value with an explicit unit literal under `timeunit 1ns`.
@@ -2493,6 +2791,8 @@ so no simulation PASS is associated with it.
 | Constraints | Stimulus restrictions, separately identified illegal cases, and unexercised scenarios. |
 | Completion | Draining condition, applicable objections, watchdog, and process-level error propagation. |
 | Reproduction | Seed, test, parameters, simulator options, filelist, revision, and result location. |
+
+---
 
 <a id="document-dv"></a>
 
@@ -2513,60 +2813,85 @@ ownership, with one owner for each declaration.
  * SPDX-License-Identifier: TODO_DOC_SPDX_EXPRESSION
  */
 
-/* ============================================================================
- * File: sample_driver.svh
- * Owner: sample_dv_pkg
- * Profile: simulation-only class, included once by its owning package
- * Contract: TODO_DOC_DRIVER_CONTRACT
- * Dependencies: sample_if and sample_pkg::payload_t
+/** ============================================================================
+ *  @file       sample_driver.svh
+ *  @ingroup    sample_dv_pkg
+ *
+ *  @brief      Drive a ready/valid interface from its owning verification package.
+ *
+ *  @details    Simulation-only class, included once by its owning package.
+ *
+ *  @par Contract
+ *              TODO_DOC_DRIVER_CONTRACT
+ *
+ *  @par Direct Module Dependencies
+ *              sample_if and sample_pkg::payload_t
  * ========================================================================== */
 
 `ifndef SAMPLE_DV_SAMPLE_DRIVER_SVH_
 `define SAMPLE_DV_SAMPLE_DRIVER_SVH_
 
-/**
- * @brief Drive one sample channel from a single owning process.
- * @details
- * Lifecycle: TODO_DOC_CONSTRUCTION_BIND_RESET_RUN_AND_STOP.
- * Concurrency: TODO_DOC_ALLOWED_CALLERS_AND_SERIALIZATION.
- * Ownership: TODO_DOC_INTERFACE_HANDLE_AND_TRANSACTION_COPY_POLICY.
- * Termination: TODO_DOC_PENDING_TRANSFER_AND_TIMEOUT_POLICY.
- */
+/** ============================================================================
+ *  @brief      Drive one sample channel from a single owning process.
+ *
+ *  @par Lifecycle
+ *              TODO_DOC_CONSTRUCTION_BIND_RESET_RUN_AND_STOP.
+ *
+ *  @par Concurrency
+ *              TODO_DOC_ALLOWED_CALLERS_AND_SERIALIZATION.
+ *
+ *  @par Ownership
+ *              TODO_DOC_INTERFACE_HANDLE_AND_TRANSACTION_COPY_POLICY.
+ *
+ *  @par Termination
+ *              TODO_DOC_PENDING_TRANSFER_AND_TIMEOUT_POLICY.
+ * ========================================================================== */
 class sample_driver;
 
-  /* ========================================================================
-   *                         P R I V A T E - H A N D L E S
-   * ====================================================================== */
+  /** ==========================================================================
+   *                      P R I V A T E - H A N D L E S
+   * ======================================================================== */
 
   local virtual sample_if #(sample_pkg::payload_t) vif;
 
-  /* ========================================================================
-   *                         P U B L I C - M E T H O D S
-   * ====================================================================== */
+  /** ==========================================================================
+   *                       P U B L I C - M E T H O D S
+   * ======================================================================== */
 
-  /**
-   * @brief Bind the driver to one interface instance.
-   * @param[in] channel Input: non-null interface handle, borrowed for driver life.
-   * @pre TODO_DOC_VALID_INSTANCE_AND_EXCLUSIVE_DRIVER_REQUIREMENT.
-   * @post TODO_DOC_BOUND_STATE_WITHOUT_STARTING_BACKGROUND_THREADS.
-   */
+  /** ==========================================================================
+   *  @brief      Bind the driver to one interface instance.
+   *
+   *  @param[in]  channel Input: non-null interface handle, borrowed for driver life.
+   *
+   *  @pre        TODO_DOC_VALID_INSTANCE_AND_EXCLUSIVE_DRIVER_REQUIREMENT.
+   *  @post       TODO_DOC_BOUND_STATE_WITHOUT_STARTING_BACKGROUND_THREADS.
+   * ======================================================================== */
   function new(input virtual sample_if #(sample_pkg::payload_t) channel);
     /* TODO_IMPL_BIND_AND_ARGUMENT_VALIDATION */
   endfunction : new
 
-  /**
-   * @brief Offer one payload until acceptance, cancellation or timeout.
-   * @param[in] payload Input: packed value copied when the task is called.
-   * @param[in] timeout_cycles Input: limit in clk_i sampling cycles.
-   * @param[out] accepted Output: completion result, defined on every exit path.
-   * @pre TODO_DOC_RESET_STATE_BINDING_AND_SINGLE_CALLER_REQUIREMENT.
-   * @post TODO_DOC_DRIVEN_SIGNAL_STATE_ON_SUCCESS_TIMEOUT_AND_RESET.
-   * @details
-   * Blocking: TODO_DOC_WAIT_EVENT_BOUND_AND_ZERO_TIMEOUT_SEMANTICS.
-   * Concurrency: TODO_DOC_SERIALIZATION_OF_OVERLAPPING_CALLS.
-   * Side effects: TODO_DOC_VALID_PAYLOAD_AND_QUEUE_UPDATES.
-   * Timing: TODO_DOC_SAMPLING_AND_DRIVING_DISCIPLINE.
-   */
+  /** ==========================================================================
+   *  @brief      Offer one payload until acceptance, cancellation or timeout.
+   *
+   *  @param[in]  payload Input: packed value copied when the task is called.
+   *  @param[in]  timeout_cycles Input: limit in clk_i sampling cycles.
+   *  @param[out] accepted Output: completion result, defined on every exit path.
+   *
+   *  @pre        TODO_DOC_RESET_STATE_BINDING_AND_SINGLE_CALLER_REQUIREMENT.
+   *  @post       TODO_DOC_DRIVEN_SIGNAL_STATE_ON_SUCCESS_TIMEOUT_AND_RESET.
+   *
+   *  @par Blocking
+   *              TODO_DOC_WAIT_EVENT_BOUND_AND_ZERO_TIMEOUT_SEMANTICS.
+   *
+   *  @par Concurrency
+   *              TODO_DOC_SERIALIZATION_OF_OVERLAPPING_CALLS.
+   *
+   *  @par Side effects
+   *              TODO_DOC_VALID_PAYLOAD_AND_QUEUE_UPDATES.
+   *
+   *  @par Timing
+   *              TODO_DOC_SAMPLING_AND_DRIVING_DISCIPLINE.
+   * ======================================================================== */
   task send_packet(
     input sample_pkg::payload_t payload,
     input int unsigned timeout_cycles,
@@ -2579,7 +2904,7 @@ endclass : sample_driver
 
 `endif // SAMPLE_DV_SAMPLE_DRIVER_SVH_
 
-// EOF
+/* EOF */
 ```
 
 <!-- REUSE-IgnoreEnd -->
@@ -2613,6 +2938,8 @@ and execution context. DPI also specifies the language/ABI boundary. Covergroups
 record sampling events, bins, exclusions, and requirement relationships. Reported
 percentages identify their denominator and configuration.
 
+---
+
 <a id="fields-and-dialect"></a>
 
 ## Fields, comments, and extraction dialect
@@ -2640,7 +2967,7 @@ table, or both, with its authority identified and repeated content synchronized.
 | Distinct outcomes | Conditional | `@retval` for each contractual outcome, explaining its condition. |
 | Preconditions | Conditional on obligations | `@pre`; data validity, reset, capacity, clock, handle, and concurrency. |
 | Guarantees | Conditional on behavior | `@post`; outputs/state under the preconditions, including error and cancellation. |
-| Invariants | Conditional | `Invariants:` paragraph and linked properties, with execution evidence recorded separately. |
+| Invariants | Conditional | `@par Invariants` and linked properties, with execution evidence recorded separately. |
 | Observation/restriction | Conditional | `@note`/`@warning` for a specific condition and consequence. |
 | Related entity | Optional unless normative | `@see` for assistance; required links use typed roles or checked editorial anchors. |
 | Additional version/date/author | Optional by profile | Maintained header metadata with an owner and a clear meaning for each date. |
@@ -2679,12 +3006,12 @@ combinations exercised by its fixtures; additional features require review.
 | Form | Treatment in this profile |
 | --- | --- |
 | `/** ... */` next to the entity | Principal contract form in these templates. |
-| Comments next to ports/parameters | Check declaration association; the extractor supports this category. |
+| Leading `/** @brief ... */` on ports and parameters | The completed stage publishes the parameter and all eight port descriptions with their declarations. |
 | `@brief`, `@param`, `@return` | Used by the executed example and checked in output. |
 | `@details`, `@tparam`, `@retval`, `@pre`, `@post`, `@note`, `@warning` | Documented by the extractor; the project's fixture exercises the tags its profile adopts. |
 | `@param[in]` / `[out]` | Direction is removed during conversion in the inspected dialect; retain it in prose/signature/table. |
 | `@file`, C entity tags, groups, `@par`, `@invariant`, Doxygen graphs | Use explicit text/pages or qualify a specific extension/filter instead of assuming equivalence. |
-| `/**< ... */` and trailing comments | Test attachment by category and check field-page coverage. |
+| Trailing `/**< ... */` | In the stage example this spelling left the final port and parameter descriptions out of the generated reference. Use the leading form shown above. |
 | `@copydoc` / repeated contracts | Use a supported, checked mechanism that preserves the contract authority. |
 
 For `extern` methods defined outside the class, the declaration owns the caller's
@@ -2715,6 +3042,8 @@ Required links in the exercised profile appear in Sphinx pages and have their re
 destinations checked. Qualify inferred references, generic roles, and RST markup
 inside converted comments before using them for a mandatory link. The failure analysis
 for silent extraction omissions belongs to the [pitfall catalogue](sv-common-pitfalls.md).
+
+---
 
 <a id="external-contract"></a>
 
@@ -2749,20 +3078,108 @@ Evidence: [configurations, tests/properties, status, and gaps]
 | --- | --- | --- | --- | --- |
 | `[ID]` | `[unit]` | `[ID]` | `[parameters]` | `[status, revision, evidence]` |
 
-A local header can summarize this contract while referring to the owning tables:
+### Completed RTL module
+
+This one-entry stage illustrates the file header, declaration contract and private sections
+in a complete implementation. A consumer can use the contract to predict what happens when
+one transfer leaves on the same edge that another arrives.
 
 ```systemverilog
-// Purpose: [observable behavior].
-// Contract: [specification ID and revision].
-// Parameters: [legal domain and configuration authority].
-// Clock/reset: [edge, assertion/release and pending-work policy].
-// Transfer: [acceptance event and producer/consumer obligations].
-// Timing: [latency conditions, throughput and capacity].
-// Errors/security: [response, retention and relevant limits].
-// Verification: [checker/test IDs and evidence location].
+/*
+ * SPDX-FileCopyrightText: 2026 Rafael V. Volkmer <rafael.v.volkmer@gmail.com>
+ * SPDX-License-Identifier: MIT
+ */
+
+`default_nettype none
+
+/** ============================================================================
+ *  @file       stream_stage.sv
+ *  @ingroup    stream
+ *
+ *  @brief      Implement a single-clock, one-entry ready/valid stage.
+ * ========================================================================== */
+
+/** ============================================================================
+ *  @brief      Hold one payload until the downstream consumer accepts it.
+ *
+ *  @par Configuration
+ *              WidthBits is the payload width in bits and must be positive.
+ *
+ *  @par Clock and Reset
+ *              Both endpoints sample on the rising edge of clk_i. The integration
+ *              logic supplies a synchronous active-low reset. A reset edge drops
+ *              the pending item. Payload bits have meaning only while valid.
+ *
+ *  @par Transfer
+ *              With reset released, each endpoint transfers on valid and ready.
+ *              A stall holds the outgoing payload. An accepted output can be
+ *              replaced by an accepted input on the same edge.
+ *
+ *  @par Timing
+ *              Earliest output transfer is one edge after input acceptance.
+ *              Downstream ready has a combinational path to upstream ready.
+ * ========================================================================== */
+module stream_stage #(
+  /** @brief Number of bits carried by each transfer. */
+  parameter int unsigned WidthBits = 8
+) (
+  /** @brief Rising-edge clock shared by both endpoints. */
+  input  logic                 clk_i,
+  /** @brief Active-low reset, sampled on clk_i. */
+  input  logic                 rst_ni,
+  /** @brief Producer offers the current input word. */
+  input  logic                 in_valid_i,
+  /** @brief The stage can accept the offered word. */
+  output logic                 in_ready_o,
+  /** @brief Input payload, meaningful while in_valid_i. */
+  input  logic [WidthBits-1:0] in_data_i,
+  /** @brief The stage offers a stored word. */
+  output logic                 out_valid_o,
+  /** @brief The consumer can accept the offered word. */
+  input  logic                 out_ready_i,
+  /** @brief Output payload held stable during a stall. */
+  output logic [WidthBits-1:0] out_data_o
+);
+  timeunit 1ns;
+  timeprecision 1ps;
+
+  /** ==========================================================================
+   *                         P R I V A T E - S T A T E
+   * ======================================================================== */
+
+  logic                 valid_q;
+  logic [WidthBits-1:0] data_q;
+
+  /** ==========================================================================
+   *                   C H A N N E L - H A N D S H A K E
+   * ======================================================================== */
+
+  assign in_ready_o  = rst_ni && (!valid_q || out_ready_i);
+  assign out_valid_o = rst_ni && valid_q;
+  assign out_data_o  = data_q;
+
+  always_ff @(posedge clk_i) begin : store_transfer
+    if (!rst_ni) begin
+      valid_q <= 1'b0;
+    end else if (in_ready_o) begin
+      valid_q <= in_valid_i;
+      if (in_valid_i) begin
+        data_q <= in_data_i;
+      end
+    end
+  end
+endmodule : stream_stage
+
+`default_nettype wire
+
+/* EOF */
 ```
 
-## Annotated example: the delivered pipeline and memory
+---
+
+<a id="annotated-example-the-delivered-pipeline-and-memory"></a>
+
+## Annotated pipeline and memory example
 
 The root `examples/` directory contains complete implementations and tests. The paths
 below identify those sources; this section documents their contracts without copying
@@ -2798,6 +3215,8 @@ Executed results are recorded in the release validation report, distinguishing
 elaboration, lint, and simulation from formal proof and physical analysis. Traceability
 points to that report and retains the stated configuration limits.
 
+---
+
 <a id="documentation-flow"></a>
 
 ## Reference, diagram, and publication flow
@@ -2822,9 +3241,12 @@ caption, and checkable references. Properties require their own verification flo
 This separation supports renderer changes while preserving the IP contract and
 makes configuration relationships explicit.
 
-### 2. Complete accompanying example
+<a id="2-complete-accompanying-example"></a>
 
-The following layout illustrates a documentation build for a register with optional parity. The package and
+### 2. Example documentation build
+
+The following paths belong to the reference documentation build for a register with optional parity.
+To reproduce it, supply the listed sources, configuration, tools and locks in a separate workspace. The package and
 register are independent of the `sample_*` templates and of the pipeline and memory examples.
 
 | Example path | Responsibility |
@@ -2902,7 +3324,7 @@ and a label distinguishing it from the generic declaration.
 
 ### 4. Prepare the environment and reproduce
 
-Run from the delivered package root:
+Once the example files and tools are present, run from the parent of `examples/documentation`.
 
 ```bash
 cd examples/documentation
@@ -2931,8 +3353,7 @@ independent of circuit execution time.
 
 ### 5. Configure documentation extraction
 
-The full `docs/conf.py` is supplied. Its key settings use explicit inputs and shared
-configuration:
+Create `docs/conf.py` in the example workspace. Its key settings use explicit inputs and shared configuration.
 
 ```python
 import json
@@ -3168,6 +3589,8 @@ conversion, and inspection of pagination/captions. A PDF rendering profile needs
 own figure-legibility checks. Markdown remains readable on GitHub while Sphinx
 publication has its own link, inventory, and rendering gates.
 
+---
+
 <a id="documentation-acceptance"></a>
 
 ## Acceptance criteria and evidence
@@ -3260,6 +3683,8 @@ assumptions, depth, results, and counterexamples remain governed by
 A publication record should identify the build commands, waivers, inventory and negative controls.
 The recorded diagram run establishes the generic netlist shape. Record SBY proof, cover, pipeline simulation
 and memory tests separately when those activities run.
+
+---
 
 <a id="documentation-references"></a>
 

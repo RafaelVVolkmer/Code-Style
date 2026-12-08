@@ -12,6 +12,11 @@ actually establish. The [code standard's governance](../haskell-code-standard.md
 <summary><strong>On this page</strong></summary>
 
 - [Test and exploration controls](#test-and-exploration-controls)
+  - [HTEST-001: Derive properties from the operation contract](#htest-001)
+  - [HTEST-002: Preserve legal traces during generation and shrinking](#htest-002)
+  - [HTEST-003: Require finite closure evidence](#htest-003)
+  - [HTEST-004: Exercise rejection in the formal pipeline](#htest-004)
+  - [HTEST-005: Reconcile complete Liquid Haskell coverage](#htest-005)
 - [Evidence examples](#evidence-examples)
 - [Sources and current coverage](#sources-and-current-coverage)
 
@@ -20,6 +25,8 @@ actually establish. The [code standard's governance](../haskell-code-standard.md
 ---
 
 ## Test and exploration controls
+
+---
 
 <a id="htest-001"></a>
 
@@ -35,6 +42,8 @@ implementation twice and compare the results as an independent oracle.
 **Verification and limit:** Retain inputs and failures; review generator coverage. Passing examples or random
 samples do not prove a quantified property. Exceptions follow [HCOMP-003](../haskell-compliance.md#hcomp-003).
 
+---
+
 <a id="htest-002"></a>
 
 ### HTEST-002: Preserve legal traces during generation and shrinking
@@ -49,6 +58,8 @@ the remaining use. Nonconforming: discard most generated cases through precondit
 **Verification and limit:** Measure exercised command families and rejection/discard rates. Run the minimized
 trace against C when that boundary is claimed. Sequential traces do not prove concurrent linearizability.
 
+---
+
 <a id="htest-003"></a>
 
 ### HTEST-003: Require finite closure evidence
@@ -62,6 +73,8 @@ unsupported edge. A visited-state hash is not an equivalence proof.
 
 **Verification and limit:** Delete a successor, alter a bound and force exhaustion; acceptance must fail.
 Closure over bounded integers cannot cover unbounded allocator executions without an additional argument.
+
+---
 
 <a id="htest-004"></a>
 
@@ -78,6 +91,8 @@ program proof. Nonconforming: count an infrastructure crash as the intended reje
 Report a single-module Liquid Haskell run at module scope. Record the trust boundaries of the Haskell
 producer and the C frontend.
 Follow each modeled operation through the concrete C transition, Haskell model and Lean theorem.
+
+---
 
 <a id="htest-005"></a>
 
@@ -116,7 +131,9 @@ For `GuideReservation` in the [documentation guide](../haskell-documentation.md#
 | Capacity 8, used 9 | `InvalidCursor` at construction |
 
 A useful quantified property is: for each validated cursor and nonnegative request, success is equivalent
-to the request fitting the remaining capacity. An author can implement this with QuickCheck, Hedgehog or a
+to the request fitting the remaining capacity. On success, capacity is preserved and usage increases by exactly
+the requested count. A successful call that leaves usage unchanged for a positive request must fail this property.
+An author can exercise the property with QuickCheck, Hedgehog or a
 finite enumeration, provided the evidence records which domain was exercised. These examples are regression
 designs, not claims of a newly installed property framework.
 

@@ -11,31 +11,43 @@ Keep model definitions reusable, audit code explicit and proof roots inventoried
 <details>
 <summary><strong>On this page</strong></summary>
 
-- [Current library map](#current-library-map)
+- [Example Lake package layout](#current-library-map)
 - [Architecture controls](#architecture-controls)
+  - [LMOD-001: Keep the model independent of audit and tests](#lmod-001)
+  - [LMOD-002: Connect each module to an audited root](#lmod-002)
+  - [LMOD-003: Separate representations from proof interfaces](#lmod-003)
+  - [LMOD-004: Give generators and dependencies explicit owners](#lmod-004)
 - [Maintenance](#maintenance)
 
 </details>
 
 ---
 
-## Current library map
+<a id="current-library-map"></a>
+
+## Example Lake package layout
+
+These names illustrate a proof package with separate model, test and audit roots. Substitute the roots
+declared in the adopting package and record its revision when reporting replay or audit results.
+The [local checks](../../README.md#run-the-checks) validate this guide.
 
 | Root or directory | Responsibility |
 | --- | --- |
-| `Storage.lean` | Public model import root |
-| `StorageImp/MemoryAllocator/` | Allocator definitions and theorems |
-| `StorageImp/GarbageCollector/` | Managed-object and collection models |
-| `StorageTests.lean` | Named model regressions |
-| `StorageAudit/` | Environment inspection, witness coverage, export and contract snapshots |
+| `Model.lean` | Public model import root |
+| `Model/Allocator/` | Allocator definitions and theorems |
+| `Model/Collector/` | Managed-object and collection models |
+| `ModelTests.lean` | Named model regressions |
+| `Audit/` | Environment inspection, witness coverage, export and contract snapshots |
 
-Lake's default targets are the model and tests. The full source check also builds the audit. Keep this
+In this example, the default targets are the model and tests. Build the audit target separately. Keep this
 distinction visible: `lake check` exports the default targets, while the audit uses metaprogramming
 infrastructure that should not become an accidental model dependency.
 
 ---
 
 ## Architecture controls
+
+---
 
 <a id="lmod-001"></a>
 
@@ -49,16 +61,18 @@ test/audit support relationship for cycles and exported scope.
 
 ```lean
 -- Conforming model dependency.
-import StorageImp.MemoryAllocator.Arithmetic
+import Model.Allocator.Arithmetic
 ```
 
 ```lean
 -- Nonconforming in a model module.
-import StorageAudit.Support
+import Audit.Support
 ```
 
 **Verification and limits:** The local style checker enforces the model boundary and local import existence.
 It does not prove semantic independence or establish minimal imports.
+
+---
 
 <a id="lmod-002"></a>
 
@@ -71,7 +85,7 @@ roots in the contract and axiom inventories. Preserve stable `Allocator.*` ident
 
 ```lean
 -- Conforming: add the real module to the owning root.
-import StorageImp.MemoryAllocator.Reservation
+import Model.Allocator.Reservation
 ```
 
 ```text
@@ -80,6 +94,8 @@ Nonconforming: add NewProof.lean to disk without an import-root or audit-invento
 
 **Verification and limits:** Inspect `modules.tsv`, build the audit and check contract snapshots. A connected
 module can still contain a theorem outside the namespace-based audit; reviewers must check declaration coverage.
+
+---
 
 <a id="lmod-003"></a>
 
@@ -103,6 +119,8 @@ Nonconforming: copy the entire representation into each consumer and prove again
 **Verification and limits:** Review dependency direction and affected elaborated definitions. The kernel does
 not determine whether two independently maintained definitions were intended to describe the same operation.
 
+---
+
 <a id="lmod-004"></a>
 
 ### LMOD-004: Give generators and dependencies explicit owners
@@ -114,7 +132,7 @@ versioned dependency decision; using its naming conventions requires no package 
 **Rationale:** Generated code and imported libraries expand the reviewed source and trust boundary.
 
 ```text
-Conforming: StorageAudit/Coverage.lean identifies the catalog generator and remains versioned.
+Conforming: Audit/Coverage.lean identifies the catalog generator and remains versioned.
 Nonconforming: hand-edit the witness array to hide a missing requirement mapping.
 ```
 

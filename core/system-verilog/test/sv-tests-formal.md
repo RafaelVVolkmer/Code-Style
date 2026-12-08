@@ -28,8 +28,8 @@ fixture deliberately violates a property so the qualification gate can verify it
 detection; that expected failure is distinct from a product approval. Concurrent
 SVA fragments require a frontend qualified for the specific syntax;
 they are not automatically supported by the native `read_verilog -formal -sv` path.
-The complete immediate-assertion example later in this guide has its own recorded
-parsing/lint scope and separate **NOT_RUN** formal status.
+The [complete register example](#symbiyosys) records parsing, lint, bounded checking, induction and cover
+for one eight-bit instance.
 
 For source revisions and adoption decisions, see the
 [technical sources](../sv-code-standard.md#sources-and-adaptation-decisions).
@@ -42,37 +42,44 @@ summarizes the tool profiles and scope of the reported checks.
 <details>
 <summary><strong>On this page</strong></summary>
 
-- [SystemVerilog Tests and Formal Verification](#systemverilog-formal-verification)
-  - [Navigation](#navigation)
-  - [Formal rules](#formal-rules)
-    - [SV-FV-001: Identify the proof model](#sv-fv-001)
-    - [SV-FV-002: Separate assert, assume, and cover](#sv-fv-002)
-    - [SV-FV-003: Check nonvacuity and assumption consistency](#sv-fv-003)
-    - [SV-FV-004: Distinguish bounded analysis from unbounded proof](#sv-fv-004)
-    - [SV-FV-005: Separate safety, progress, and fairness](#sv-fv-005)
-    - [SV-FV-006: Include initial state and reset in the contract](#sv-fv-006)
-    - [SV-FV-007: Compose demonstrated contracts](#sv-fv-007)
-    - [SV-FV-008: State the scope of parameterized proofs](#sv-fv-008)
-    - [SV-FV-009: Define observables for equivalence](#sv-fv-009)
-    - [SV-FV-010: Bound the formal evidence claim](#sv-fv-010)
-    - [SV-FV-011: Define checker sampling and history](#sv-fv-011)
-    - [SV-FV-012: Preserve the obligation through abstraction](#sv-fv-012)
-    - [SV-FV-013: Prove inductive strengthening lemmas](#sv-fv-013)
-    - [SV-FV-014: Check the proof flow's detection capability](#sv-fv-014)
-    - [SV-FV-015: Qualify frontend features](#sv-fv-015)
-    - [SV-FV-016: Connect mathematical theorems to the circuit](#sv-fv-016)
-    - [SV-FV-017: Model security observations across executions](#sv-fv-017)
-    - [SV-FV-018: Make results auditable and reproducible](#sv-fv-018)
-    - [SV-FV-019: Qualify the formal clock and event model](#sv-fv-019)
-  - [Frontend selection and assertion semantics](#frontend-selection-and-assertion-semantics)
-  - [Independent SymbiYosys example](#independent-symbiyosys-example)
-    - [Contract and obligation](#contract-and-obligation)
-    - [Task configuration](#task-configuration)
-  - [Lean, Rocq/Coq, and RTL refinement](#lean-rocqcoq-and-rtl-refinement)
-  - [Equivalence with EQY](#equivalence-with-eqy)
-  - [Acceptance and result records](#acceptance-and-result-records)
+- [Navigation](#navigation)
+- [Formal rules](#formal-rules)
+- [Frontend selection and assertion semantics](#frontend-selection-and-assertion-semantics)
+- [Independent SymbiYosys example](#independent-symbiyosys-example)
+  - [Contract and obligation](#contract-and-obligation)
+  - [Task configuration](#task-configuration)
+- [Lean, Rocq/Coq, and RTL refinement](#lean-rocqcoq-and-rtl-refinement)
+- [Equivalence with EQY](#equivalence-with-eqy)
+- [Acceptance and result records](#acceptance-and-result-records)
+
+<details>
+<summary>Formal rules</summary>
+
+- [SV-FV-001: Identify the proof model](#sv-fv-001)
+- [SV-FV-002: Separate assert, assume, and cover](#sv-fv-002)
+- [SV-FV-003: Check nonvacuity and assumption consistency](#sv-fv-003)
+- [SV-FV-004: Distinguish bounded analysis from unbounded proof](#sv-fv-004)
+- [SV-FV-005: Separate safety, progress, and fairness](#sv-fv-005)
+- [SV-FV-006: Include initial state and reset in the contract](#sv-fv-006)
+- [SV-FV-007: Compose demonstrated contracts](#sv-fv-007)
+- [SV-FV-008: State the scope of parameterized proofs](#sv-fv-008)
+- [SV-FV-009: Define observables for equivalence](#sv-fv-009)
+- [SV-FV-010: Bound the formal evidence claim](#sv-fv-010)
+- [SV-FV-011: Define checker sampling and history](#sv-fv-011)
+- [SV-FV-012: Preserve the obligation through abstraction](#sv-fv-012)
+- [SV-FV-013: Prove inductive strengthening lemmas](#sv-fv-013)
+- [SV-FV-014: Check the proof flow's detection capability](#sv-fv-014)
+- [SV-FV-015: Qualify frontend features](#sv-fv-015)
+- [SV-FV-016: Connect mathematical theorems to the circuit](#sv-fv-016)
+- [SV-FV-017: Model security observations across executions](#sv-fv-017)
+- [SV-FV-018: Make results auditable and reproducible](#sv-fv-018)
+- [SV-FV-019: Qualify the formal clock and event model](#sv-fv-019)
 
 </details>
+
+</details>
+
+---
 
 ## Navigation
 
@@ -83,9 +90,13 @@ summarizes the tool profiles and scope of the reported checks.
 - [Equivalence with EQY](#eqy)
 - [Acceptance and result records](#acceptance)
 
+---
+
 <a id="formal-rules"></a>
 
 ## Formal rules
+
+---
 
 <a id="sv-fv-001"></a>
 
@@ -137,6 +148,8 @@ source_revision: pending_campaign
 tool_versions: pending_campaign
 result: NOT_RUN
 ```
+
+---
 
 <a id="sv-fv-002"></a>
 
@@ -192,6 +205,8 @@ cp_output_transfer: cover property (
   @(posedge clk_i) rst_ni && out_valid_o && out_ready_i
 );
 ```
+
+---
 
 <a id="sv-fv-003"></a>
 
@@ -257,6 +272,8 @@ cp_stalled_offer: cover property (
 );
 ```
 
+---
+
 <a id="sv-fv-004"></a>
 
 ### SV-FV-004: Distinguish bounded analysis from unbounded proof
@@ -313,6 +330,8 @@ raw_status: PASS
 conclusion: no_counterexample_within_20_steps
 unbounded_proof: false
 ```
+
+---
 
 <a id="sv-fv-005"></a>
 
@@ -371,6 +390,8 @@ ap_response_deadline: assert property (
 );
 ```
 
+---
+
 <a id="sv-fv-006"></a>
 
 ### SV-FV-006: Include initial state and reset in the contract
@@ -418,6 +439,8 @@ always @(posedge clk_i) begin
   end
 end
 ```
+
+---
 
 <a id="sv-fv-007"></a>
 
@@ -506,6 +529,8 @@ aa_consumer_input: assume property (
 );
 ```
 
+---
+
 <a id="sv-fv-008"></a>
 
 ### SV-FV-008: State the scope of parameterized proofs
@@ -565,6 +590,8 @@ width8: chparam -set Width 8 parameterized_harness
 width16: chparam -set Width 16 parameterized_harness
 prep -top parameterized_harness
 ```
+
+---
 
 <a id="sv-fv-009"></a>
 
@@ -658,6 +685,8 @@ ap_payload_equivalent: assert property (
 X-Propagation][ref-yosyshq-eqy-equivalence-and-x-propagation] documents its directional safe-replacement relation
 and different gold/gate value semantics; another engine needs its own documented interpretation.
 
+---
+
 <a id="sv-fv-010"></a>
 
 ### SV-FV-010: Bound the formal evidence claim
@@ -705,6 +734,8 @@ separate_obligations:
   setup_hold_timing: NOT_RUN
   physical_side_channels: NOT_RUN
 ```
+
+---
 
 <a id="sv-fv-011"></a>
 
@@ -764,6 +795,8 @@ always @(posedge clk_i) begin
   end
 end
 ```
+
+---
 
 <a id="sv-fv-012"></a>
 
@@ -850,6 +883,8 @@ assign memory_response_data = abstract_read_data;
 // The checked property must be justified under arbitrary returned data.
 ```
 
+---
+
 <a id="sv-fv-013"></a>
 
 ### SV-FV-013: Prove inductive strengthening lemmas
@@ -911,6 +946,8 @@ ap_empty_consistent: assert property (
 Both properties require actual proof. The first may support a later decomposition
 only after its reset/transition argument and assumptions are established.
 
+---
+
 <a id="sv-fv-014"></a>
 
 ### SV-FV-014: Check the proof flow's detection capability
@@ -971,6 +1008,8 @@ if status != "FAIL":
     raise SystemExit(f"Expected a property failure; got {status}, exit {run.returncode}")
 ```
 
+---
+
 <a id="sv-fv-015"></a>
 
 ### SV-FV-015: Qualify frontend features
@@ -1014,6 +1053,8 @@ read_verilog -formal -sv frontend_probe.sv
 prep -top frontend_probe
 select -assert-count 2 t:$assert
 ```
+
+---
 
 <a id="sv-fv-016"></a>
 
@@ -1065,6 +1106,8 @@ assign sum_o = {1'b0, a_i} + {1'b0, b_i};
 **Additional technical basis:** [RISC-V M extension version 2.0, snapshot
 v20260120][ref-risc-v-m-extension-version-2-0-snapshot-v20260120] is a primary example of an architectural
 quotient/remainder identity. The checker-width obligation and example are this guide's engineering derivation.
+
+---
 
 <a id="sv-fv-017"></a>
 
@@ -1139,6 +1182,8 @@ ap_public_payload_equal: assert property (
 Additional publicly observable effects require corresponding comparisons; these
 response properties alone do not cover every side channel.
 
+---
+
 <a id="sv-fv-018"></a>
 
 ### SV-FV-018: Make results auditable and reproducible
@@ -1195,6 +1240,8 @@ else
 fi
 exit "$run_status"
 ```
+
+---
 
 <a id="sv-fv-019"></a>
 
@@ -1263,6 +1310,8 @@ reset tree. Do not interpret an unexecuted configuration as a successful proof.
 [SBY option reference](https://symbiyosys.readthedocs.io/en/latest/reference.html#options-section),
 and [SBY global formal timestep](https://symbiyosys.readthedocs.io/en/latest/verilog.html#global-clock).
 
+---
+
 <a id="frontends"></a>
 
 ## Frontend selection and assertion semantics
@@ -1291,18 +1340,19 @@ previous sample from values updated by nonblocking assignments. See the formal
 failure catalogue in [sv-common-pitfalls.md](../sv-common-pitfalls.md) for recurring
 frontend and sampling mistakes.
 
+---
+
 <a id="symbiyosys"></a>
 
 ## Independent SymbiYosys example
 
-**Delivery status:** the two `.sv` files below passed parsing, type checking, and
-elaboration with pyslang 12.2.0 with no diagnostics, and Verilator lint with
-`--lint-only --timing --assert -Wall`. **BMC, proof, and cover were not run.** SBY,
-Yosys, `yosys-smtbmc`, and Z3 were unavailable in the original campaign. The configuration
-was reviewed against the documentation but was not processed by SBY itself. The later
-[documentation and diagram campaign](../sv-documentation.md#documentation-flow)
-ran Yosys on a different fixture, `doc_register`. This formal example retains
-**NOT_RUN** for its BMC, prove, and cover tasks.
+The original campaign checked syntax, types and elaboration with pyslang 12.2.0 and ran
+Verilator with `--lint-only --timing --assert -Wall`. A separate local run extracted the three
+files below and ran SBY v0.65, Yosys 0.66+2 (revision `7d3819c6b`) and Z3 4.15.5.
+At `Width=8`, BMC passed to depth 20, induction proved the three assertions, and all three covers
+were reached within four steps. Changing the load branch to update unconditionally made
+`a_hold_result` fail at step 3. The [quality workflow](../../../.github/workflows/quality.yml)
+checks the guide's structure. Use the commands below to repeat the formal run.
 
 Save the following files together in a working directory. The example checks an enabled register with
 synchronous reset. Its results apply only to the stated width, clock and reset assumptions.
@@ -1321,10 +1371,13 @@ duty cycle, or analog timing.
 ```systemverilog
 `default_nettype none
 
-// Independent teaching primitive, not a replacement for elastic_pipeline.
-// Width must be positive. Synchronous active-low reset has priority over load.
-// A load samples data_i at the rising edge; otherwise the current word is held.
-// There is no ready/valid protocol, queue, interface or asynchronous reset here.
+/** ============================================================================
+ *  @brief      Store one word of positive width.
+ *
+ *  @par Clock and Reset
+ *              At the rising edge, active-low synchronous reset clears the word.
+ *              Otherwise load samples data_i. A disabled load preserves the word.
+ * ========================================================================== */
 module hold_register #(
   parameter int unsigned Width = 8
 ) (
@@ -1355,10 +1408,16 @@ endmodule : hold_register
 ```systemverilog
 `default_nettype none
 
-// SBY/Yosys single-clock harness, fixed Width=8.
-// Top-level inputs are symbolic; rst_ni is constrained only at the first edge.
-// $past in a procedural clocked block uses the Yosys formal frontend contract.
-// No timing delays or simulation stimulus belong in this harness.
+/** ============================================================================
+ *  @brief      Check reset, load and hold for an eight-bit register.
+ *
+ *  @par Assumptions
+ *              Inputs are symbolic. Reset is required at the first rising edge.
+ *              Later reset, load and data remain unconstrained.
+ *
+ *  @par Sampling
+ *              The single-clock Yosys model supplies the history used by $past.
+ * ========================================================================== */
 module hold_register_formal (
   input logic clk_i,
   input logic rst_ni,
@@ -1473,10 +1532,12 @@ not establish an execution result.
 | `prove`, depth 20 | Can the engine establish the properties without a time bound? | Only a completed proof supports the unbounded conclusion; depth guides the method. |
 | `cover`, depth 20 | Are witnesses for the requested events reachable within the bound? | The covered conditions were reached by admitted executions. |
 
-Classify an induction limitation, resource limit, and tool error separately. A future
-campaign for this example must review all three task results and a relevant negative
-control before it becomes an accepted baseline. Recurring proof-result mistakes are
+For the negative control, copy the three files to another directory and change `else if (load_i) begin`
+to `else begin` in the design. Repeat the BMC command and inspect the failing assertion and trace.
+Classify an induction limitation, resource limit, and tool error separately. Recurring proof-result mistakes are
 catalogued in [sv-common-pitfalls.md](../sv-common-pitfalls.md).
+
+---
 
 <a id="refinement"></a>
 
@@ -1500,6 +1561,8 @@ independent checks. A hand-written model requires correspondence evidence; an au
 translation adds its translator to the trust argument. **No executed Lean/Rocq integration
 or certified theorem is delivered with this example.**
 
+---
+
 <a id="eqy"></a>
 
 ## Equivalence with EQY
@@ -1519,6 +1582,8 @@ The report must identify unproved partitions, black boxes, and X handling. Equiv
 preserves the reference within the checked scope; specification satisfaction requires
 its own evidence. **This package includes no executed EQY campaign or qualified
 implementation netlist.**
+
+---
 
 <a id="acceptance"></a>
 
