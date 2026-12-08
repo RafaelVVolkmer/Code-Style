@@ -11,6 +11,9 @@ accept_timeouts = false
 cache = false
 cache_exclude_status = [ "403", "429", "500..=599" ]
 max_concurrency = 16
+# Standards catalogues serve many references in a single run.
+host_concurrency = 2
+host_request_interval = "250ms"
 max_redirects = 10
 max_retries = 3
 retry_wait_time = 2
